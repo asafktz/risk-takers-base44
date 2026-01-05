@@ -42,14 +42,13 @@ Deno.serve(async (req) => {
             email: email
         };
 
-        // Build query string for GET request
-        const queryParams = new URLSearchParams({
-            id: eventId || '',
-            ref_url: refUrl || '',
-            date_id: dateId || '',
-            name: name,
-            email: email
-        }).toString();
+        // Build query string for GET request - only include non-empty values
+        const params = { name, email };
+        if (eventId) params.id = eventId;
+        if (refUrl) params.ref_url = refUrl;
+        if (dateId) params.date_id = dateId;
+        
+        const queryParams = new URLSearchParams(params).toString();
 
         const webhookUrl = `https://primary-production-26808.up.railway.app/webhook-test/bcea0fb7-0c87-4a15-82d7-3dbc57ce16d2?${queryParams}`;
 
