@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from './utils';
 import TornPaper from '../TornPaper';
 import { Button } from '@/components/ui/button';
 
@@ -52,8 +54,13 @@ export default function FooterCTA() {
           <div className="text-[#111111] font-black text-xl tracking-tight uppercase">
             Risk Takers
           </div>
-          <div className="text-[#666666] text-sm">
-            © {new Date().getFullYear()} Risk Takers. All rights reserved.
+          <div className="flex items-center gap-6">
+            <Link to={createPageUrl('Admin')} className="text-[#666666] hover:text-[#111111] text-sm transition-colors">
+              Admin
+            </Link>
+            <div className="text-[#666666] text-sm">
+              © {new Date().getFullYear()} Risk Takers. All rights reserved.
+            </div>
           </div>
         </div>
       </div>
