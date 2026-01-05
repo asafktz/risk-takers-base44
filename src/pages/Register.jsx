@@ -72,6 +72,20 @@ export default function Register() {
     }
   };
 
+  if (!episodeId) {
+    return (
+      <div className="min-h-screen bg-[#E8E6E1] flex items-center justify-center p-4">
+        <Card className="max-w-md">
+          <CardContent className="pt-6 text-center">
+            <AlertCircle className="w-12 h-12 text-red-600 mx-auto mb-4" />
+            <h2 className="text-xl font-bold text-[#111111] mb-2">Missing Episode ID</h2>
+            <p className="text-[#666666]">Please provide an episode ID in the URL to register for an event.</p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   if (loadingEpisode) {
     return (
       <div className="min-h-screen bg-[#E8E6E1] flex items-center justify-center">
@@ -80,7 +94,7 @@ export default function Register() {
     );
   }
 
-  if (episodeId && !episodeData) {
+  if (!episodeData || !episodeData.episode) {
     return (
       <div className="min-h-screen bg-[#E8E6E1] flex items-center justify-center p-4">
         <Card className="max-w-md">
@@ -94,9 +108,7 @@ export default function Register() {
     );
   }
 
-  const { episode, guests } = episodeData || {};
-
-  if (!episode) return null;
+  const { episode, guests } = episodeData;
 
   return (
     <div className="min-h-screen bg-[#E8E6E1]">
@@ -127,16 +139,18 @@ export default function Register() {
           </TornPaper>
 
           {/* Date & Time */}
-          <div className="flex flex-wrap items-center justify-center gap-4 text-[#111111] mb-6">
-            <div className="flex items-center gap-2">
-              <Calendar className="w-5 h-5" />
-              <span className="font-bold">{format(new Date(episode.date), 'EEEE, MMMM d, yyyy')}</span>
+          {episode.date && (
+            <div className="flex flex-wrap items-center justify-center gap-4 text-[#111111] mb-6">
+              <div className="flex items-center gap-2">
+                <Calendar className="w-5 h-5" />
+                <span className="font-bold">{format(new Date(episode.date), 'EEEE, MMMM d, yyyy')}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-5 h-5" />
+                <span className="font-bold">{format(new Date(episode.date), 'h:mm a')}</span>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <Clock className="w-5 h-5" />
-              <span className="font-bold">{format(new Date(episode.date), 'h:mm a')}</span>
-            </div>
-          </div>
+          )}
         </div>
 
         {/* Main Content Grid */}
