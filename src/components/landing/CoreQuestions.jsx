@@ -3,7 +3,7 @@ import TornPaper from '../TornPaper';
 
 const questions = [
   "When AI can act, what actually stops it?",
-  "What does "authorization" really mean for AI agents?",
+  'What does "authorization" really mean for AI agents?',
   "Can NIST CSF keep up with agentic AI?",
   "What breaks first when MCP goes live?"
 ];
