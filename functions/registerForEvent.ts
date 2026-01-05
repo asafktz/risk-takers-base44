@@ -10,9 +10,9 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'Name and email are required' }, { status: 400 });
         }
 
-        const demioApiKey = Deno.env.get("DEMIO_API_KEY");
-        if (!demioApiKey) {
-            return Response.json({ error: 'Demio API key not configured' }, { status: 500 });
+        const demioApiSecret = Deno.env.get("DemioAPISECRET");
+        if (!demioApiSecret) {
+            return Response.json({ error: 'Demio API secret not configured' }, { status: 500 });
         }
 
         // Call Demio API
@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
-                'Api-Key': demioApiKey
+                'Api-Secret': demioApiSecret
             },
             body: JSON.stringify({
                 id: eventId || null,

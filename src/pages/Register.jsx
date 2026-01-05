@@ -17,6 +17,7 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null); // 'success' or 'error'
   const [message, setMessage] = useState('');
+  const [joinLink, setJoinLink] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -36,6 +37,7 @@ export default function Register() {
       if (data.success) {
         setStatus('success');
         setMessage('Successfully registered! Check your email for confirmation.');
+        setJoinLink(data.data.join_link || '');
         setFormData({ name: '', email: '', eventId: null, dateId: null, refUrl: '' });
       } else {
         setStatus('error');
@@ -85,10 +87,26 @@ export default function Register() {
                   </div>
                 </div>
                 <h3 className="text-2xl font-bold text-[#111111] mb-2">You're Registered!</h3>
-                <p className="text-[#666666] mb-6">{message}</p>
+                <p className="text-[#666666] mb-4">{message}</p>
+                {joinLink && (
+                  <div className="mb-6">
+                    <a 
+                      href={joinLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block bg-[#C0392B] hover:bg-[#A0301B] text-white font-bold px-8 py-3 rounded transition-colors"
+                    >
+                      Join Event Now
+                    </a>
+                  </div>
+                )}
                 <Button 
-                  onClick={() => setStatus(null)}
-                  className="bg-[#1F1F1F] hover:bg-[#111111]"
+                  onClick={() => {
+                    setStatus(null);
+                    setJoinLink('');
+                  }}
+                  variant="outline"
+                  className="border-2 border-[#1F1F1F]"
                 >
                   Register Another Person
                 </Button>
