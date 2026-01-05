@@ -19,10 +19,13 @@ Deno.serve(async (req) => {
             const episodes = await base44.asServiceRole.entities.Episode.list();
             const episode = episodes.find(ep => ep.id === episodeId);
             
+            console.log('Episode found:', episode);
+            
             if (episode) {
                 eventId = episode.event_id;
                 dateId = episode.date_id;
                 refUrl = episode.event_registration_url;
+                console.log('Extracted event details:', { eventId, dateId, refUrl });
             }
         }
 
