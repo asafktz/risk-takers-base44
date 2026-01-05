@@ -4,7 +4,7 @@ import TornPaper from '../TornPaper';
 export default function HostSection() {
   return (
     <section className="py-20 px-4 sm:px-8">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         {/* Section header */}
         <div className="mb-12">
           <TornPaper 
@@ -19,8 +19,8 @@ export default function HostSection() {
           </TornPaper>
         </div>
 
-        {/* Host card */}
-        <div className="flex flex-col md:flex-row gap-8 items-start">
+        {/* Host card - Asaf */}
+        <div className="flex flex-col md:flex-row gap-8 items-start mb-16">
           {/* Photo */}
           <div className="flex-shrink-0">
             <TornPaper variant="both" bgColor="#FFFFFF" rotate={1}>
@@ -51,6 +51,46 @@ export default function HostSection() {
               </p>
               <p>
                 He started Risk Takers because the most important conversations about AI and security weren't happening in public — and they needed to.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Team member - Inna */}
+        <div className="flex flex-col md:flex-row gap-8 items-start">
+          {/* Photo */}
+          <div className="flex-shrink-0">
+            <TornPaper variant="both" bgColor="#FFFFFF" rotate={-0.8}>
+              <div className="p-3">
+                <div className="w-48 h-56 bg-[#E5E3DE] overflow-hidden">
+                  <img 
+                    src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695b5a111214c1e0b6066ef6/3b04103cc_innakubovski.jpg"
+                    alt="Inna Kubovski"
+                    className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                  />
+                </div>
+              </div>
+            </TornPaper>
+          </div>
+
+          {/* Info */}
+          <div className="flex-1 pt-4">
+            <h3 className="text-3xl sm:text-4xl font-black text-[#111111] mb-2">
+              Inna Kubovski
+            </h3>
+            <p className="text-lg text-[#666666] italic mb-6">
+              All Things Marketing
+            </p>
+            
+            <div className="space-y-4 text-[#333333] leading-relaxed">
+              <p>
+                Inna Kubovski is a cybersecurity and AI-focused marketing leader who works closely with startups to help them clearly articulate complex technical products and bring them to market.
+              </p>
+              <p>
+                With experience spanning fractional CMO roles, AI startup advisory, and hands-on GTM execution, she specializes in translating deep technical value into clear positioning, demand generation, and growth strategies.
+              </p>
+              <p>
+                Inna consistently writes about AI agents, security, and the real-world challenges of communicating risk and innovation—bridging the gap between builders, buyers, and the rapidly evolving AI security landscape.
               </p>
             </div>
           </div>
