@@ -5,8 +5,8 @@ Deno.serve(async (req) => {
         const base44 = createClientFromRequest(req);
         const user = await base44.auth.me();
 
-        if (user?.role !== 'admin') {
-            return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+        if (!user || (user.role !== 'admin' && user.role !== 'producer')) {
+            return Response.json({ error: 'Forbidden: Admin or Producer access required' }, { status: 403 });
         }
 
         const { description, images } = await req.json();
