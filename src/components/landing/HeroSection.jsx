@@ -1,6 +1,8 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
 import TornPaper from '../TornPaper';
 import { Button } from '@/components/ui/button';
 
@@ -68,14 +70,14 @@ export default function HeroSection() {
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row gap-4">
-          {nextEpisode?.registration_link ? (
+          {nextEpisode ? (
             <Button 
               asChild
               className="bg-[#1F1F1F] hover:bg-[#111111] text-white px-8 py-6 text-base font-bold tracking-wide transition-all hover:translate-y-[-2px]"
             >
-              <a href={nextEpisode.registration_link} target="_blank" rel="noopener noreferrer">
+              <Link to={`${createPageUrl('Register')}?episodeId=${nextEpisode.id}`}>
                 Register for the Next Episode
-              </a>
+              </Link>
             </Button>
           ) : (
             <Button 
