@@ -1,8 +1,19 @@
 import React from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
 import TornPaper from '../TornPaper';
 import { Button } from '@/components/ui/button';
 
 export default function HeroSection() {
+  const { data: nextEpisode } = useQuery({
+    queryKey: ['nextEpisode'],
+    queryFn: async () => {
+      const episodes = await base44.entities.Episode.list('date');
+      const now = new Date();
+      const upcoming = episodes.filter(ep => new Date(ep.date) >= now);
+      return upcoming[0] || null;
+    }
+  });
   return (
     <section className="min-h-[90vh] relative overflow-hidden px-4 sm:px-8 pt-8 pb-16">
       {/* Background texture noise */}
@@ -57,11 +68,23 @@ export default function HeroSection() {
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row gap-4">
-          <Button 
-            className="bg-[#1F1F1F] hover:bg-[#111111] text-white px-8 py-6 text-base font-bold tracking-wide transition-all hover:translate-y-[-2px]"
-          >
-            Register for the Next Episode
-          </Button>
+          {nextEpisode?.registration_link ? (
+            <Button 
+              asChild
+              className="bg-[#1F1F1F] hover:bg-[#111111] text-white px-8 py-6 text-base font-bold tracking-wide transition-all hover:translate-y-[-2px]"
+            >
+              <a href={nextEpisode.registration_link} target="_blank" rel="noopener noreferrer">
+                Register for the Next Episode
+              </a>
+            </Button>
+          ) : (
+            <Button 
+              disabled
+              className="bg-[#1F1F1F] hover:bg-[#111111] text-white px-8 py-6 text-base font-bold tracking-wide transition-all hover:translate-y-[-2px]"
+            >
+              Register for the Next Episode
+            </Button>
+          )}
           <Button 
             variant="outline"
             className="border-2 border-[#1F1F1F] text-[#1F1F1F] bg-transparent hover:bg-[#1F1F1F] hover:text-white px-8 py-6 text-base font-bold tracking-wide transition-all"
