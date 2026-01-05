@@ -4,10 +4,26 @@ Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
         
-        const { name, email, eventId, dateId, refUrl } = await req.json();
+        const { name, email, episodeId } = await req.json();
 
         if (!name || !email) {
             return Response.json({ error: 'Name and email are required' }, { status: 400 });
+        }
+
+        // Get episode data to retrieve event details
+        let eventId = null;
+        let dateId = null;
+        let refUrl = null;
+
+        if (episodeId) {
+            const episodes = await base44.asServiceRole.entities.Episode.list();
+            const episode = episodes.find(ep => ep.id === episodeId);
+            
+            if (episode) {
+                eventId = episode.event_id;
+                dateId = episode.date_id;
+                refUrl = episode.event_registration_url;
+            }
         }
 
         const demioApiSecret = Deno.env.get("DemioAPISECRET");

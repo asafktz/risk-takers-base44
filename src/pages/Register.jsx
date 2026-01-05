@@ -1,18 +1,33 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
+import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import TornPaper from '../components/TornPaper';
-import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Loader2, CheckCircle2, AlertCircle, Calendar, Clock } from 'lucide-react';
+import { format } from 'date-fns';
 
 export default function Register() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const episodeId = urlParams.get('episodeId');
+
+  const { data: episode, isLoading: loadingEpisode } = useQuery({
+    queryKey: ['episode', episodeId],
+    queryFn: async () => {
+      if (!episodeId) return null;
+      const episodes = await base44.entities.Episode.list();
+      return episodes.find(ep => ep.id === episodeId);
+    },
+    enabled: !!episodeId
+  });
+
   const [formData, setFormData] = useState({
     name: '',
     email: ''
   });
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState(null); // 'success' or 'error'
+  const [status, setStatus] = useState(null);
   const [message, setMessage] = useState('');
   const [joinLink, setJoinLink] = useState('');
 
@@ -25,7 +40,8 @@ export default function Register() {
     try {
       const { data } = await base44.functions.invoke('registerForEvent', {
         name: formData.name,
-        email: formData.email
+        email: formData.email,
+        episodeId: episodeId
       });
 
       if (data.success) {
@@ -45,6 +61,28 @@ export default function Register() {
     }
   };
 
+  if (loadingEpisode) {
+    return (
+      <div className="min-h-screen bg-[#E8E6E1] flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-[#666666]" />
+      </div>
+    );
+  }
+
+  if (episodeId && !episode) {
+    return (
+      <div className="min-h-screen bg-[#E8E6E1] flex items-center justify-center p-4">
+        <Card className="max-w-md">
+          <CardContent className="pt-6 text-center">
+            <AlertCircle className="w-12 h-12 text-red-600 mx-auto mb-4" />
+            <h2 className="text-xl font-bold text-[#111111] mb-2">Episode Not Found</h2>
+            <p className="text-[#666666]">The episode you're trying to register for could not be found.</p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#E8E6E1] flex items-center justify-center p-4">
       <div className="max-w-2xl w-full">
@@ -60,9 +98,25 @@ export default function Register() {
               Register for Risk Takers
             </h1>
           </TornPaper>
-          <p className="text-lg text-[#666666] max-w-lg mx-auto">
-            Join us for honest conversations about AI adoption in production
-          </p>
+          {episode ? (
+            <div className="max-w-lg mx-auto">
+              <h2 className="text-2xl font-black text-[#111111] mb-3">{episode.title}</h2>
+              <div className="flex items-center justify-center gap-4 text-[#666666]">
+                <div className="flex items-center gap-2">
+                  <Calendar className="w-4 h-4" />
+                  <span>{format(new Date(episode.date), 'PPP')}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4" />
+                  <span>{format(new Date(episode.date), 'p')}</span>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <p className="text-lg text-[#666666] max-w-lg mx-auto">
+              Join us for honest conversations about AI adoption in production
+            </p>
+          )}
         </div>
 
         {/* Registration Form */}
