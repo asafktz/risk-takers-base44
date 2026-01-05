@@ -90,6 +90,17 @@ Deno.serve(async (req) => {
             }, { status: demioResponse.status });
         }
 
+        // Save attendee to database
+        const attendeeData = {
+            full_name: name,
+            email: email,
+            episode_id: episodeId || null,
+            hash: result[0]?.hash || null,
+            join_link: result[0]?.join_link || null
+        };
+
+        await base44.asServiceRole.entities.Attendee.create(attendeeData);
+
         return Response.json({
             success: true,
             data: result,
