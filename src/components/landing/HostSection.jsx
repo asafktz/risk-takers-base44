@@ -1,5 +1,6 @@
 import React from 'react';
 import TornPaper from '../TornPaper';
+import { Linkedin } from 'lucide-react';
 
 export default function HostSection() {
   return (
@@ -38,9 +39,19 @@ export default function HostSection() {
 
           {/* Info */}
           <div className="flex-1 pt-4">
-            <h3 className="text-3xl sm:text-4xl font-black text-[#111111] mb-2">
-              Asaf Katz
-            </h3>
+            <div className="flex items-center gap-3 mb-2">
+              <h3 className="text-3xl sm:text-4xl font-black text-[#111111]">
+                Asaf Katz
+              </h3>
+              <a 
+                href="https://www.linkedin.com/in/asafkatz/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-[#0077B5] hover:text-[#006399] transition-colors"
+              >
+                <Linkedin className="w-7 h-7" />
+              </a>
+            </div>
             <p className="text-lg text-[#666666] italic mb-6">
               Cybersecurity Investor & Advisor
             </p>
@@ -75,9 +86,19 @@ export default function HostSection() {
 
           {/* Info */}
           <div className="flex-1 pt-4">
-            <h3 className="text-3xl sm:text-4xl font-black text-[#111111] mb-2">
-              Inna Kubovski
-            </h3>
+            <div className="flex items-center gap-3 mb-2">
+              <h3 className="text-3xl sm:text-4xl font-black text-[#111111]">
+                Inna Kubovski
+              </h3>
+              <a 
+                href="https://www.linkedin.com/in/kubovski/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-[#0077B5] hover:text-[#006399] transition-colors"
+              >
+                <Linkedin className="w-7 h-7" />
+              </a>
+            </div>
             <p className="text-lg text-[#666666] italic mb-6">
               All Things Marketing
             </p>
