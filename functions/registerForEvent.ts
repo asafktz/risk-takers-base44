@@ -33,6 +33,26 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'Demio API credentials not configured' }, { status: 500 });
         }
 
+        // Prepare request body
+        const requestBody = {
+            id: eventId || null,
+            ref_url: refUrl || null,
+            date_id: dateId || null,
+            name: name,
+            email: email
+        };
+
+        console.log('Demio API Request:', {
+            url: 'https://my.demio.com/api/v1/event/register',
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Api-Key': demioApiKey,
+                'Api-Secret': '***'
+            },
+            body: requestBody
+        });
+
         // Call Demio API
         const demioResponse = await fetch('https://my.demio.com/api/v1/event/register', {
             method: 'PUT',
@@ -41,29 +61,31 @@ Deno.serve(async (req) => {
                 'Api-Key': demioApiKey,
                 'Api-Secret': demioApiSecret
             },
-            body: JSON.stringify({
-                id: eventId || null,
-                ref_url: refUrl || null,
-                date_id: dateId || null,
-                name: name,
-                email: email
-            })
+            body: JSON.stringify(requestBody)
         });
 
+        const result = await demioResponse.json();
+        console.log('Demio API Response:', result);
+
         if (!demioResponse.ok) {
-            const errorText = await demioResponse.text();
-            console.error('Demio API error:', errorText);
+            console.error('Demio API error:', result);
             return Response.json({ 
                 error: 'Failed to register for event',
-                details: errorText 
+                details: result,
+                debug: {
+                    request: requestBody,
+                    response: result
+                }
             }, { status: demioResponse.status });
         }
 
-        const result = await demioResponse.json();
-
         return Response.json({
             success: true,
-            data: result
+            data: result,
+            debug: {
+                request: requestBody,
+                response: result
+            }
         });
     } catch (error) {
         console.error('Error:', error);

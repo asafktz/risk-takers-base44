@@ -45,18 +45,26 @@ export default function Register() {
         episodeId: episodeId
       });
 
+      console.log('Registration response:', data);
+      
       if (data.success) {
         setStatus('success');
         setMessage('Successfully registered! Check your email for confirmation.');
         setJoinLink(data.data.join_link || '');
+        setDebugInfo(data.debug);
         setFormData({ name: '', email: '' });
       } else {
         setStatus('error');
         setMessage('Something went wrong. Please try again.');
+        setDebugInfo(data.debug);
       }
     } catch (error) {
+      console.error('Registration error:', error);
       setStatus('error');
       setMessage(error.response?.data?.error || 'Failed to register. Please try again.');
+      if (error.response?.data?.debug) {
+        setDebugInfo(error.response.data.debug);
+      }
     } finally {
       setLoading(false);
     }
@@ -153,12 +161,29 @@ export default function Register() {
                   onClick={() => {
                     setStatus(null);
                     setJoinLink('');
+                    setDebugInfo(null);
                   }}
                   variant="outline"
                   className="border-2 border-[#1F1F1F]"
                 >
                   Register Another Person
                 </Button>
+                
+                {debugInfo && (
+                  <div className="mt-6 p-4 bg-gray-100 rounded text-left text-xs">
+                    <p className="font-bold mb-2">Debug Info:</p>
+                    <div className="space-y-2">
+                      <div>
+                        <p className="font-semibold">Request:</p>
+                        <pre className="bg-white p-2 rounded overflow-auto">{JSON.stringify(debugInfo.request, null, 2)}</pre>
+                      </div>
+                      <div>
+                        <p className="font-semibold">Response:</p>
+                        <pre className="bg-white p-2 rounded overflow-auto">{JSON.stringify(debugInfo.response, null, 2)}</pre>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -191,12 +216,30 @@ export default function Register() {
                 </div>
 
                 {status === 'error' && (
-                  <div className="flex items-start gap-3 p-4 bg-red-50 border-2 border-red-300 rounded">
-                    <AlertCircle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="font-bold text-red-900">Registration Failed</p>
-                      <p className="text-sm text-red-700">{message}</p>
+                  <div>
+                    <div className="flex items-start gap-3 p-4 bg-red-50 border-2 border-red-300 rounded">
+                      <AlertCircle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
+                      <div>
+                        <p className="font-bold text-red-900">Registration Failed</p>
+                        <p className="text-sm text-red-700">{message}</p>
+                      </div>
                     </div>
+                    
+                    {debugInfo && (
+                      <div className="mt-4 p-4 bg-gray-100 rounded text-left text-xs">
+                        <p className="font-bold mb-2">Debug Info:</p>
+                        <div className="space-y-2">
+                          <div>
+                            <p className="font-semibold">Request:</p>
+                            <pre className="bg-white p-2 rounded overflow-auto">{JSON.stringify(debugInfo.request, null, 2)}</pre>
+                          </div>
+                          <div>
+                            <p className="font-semibold">Response:</p>
+                            <pre className="bg-white p-2 rounded overflow-auto">{JSON.stringify(debugInfo.response, null, 2)}</pre>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
 
