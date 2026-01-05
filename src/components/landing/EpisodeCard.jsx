@@ -13,7 +13,8 @@ export default function EpisodeCard({ episode }) {
     description,
     date,
     times,
-    isLive
+    isLive,
+    registration_link
   } = episode;
 
   return (
@@ -115,11 +116,23 @@ export default function EpisodeCard({ episode }) {
           </div>
 
           {/* CTA */}
-          <Button 
-            className="w-full bg-[#1F1F1F] hover:bg-[#111111] text-white font-bold py-5 transition-all hover:translate-y-[-2px]"
-          >
-            Register Live
-          </Button>
+          {registration_link ? (
+            <Button 
+              asChild
+              className="w-full bg-[#1F1F1F] hover:bg-[#111111] text-white font-bold py-5 transition-all hover:translate-y-[-2px]"
+            >
+              <a href={registration_link} target="_blank" rel="noopener noreferrer">
+                Register Live
+              </a>
+            </Button>
+          ) : (
+            <Button 
+              disabled
+              className="w-full bg-[#1F1F1F] hover:bg-[#111111] text-white font-bold py-5 transition-all hover:translate-y-[-2px]"
+            >
+              Register Live
+            </Button>
+          )}
         </div>
       </TornPaper>
     </div>
