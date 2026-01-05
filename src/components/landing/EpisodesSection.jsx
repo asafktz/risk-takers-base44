@@ -5,9 +5,18 @@ import EpisodeCard from './EpisodeCard';
 const episodes = [
   {
     title: "AI Security / Securing the Use of AI Is Going to Kill Me.",
-    guest: "Rock Lambros",
-    guestTitle: "Cybersecurity Leader & Advisor",
-    guestImage: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face",
+    guests: [
+      {
+        name: "Rock Lambros",
+        title: "CEO @ RockCyber | AI & Cybersecurity CxO Advisor",
+        image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695b5a111214c1e0b6066ef6/4b083dcf7_rocklambrose.jpg"
+      },
+      {
+        name: "Ari Marzuk",
+        title: "Senior AI Security Researcher",
+        image: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695b5a111214c1e0b6066ef6/57d57f231_arimarzuk.jpg"
+      }
+    ],
     description: "A conversation about IDEsaster, agentic risk, authorization, MCP, and what security leaders are learning the hard way.",
     date: "Tue, 20 Jan",
     times: {

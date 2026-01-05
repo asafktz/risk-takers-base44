@@ -7,6 +7,7 @@ export default function EpisodeCard({ episode }) {
   const {
     title,
     guest,
+    guests,
     guestTitle,
     guestImage,
     description,
@@ -31,28 +32,59 @@ export default function EpisodeCard({ episode }) {
       <TornPaper variant="both" bgColor="#FFFFFF" className="h-full">
         <div className="p-6 sm:p-8">
           {/* Guest photo and info */}
-          <div className="flex items-start gap-5 mb-6">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 overflow-hidden rounded-sm bg-[#E5E3DE]">
-              {guestImage ? (
-                <img 
-                  src={guestImage} 
-                  alt={guest}
-                  className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-3xl font-black text-[#666666]">
-                  {guest.charAt(0)}
-                </div>
-              )}
+          {guests ? (
+            <div className="mb-6">
+              <p className="text-sm text-[#666666] mb-3">with</p>
+              <div className="flex gap-4 flex-wrap">
+                {guests.map((g, idx) => (
+                  <div key={idx} className="flex items-start gap-3">
+                    <div className="w-16 h-16 flex-shrink-0 overflow-hidden rounded-sm bg-[#E5E3DE]">
+                      {g.image ? (
+                        <img 
+                          src={g.image} 
+                          alt={g.name}
+                          className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-2xl font-black text-[#666666]">
+                          {g.name.charAt(0)}
+                        </div>
+                      )}
+                    </div>
+                    <div className="pt-1">
+                      <h4 className="text-base font-black text-[#111111]">{g.name}</h4>
+                      {g.title && (
+                        <p className="text-xs text-[#666666] mt-1">{g.title}</p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="pt-1">
-              <p className="text-sm text-[#666666] mb-1">with</p>
-              <h4 className="text-xl font-black text-[#111111]">{guest}</h4>
-              {guestTitle && (
-                <p className="text-sm text-[#666666] mt-1">{guestTitle}</p>
-              )}
+          ) : (
+            <div className="flex items-start gap-5 mb-6">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 overflow-hidden rounded-sm bg-[#E5E3DE]">
+                {guestImage ? (
+                  <img 
+                    src={guestImage} 
+                    alt={guest}
+                    className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-3xl font-black text-[#666666]">
+                    {guest.charAt(0)}
+                  </div>
+                )}
+              </div>
+              <div className="pt-1">
+                <p className="text-sm text-[#666666] mb-1">with</p>
+                <h4 className="text-xl font-black text-[#111111]">{guest}</h4>
+                {guestTitle && (
+                  <p className="text-sm text-[#666666] mt-1">{guestTitle}</p>
+                )}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Episode title */}
           <TornPaper variant="both" bgColor="#F4F2ED" className="mb-5" rotate={-0.3}>
