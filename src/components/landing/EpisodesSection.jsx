@@ -21,6 +21,7 @@ export default function EpisodesSection() {
         const episodeDate = new Date(ep.date);
         
         return {
+          id: ep.id,
           title: ep.title,
           guests: episodeGuests.map(g => ({
             name: g.name,
