@@ -9,10 +9,7 @@ import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 export default function Register() {
   const [formData, setFormData] = useState({
     name: '',
-    email: '',
-    eventId: null,
-    dateId: null,
-    refUrl: ''
+    email: ''
   });
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null); // 'success' or 'error'
@@ -28,17 +25,14 @@ export default function Register() {
     try {
       const { data } = await base44.functions.invoke('registerForEvent', {
         name: formData.name,
-        email: formData.email,
-        eventId: formData.eventId,
-        dateId: formData.dateId,
-        refUrl: formData.refUrl
+        email: formData.email
       });
 
       if (data.success) {
         setStatus('success');
         setMessage('Successfully registered! Check your email for confirmation.');
         setJoinLink(data.data.join_link || '');
-        setFormData({ name: '', email: '', eventId: null, dateId: null, refUrl: '' });
+        setFormData({ name: '', email: '' });
       } else {
         setStatus('error');
         setMessage('Something went wrong. Please try again.');
@@ -139,54 +133,6 @@ export default function Register() {
                     required
                     className="border-2 border-[#1F1F1F] focus:border-[#C0392B] text-lg"
                   />
-                </div>
-
-                <div className="border-t-2 border-[#E8E6E1] pt-6">
-                  <p className="text-sm text-[#666666] mb-4 italic">
-                    Optional: Specify event details (leave blank to register for the next available event)
-                  </p>
-                  
-                  <div className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-bold text-[#111111] mb-2">
-                        Event Registration URL
-                      </label>
-                      <Input
-                        type="url"
-                        placeholder="https://event.demio.com/..."
-                        value={formData.refUrl}
-                        onChange={(e) => setFormData({ ...formData, refUrl: e.target.value })}
-                        className="border-2 border-[#E8E6E1] focus:border-[#666666]"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-sm font-bold text-[#111111] mb-2">
-                          Event ID
-                        </label>
-                        <Input
-                          type="number"
-                          placeholder="123"
-                          value={formData.eventId || ''}
-                          onChange={(e) => setFormData({ ...formData, eventId: e.target.value ? parseInt(e.target.value) : null })}
-                          className="border-2 border-[#E8E6E1] focus:border-[#666666]"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-bold text-[#111111] mb-2">
-                          Date ID
-                        </label>
-                        <Input
-                          type="number"
-                          placeholder="35"
-                          value={formData.dateId || ''}
-                          onChange={(e) => setFormData({ ...formData, dateId: e.target.value ? parseInt(e.target.value) : null })}
-                          className="border-2 border-[#E8E6E1] focus:border-[#666666]"
-                        />
-                      </div>
-                    </div>
-                  </div>
                 </div>
 
                 {status === 'error' && (

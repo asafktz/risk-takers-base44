@@ -56,6 +56,9 @@ export default function EpisodesManager() {
       spotify_link: '',
       youtube_link: '',
       registration_link: '',
+      event_registration_url: '',
+      event_id: null,
+      date_id: null,
       guest_ids: [],
       is_live: false,
       status: 'upcoming'
@@ -119,7 +122,26 @@ export default function EpisodesManager() {
               value={formData.registration_link || ''}
               onChange={(e) => setFormData({ ...formData, registration_link: e.target.value })}
             />
-            
+            <Input
+              placeholder="Event Registration URL (Demio)"
+              value={formData.event_registration_url || ''}
+              onChange={(e) => setFormData({ ...formData, event_registration_url: e.target.value })}
+            />
+            <div className="grid grid-cols-2 gap-4">
+              <Input
+                type="number"
+                placeholder="Event ID (Demio)"
+                value={formData.event_id || ''}
+                onChange={(e) => setFormData({ ...formData, event_id: e.target.value ? parseInt(e.target.value) : null })}
+              />
+              <Input
+                type="number"
+                placeholder="Date ID (Demio)"
+                value={formData.date_id || ''}
+                onChange={(e) => setFormData({ ...formData, date_id: e.target.value ? parseInt(e.target.value) : null })}
+              />
+            </div>
+
             <div>
               <label className="text-sm font-medium mb-2 block">Status</label>
               <Select value={formData.status} onValueChange={(value) => setFormData({ ...formData, status: value })}>
