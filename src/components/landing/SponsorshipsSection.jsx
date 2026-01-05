@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import TornPaper from '../TornPaper';
-import { Button } from '@/components/ui/button';
 import { Check } from 'lucide-react';
+import SponsorshipForm from './SponsorshipForm';
 
 const principles = [
   "Disclosed",
@@ -11,6 +11,8 @@ const principles = [
 ];
 
 export default function SponsorshipsSection() {
+  const [showForm, setShowForm] = useState(false);
+
   return (
     <section className="py-20 px-4 sm:px-8 bg-[#1F1F1F]">
       <div className="max-w-4xl mx-auto">
@@ -53,12 +55,16 @@ export default function SponsorshipsSection() {
                 ))}
               </ul>
 
-              <Button 
-                variant="outline"
-                className="border-2 border-[#1F1F1F] text-[#1F1F1F] bg-transparent hover:bg-[#1F1F1F] hover:text-white px-6 py-5 text-base font-bold tracking-wide transition-all"
-              >
-                Inquire About Sponsorships
-              </Button>
+              {!showForm ? (
+                <button
+                  onClick={() => setShowForm(true)}
+                  className="border-2 border-[#1F1F1F] text-[#1F1F1F] bg-transparent hover:bg-[#1F1F1F] hover:text-white px-6 py-5 text-base font-bold tracking-wide transition-all"
+                >
+                  Inquire About Sponsorships
+                </button>
+              ) : (
+                <SponsorshipForm />
+              )}
             </div>
           </TornPaper>
         </div>
