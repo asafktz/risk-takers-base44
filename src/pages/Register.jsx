@@ -30,6 +30,7 @@ export default function Register() {
   const [status, setStatus] = useState(null);
   const [message, setMessage] = useState('');
   const [joinLink, setJoinLink] = useState('');
+  const [debugInfo, setDebugInfo] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
