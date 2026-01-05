@@ -27,7 +27,7 @@ export default function HostSection() {
               <div className="p-3">
                 <div className="w-48 h-56 bg-[#E5E3DE] overflow-hidden">
                   <img 
-                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=500&fit=crop&crop=face"
+                    src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/695b5a111214c1e0b6066ef6/0a0be976c_1628702269205.jpeg"
                     alt="Asaf Katz"
                     className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
                   />
