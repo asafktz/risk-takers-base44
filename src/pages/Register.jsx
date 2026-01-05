@@ -96,10 +96,12 @@ export default function Register() {
 
   const { episode, guests } = episodeData || {};
 
+  if (!episode) return null;
+
   return (
     <div className="min-h-screen bg-[#E8E6E1]">
       {/* Hero Section */}
-      {episode?.hero_image && (
+      {episode.hero_image && (
         <div className="w-full h-[400px] relative overflow-hidden">
           <img 
             src={episode.hero_image}
@@ -120,7 +122,7 @@ export default function Register() {
             rotate={-0.5}
           >
             <h1 className="px-8 py-5 text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
-              {episode?.title}
+              {episode.title}
             </h1>
           </TornPaper>
 
@@ -142,7 +144,7 @@ export default function Register() {
           {/* Left Column - Episode Details */}
           <div className="lg:col-span-2 space-y-8">
             {/* Long Description */}
-            {episode?.long_description && (
+            {episode.long_description && (
               <Card className="border-4 border-[#1F1F1F]">
                 <CardContent className="p-6 bg-white">
                   <h2 className="text-2xl font-black text-[#111111] mb-4">About This Episode</h2>
