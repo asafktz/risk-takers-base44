@@ -22,25 +22,29 @@ export default function AboutSection() {
         {/* Main copy */}
         <div className="space-y-6 text-lg sm:text-xl text-[#333333] leading-relaxed">
           <p>
-            Risk Takers is a live conversation series exploring what happens when technology moves faster than our controls.
+            Risk Takers is a show about what really happens when AI moves from "pilot" to "production" across a company.
           </p>
-          
+
           <p>
-            Hosted by <strong className="text-[#111111]">Asaf Katz</strong>, the show brings together operators, founders, investors, and security leaders to talk honestly about risk, failure modes, and tradeoffs — especially as AI systems begin to act, not just advise.
+            AI adoption is not just a tech project. It changes how teams work, how data moves, how decisions get made, and how risk shows up. Most companies are moving fast. The guardrails are not keeping up.
+          </p>
+
+          <p>
+            We bring in the people who live this every day: security leaders, privacy and compliance teams, CTOs, operators, builders, and researchers.
           </p>
 
           {/* Stacked statements */}
           <div className="pt-6 space-y-2">
             <TornPaper variant="right" bgColor="#FFFFFF" className="inline-block" rotate={0.3}>
-              <p className="px-4 py-2 text-[#111111] font-bold">No slides.</p>
+              <p className="px-4 py-2 text-[#111111] font-bold">No hype.</p>
             </TornPaper>
             <br />
             <TornPaper variant="right" bgColor="#FFFFFF" className="inline-block" rotate={-0.4}>
-              <p className="px-4 py-2 text-[#111111] font-bold">No sales pitches.</p>
+              <p className="px-4 py-2 text-[#111111] font-bold">No vendor pitches.</p>
             </TornPaper>
             <br />
             <TornPaper variant="right" bgColor="#FFFFFF" className="inline-block" rotate={0.2}>
-              <p className="px-4 py-2 text-[#111111] font-bold">No rehearsed answers.</p>
+              <p className="px-4 py-2 text-[#111111] font-bold">Just real stories, real tradeoffs, and practical playbooks.</p>
             </TornPaper>
           </div>
         </div>

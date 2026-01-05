@@ -52,7 +52,7 @@ export default function HeroSection() {
 
         {/* Subhead */}
         <p className="text-lg sm:text-xl text-[#333333] max-w-2xl mb-12 leading-relaxed">
-          Conversations at the edge of AI, cybersecurity, governance, and real-world risk.
+          Real stories and practical playbooks from security leaders, compliance teams, and operators navigating AI adoption.
         </p>
 
         {/* CTAs */}
