@@ -42,26 +42,35 @@ Deno.serve(async (req) => {
             email: email
         };
 
-        console.log('Demio API Request:', {
-            url: 'https://my.demio.com/api/v1/event/register',
-            method: 'PUT',
+        // Build query string for GET request
+        const queryParams = new URLSearchParams({
+            id: eventId || '',
+            ref_url: refUrl || '',
+            date_id: dateId || '',
+            name: name,
+            email: email
+        }).toString();
+
+        const webhookUrl = `https://primary-production-26808.up.railway.app/webhook-test/bcea0fb7-0c87-4a15-82d7-3dbc57ce16d2?${queryParams}`;
+
+        console.log('Webhook Request:', {
+            url: webhookUrl,
+            method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
                 'Api-Key': demioApiKey,
                 'Api-Secret': '***'
-            },
-            body: requestBody
+            }
         });
 
-        // Call Demio API
-        const demioResponse = await fetch('https://my.demio.com/api/v1/event/register', {
-            method: 'PUT',
+        // Call Webhook
+        const demioResponse = await fetch(webhookUrl, {
+            method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
                 'Api-Key': demioApiKey,
                 'Api-Secret': demioApiSecret
-            },
-            body: JSON.stringify(requestBody)
+            }
         });
 
         const result = await demioResponse.json();
