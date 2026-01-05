@@ -55,6 +55,7 @@ export default function EpisodesManager() {
       date: '',
       spotify_link: '',
       youtube_link: '',
+      registration_link: '',
       guest_ids: [],
       is_live: false,
       status: 'upcoming'
@@ -112,6 +113,11 @@ export default function EpisodesManager() {
               placeholder="YouTube Link"
               value={formData.youtube_link || ''}
               onChange={(e) => setFormData({ ...formData, youtube_link: e.target.value })}
+            />
+            <Input
+              placeholder="Registration Link"
+              value={formData.registration_link || ''}
+              onChange={(e) => setFormData({ ...formData, registration_link: e.target.value })}
             />
             
             <div>
