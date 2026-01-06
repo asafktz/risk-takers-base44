@@ -94,7 +94,8 @@ Deno.serve(async (req) => {
         const attendeeData = {
             full_name: name,
             email: email,
-            episode_id: episodeId || null,
+            episode_ids: episodeId ? [episodeId] : [],
+            subscription_type: 'episode',
             hash: result[0]?.hash || null,
             join_link: result[0]?.join_link || null
         };

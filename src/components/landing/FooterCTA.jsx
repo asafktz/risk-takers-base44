@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import SubscribeDialog from '../SubscribeDialog';
 
 export default function FooterCTA() {
+  const [subscribeOpen, setSubscribeOpen] = useState(false);
+
   return (
     <section className="py-24 px-4 sm:px-8 relative overflow-hidden">
       {/* Top torn edge */}
