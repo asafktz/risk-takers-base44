@@ -19,7 +19,8 @@ export default function EpisodeCard({ episode }) {
     isLive,
     registration_link,
     spotify_link,
-    youtube_link
+    youtube_link,
+    slug
   } = episode;
   
   const hasRecording = spotify_link || youtube_link;
@@ -127,9 +128,15 @@ export default function EpisodeCard({ episode }) {
             asChild
             className="w-full bg-[#1F1F1F] hover:bg-[#111111] text-white font-bold py-5 transition-all hover:translate-y-[-2px]"
           >
-            <Link to={`${createPageUrl('Episode')}?episodeId=${id}`}>
-              {isLive ? 'Register Live' : hasRecording ? 'View Episode' : 'Learn More'}
-            </Link>
+            {slug ? (
+              <Link to={createPageUrl(slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(''))}>
+                {isLive ? 'Register Live' : hasRecording ? 'View Episode' : 'Learn More'}
+              </Link>
+            ) : (
+              <a href={registration_link || '#'} target="_blank" rel="noopener noreferrer">
+                {isLive ? 'Register Live' : hasRecording ? 'View Episode' : 'Learn More'}
+              </a>
+            )}
           </Button>
         </div>
       </TornPaper>

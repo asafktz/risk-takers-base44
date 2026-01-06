@@ -22,6 +22,7 @@ export default function EpisodesSection() {
         
         return {
           id: ep.id,
+          slug: ep.slug,
           title: ep.title,
           guests: episodeGuests.map(g => ({
             name: g.name,
