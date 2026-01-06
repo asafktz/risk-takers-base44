@@ -17,8 +17,12 @@ export default function EpisodeCard({ episode }) {
     date,
     times,
     isLive,
-    registration_link
+    registration_link,
+    spotify_link,
+    youtube_link
   } = episode;
+  
+  const hasRecording = spotify_link || youtube_link;
 
   return (
     <div className="relative">
@@ -123,10 +127,9 @@ export default function EpisodeCard({ episode }) {
             asChild
             className="w-full bg-[#1F1F1F] hover:bg-[#111111] text-white font-bold py-5 transition-all hover:translate-y-[-2px]"
           >
-           <Link to="https://my.demio.com/ref/MwepX9rdxdQzUVtr">
-  Register Live
-</Link>
-
+            <Link to={`${createPageUrl('Episode')}?episodeId=${id}`}>
+              {isLive ? 'Register Live' : hasRecording ? 'View Episode' : 'Learn More'}
+            </Link>
           </Button>
         </div>
       </TornPaper>

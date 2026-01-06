@@ -13,22 +13,26 @@ export default function Episode() {
   const urlParams = new URLSearchParams(window.location.search);
   const episodeId = urlParams.get('episodeId');
 
-  const { data: episodeData, isLoading: loadingEpisode } = useQuery({
+  const { data: episodeData, isLoading: loadingEpisode, error } = useQuery({
     queryKey: ['episode', episodeId],
     queryFn: async () => {
-      if (!episodeId) return null;
-      const episodes = await base44.entities.Episode.list();
-      const episode = episodes.find(ep => ep.id === episodeId);
+      if (!episodeId) throw new Error('No episode ID provided');
       
-      if (!episode) return null;
+      const [episodes, guests] = await Promise.all([
+        base44.entities.Episode.list(),
+        base44.entities.Guest.list()
+      ]);
+      
+      const episode = episodes.find(ep => ep.id === episodeId);
+      if (!episode) throw new Error('Episode not found');
 
-      const guests = await base44.entities.Guest.list();
       const episodeGuests = episode.guest_ids?.map(guestId => 
         guests.find(g => g.id === guestId)
       ).filter(Boolean) || [];
 
       return { episode, guests: episodeGuests };
     },
+    retry: false,
     enabled: !!episodeId
   });
 

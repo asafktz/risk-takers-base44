@@ -37,8 +37,7 @@ export default function EpisodesSection() {
           isLive: ep.is_live,
           spotify_link: ep.spotify_link,
           youtube_link: ep.youtube_link,
-          registration_link: ep.registration_link,
-          episode_id: ep.id
+          registration_link: ep.registration_link
         };
       });
     }
