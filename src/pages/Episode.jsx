@@ -74,8 +74,12 @@ export default function Episode() {
     setEmailSignupStatus(null);
 
     try {
-      // TODO: Implement email list signup
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await base44.entities.Attendee.create({
+        full_name: emailSignupForm.name || 'Newsletter Subscriber',
+        email: emailSignupForm.email,
+        episode_ids: [],
+        subscription_type: 'newsletter'
+      });
       setEmailSignupStatus('success');
       setEmailSignupForm({ email: '' });
     } catch (error) {

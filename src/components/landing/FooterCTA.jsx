@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import TornPaper from '../TornPaper';
 import { Button } from '@/components/ui/button';
+import SubscribeDialog from '../SubscribeDialog';
 
 export default function FooterCTA() {
   return (
@@ -41,10 +42,12 @@ export default function FooterCTA() {
           </Button>
           <Button 
             variant="outline"
+            onClick={() => setSubscribeOpen(true)}
             className="border-2 border-[#1F1F1F] text-[#1F1F1F] bg-transparent hover:bg-[#1F1F1F] hover:text-white px-8 py-6 text-base font-bold tracking-wide transition-all"
           >
             Subscribe for Updates
           </Button>
+          <SubscribeDialog open={subscribeOpen} onOpenChange={setSubscribeOpen} />
         </div>
       </div>
 

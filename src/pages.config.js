@@ -1,14 +1,14 @@
 import Admin from './pages/Admin';
+import Episode from './pages/Episode';
 import Home from './pages/Home';
 import Register from './pages/Register';
-import Episode from './pages/Episode';
 
 
 export const PAGES = {
     "Admin": Admin,
+    "Episode": Episode,
     "Home": Home,
     "Register": Register,
-    "Episode": Episode,
 }
 
 export const pagesConfig = {
