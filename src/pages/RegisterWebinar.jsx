@@ -34,14 +34,12 @@ export default function RegisterWebinar() {
       const data = await response.json();
       console.log('Response data:', data);
       
-      // Check if response has a link field (any variation)
-      const link = data.link || data.join_link || data.url || data.joinLink || data.join_url;
-      
-      if (link) {
-        setJoinLink(link);
+      // Response is an array with [{hash, join_link}]
+      if (Array.isArray(data) && data.length > 0 && data[0].join_link) {
+        setJoinLink(data[0].join_link);
       } else {
-        console.error('No link found in response:', data);
-        setError(`Registration failed. Response: ${JSON.stringify(data)}`);
+        console.error('No join_link found in response:', data);
+        setError(`Registration failed. Please try again.`);
       }
     } catch (err) {
       console.error('Registration error:', err);
