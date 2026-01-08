@@ -25,11 +25,16 @@ export default function RegisterWebinar() {
       });
 
       const response = await fetch(`${WEBHOOK_URL}?${params.toString()}`, {
-        method: 'GET'
+        method: 'GET',
+        mode: 'cors'
       });
 
       console.log('Response status:', response.status);
       console.log('Response ok:', response.ok);
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
 
       const data = await response.json();
       console.log('Response data:', data);
@@ -43,7 +48,7 @@ export default function RegisterWebinar() {
       }
     } catch (err) {
       console.error('Registration error:', err);
-      setError(`Error: ${err.message}`);
+      setError(`Unable to register. Please check your connection and try again.`);
     } finally {
       setLoading(false);
     }
