@@ -11,7 +11,7 @@ export default function RegisterWebinar() {
   const [joinLink, setJoinLink] = useState('');
   const [error, setError] = useState('');
 
-  const WEBHOOK_URL = 'YOUR_WEBHOOK_URL_HERE'; // Will be updated
+  const WEBHOOK_URL = 'https://primary-production-26808.up.railway.app/webhook-test/bcea0fb7-0c87-4a15-82d7-3dbc57ce16d2';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
