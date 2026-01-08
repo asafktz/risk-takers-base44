@@ -96,6 +96,40 @@ export default function RegisterWebinar() {
               </CardContent>
             </Card>
 
+            {/* Event Description */}
+            <Card className="border-4 border-[#1F1F1F]">
+              <CardContent className="p-6 bg-white">
+                <h3 className="text-xl font-black text-[#111111] mb-4">About This Session</h3>
+                <div className="space-y-4 text-[#333333]">
+                  <p>
+                    When AI agents can write code, run tools, and take action, security changes fast. In this Risk Takers session, Asaf Katz sits down with Rock Lambros to explore the real risks emerging inside the IDE—and what actually works in practice.
+                  </p>
+                  <p className="font-medium text-[#111111]">Together, they'll dig into questions like:</p>
+                  <ul className="space-y-2 ml-4">
+                    <li className="flex gap-2">
+                      <span className="text-[#C0392B] font-bold">•</span>
+                      <span>When AI can act, what actually stops it?</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-[#C0392B] font-bold">•</span>
+                      <span>What does "authorization" really mean for AI agents?</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-[#C0392B] font-bold">•</span>
+                      <span>Can NIST CSF keep up with agentic AI?</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-[#C0392B] font-bold">•</span>
+                      <span>What breaks first when MCP goes live?</span>
+                    </li>
+                  </ul>
+                  <p className="italic text-[#666666]">
+                    A practical, no-hype conversation for security leaders, builders, and anyone navigating large-scale AI adoption.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Guests */}
             <Card className="border-4 border-[#1F1F1F]">
               <CardContent className="p-6 bg-white">
