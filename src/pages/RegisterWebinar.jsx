@@ -23,10 +23,10 @@ export default function RegisterWebinar() {
         email: formData.email
       });
       
-      console.log('Full response:', data);
-      
-      // Response is an array with [{hash, join_link}]
-      if (Array.isArray(data) && data.length > 0 && data[0]?.join_link) {
+      // Handle both array and object responses
+      if (data?.join_link) {
+        setJoinLink(data.join_link);
+      } else if (Array.isArray(data) && data.length > 0 && data[0]?.join_link) {
         setJoinLink(data[0].join_link);
       } else {
         console.error('Unexpected response format:', data);
