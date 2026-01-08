@@ -19,13 +19,13 @@ export default function RegisterWebinar() {
     setError('');
 
     try {
-      const response = await fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email
-        })
+      const params = new URLSearchParams({
+        name: formData.name,
+        email: formData.email
+      });
+
+      const response = await fetch(`${WEBHOOK_URL}?${params.toString()}`, {
+        method: 'GET'
       });
 
       console.log('Response status:', response.status);
