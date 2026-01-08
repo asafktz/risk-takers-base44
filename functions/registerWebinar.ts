@@ -1,6 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
 
-const WEBHOOK_URL = 'https://primary-production-26808.up.railway.app/webhook-test/bcea0fb7-0c87-4a15-82d7-3dbc57ce16d2';
+const WEBHOOK_URL = 'https://primary-production-26808.up.railway.app/webhook/bcea0fb7-0c87-4a15-82d7-3dbc57ce16d2';
 
 Deno.serve(async (req) => {
   try {
