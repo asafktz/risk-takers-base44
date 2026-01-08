@@ -28,16 +28,24 @@ export default function RegisterWebinar() {
         })
       });
 
+      console.log('Response status:', response.status);
+      console.log('Response ok:', response.ok);
+
       const data = await response.json();
+      console.log('Response data:', data);
       
-      if (data.link || data.join_link || data.url) {
-        setJoinLink(data.link || data.join_link || data.url);
+      // Check if response has a link field (any variation)
+      const link = data.link || data.join_link || data.url || data.joinLink || data.join_url;
+      
+      if (link) {
+        setJoinLink(link);
       } else {
-        setError('Registration failed. Please try again.');
+        console.error('No link found in response:', data);
+        setError(`Registration failed. Response: ${JSON.stringify(data)}`);
       }
     } catch (err) {
       console.error('Registration error:', err);
-      setError('Something went wrong. Please try again.');
+      setError(`Error: ${err.message}`);
     } finally {
       setLoading(false);
     }
