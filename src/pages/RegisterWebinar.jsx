@@ -23,12 +23,14 @@ export default function RegisterWebinar() {
         email: formData.email
       });
       
+      console.log('Full response:', data);
+      
       // Response is an array with [{hash, join_link}]
-      if (Array.isArray(data) && data.length > 0 && data[0].join_link) {
+      if (Array.isArray(data) && data.length > 0 && data[0]?.join_link) {
         setJoinLink(data[0].join_link);
       } else {
-        console.error('No join_link found in response:', data);
-        setError(`Registration failed. Please try again.`);
+        console.error('Unexpected response format:', data);
+        setError(`Registration failed. Response: ${JSON.stringify(data)}`);
       }
     } catch (err) {
       console.error('Registration error:', err);
