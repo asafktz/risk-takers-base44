@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
@@ -11,33 +12,16 @@ export default function RegisterWebinar() {
   const [joinLink, setJoinLink] = useState('');
   const [error, setError] = useState('');
 
-  const WEBHOOK_URL = 'https://primary-production-26808.up.railway.app/webhook-test/bcea0fb7-0c87-4a15-82d7-3dbc57ce16d2';
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
 
     try {
-      const params = new URLSearchParams({
+      const { data } = await base44.functions.invoke('registerWebinar', {
         name: formData.name,
         email: formData.email
       });
-
-      const response = await fetch(`${WEBHOOK_URL}?${params.toString()}`, {
-        method: 'GET',
-        mode: 'cors'
-      });
-
-      console.log('Response status:', response.status);
-      console.log('Response ok:', response.ok);
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = await response.json();
-      console.log('Response data:', data);
       
       // Response is an array with [{hash, join_link}]
       if (Array.isArray(data) && data.length > 0 && data[0].join_link) {
