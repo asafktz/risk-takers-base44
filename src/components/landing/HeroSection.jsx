@@ -17,7 +17,7 @@ export default function HeroSection() {
     }
   });
   return (
-    <section className="relative overflow-hidden px-4 sm:px-8 pt-8 pb-8">
+    <section className="relative overflow-hidden px-4 sm:px-8 pt-8 pb-24">
       {/* Background texture noise */}
       <div 
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
