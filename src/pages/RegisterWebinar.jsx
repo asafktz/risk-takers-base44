@@ -194,7 +194,29 @@ export default function RegisterWebinar() {
                         </div>
                       </div>
                       <h3 className="text-xl font-bold text-[#111111] mb-2">You're Registered!</h3>
-                      <p className="text-sm text-[#666666] mb-6">Check your email for confirmation details.</p>
+                      <p className="text-sm text-[#666666] mb-4">Check your email for confirmation details.</p>
+                      
+                      <div className="mb-6 p-3 bg-[#F4F2ED] border-2 border-[#E5E3DE] rounded">
+                        <p className="text-xs text-[#666666] mb-2 font-medium">Your Join Link:</p>
+                        <div className="flex items-center gap-2 p-2 bg-white border border-[#E5E3DE] rounded">
+                          <input 
+                            type="text" 
+                            readOnly 
+                            value={joinLink}
+                            className="flex-1 text-xs text-[#333333] bg-transparent border-none outline-none"
+                            onClick={(e) => e.target.select()}
+                          />
+                          <button
+                            onClick={() => {
+                              navigator.clipboard.writeText(joinLink);
+                            }}
+                            className="text-[#666666] hover:text-[#111111] text-xs font-medium"
+                          >
+                            Copy
+                          </button>
+                        </div>
+                      </div>
+
                       <a 
                         href={joinLink}
                         target="_blank"
