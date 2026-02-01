@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import EpisodesManager from '../components/admin/EpisodesManager';
 import GuestsManager from '../components/admin/GuestsManager';
 import AIEpisodeCreator from '../components/admin/AIEpisodeCreator';
+import GuestIntakeManager from '../components/admin/GuestIntakeManager';
 
 export default function Admin() {
   const [user, setUser] = useState(null);
@@ -44,10 +45,11 @@ export default function Admin() {
         </div>
 
         <Tabs defaultValue="ai" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 mb-8">
+          <TabsList className="grid w-full grid-cols-4 mb-8">
             <TabsTrigger value="ai">🤖 AI Episode Creator</TabsTrigger>
             <TabsTrigger value="episodes">📺 Episodes</TabsTrigger>
             <TabsTrigger value="guests">👥 Guests</TabsTrigger>
+            <TabsTrigger value="intake">📋 Guest Intakes</TabsTrigger>
           </TabsList>
 
           <TabsContent value="ai">
@@ -60,6 +62,10 @@ export default function Admin() {
 
           <TabsContent value="guests">
             <GuestsManager />
+          </TabsContent>
+
+          <TabsContent value="intake">
+            <GuestIntakeManager />
           </TabsContent>
         </Tabs>
       </div>
