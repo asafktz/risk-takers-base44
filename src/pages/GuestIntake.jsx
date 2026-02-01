@@ -53,10 +53,15 @@ export default function GuestIntake() {
       
       // Upload photo if provided
       if (photoFile && formData.photo_preference === 'upload') {
+        console.log('Uploading file:', photoFile);
         const uploadResult = await base44.integrations.Core.UploadFile({
           file: photoFile
         });
-        imageUrl = uploadResult?.file_url || uploadResult?.data?.file_url || '';
+        console.log('Upload result:', uploadResult);
+        imageUrl = uploadResult?.file_url || '';
+        if (!imageUrl) {
+          throw new Error('Failed to get file URL from upload');
+        }
       }
 
       // Create guest record
