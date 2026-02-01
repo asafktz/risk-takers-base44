@@ -11,10 +11,17 @@ export default function Admin() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    base44.auth.me().then(u => {
-      setUser(u);
-      setLoading(false);
-    });
+    base44.auth.me()
+      .then(u => {
+        setUser(u);
+      })
+      .catch(error => {
+        console.error("Auth error:", error);
+        setUser(null);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }, []);
 
   if (loading) {
