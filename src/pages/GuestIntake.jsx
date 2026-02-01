@@ -53,13 +53,11 @@ export default function GuestIntake() {
       
       // Upload photo if provided
       if (photoFile && formData.photo_preference === 'upload') {
-        const response = await base44.integrations.Core.UploadFile({
+        const { file_url } = await base44.integrations.Core.UploadFile({
           file: photoFile
         });
-        // Handle both direct response and axios response wrapper
-        imageUrl = response?.data?.file_url || response?.file_url || '';
+        imageUrl = file_url;
         if (!imageUrl) {
-          console.error('Upload response:', response);
           throw new Error('Failed to upload photo. Please try again.');
         }
       }
