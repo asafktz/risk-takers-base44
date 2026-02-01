@@ -53,10 +53,10 @@ export default function GuestIntake() {
       
       // Upload photo if provided
       if (photoFile && formData.photo_preference === 'upload') {
-        const { data: uploadData } = await base44.functions.invoke('uploadFile', {
+        const uploadResult = await base44.integrations.Core.UploadFile({
           file: photoFile
         });
-        imageUrl = uploadData?.file_url || '';
+        imageUrl = uploadResult?.file_url || '';
       }
 
       // Create guest record
