@@ -56,7 +56,7 @@ export default function GuestIntake() {
         const uploadResult = await base44.integrations.Core.UploadFile({
           file: photoFile
         });
-        imageUrl = uploadResult?.data?.file_url || '';
+        imageUrl = uploadResult?.file_url || uploadResult?.data?.file_url || '';
       }
 
       // Create guest record
