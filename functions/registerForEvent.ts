@@ -16,15 +16,14 @@ Deno.serve(async (req) => {
         let refUrl = null;
 
         if (episodeId) {
-            const episodes = await base44.asServiceRole.entities.Episode.list();
-            const episode = episodes.find(ep => ep.id === episodeId);
+            const episode = await base44.asServiceRole.entities.Episode.filter({ id: episodeId });
             
             console.log('Episode found:', episode);
             
-            if (episode) {
-                eventId = episode.event_id;
-                dateId = episode.date_id;
-                refUrl = episode.event_registration_url;
+            if (episode && episode.length > 0) {
+                eventId = episode[0].event_id;
+                dateId = episode[0].date_id;
+                refUrl = episode[0].event_registration_url;
                 console.log('Extracted event details:', { eventId, dateId, refUrl });
             }
         }
@@ -105,7 +104,7 @@ Deno.serve(async (req) => {
         // Send Slack notification
         try {
             const accessToken = await base44.asServiceRole.connectors.getAccessToken("slack");
-            const episodeTitle = episodeId ? (await base44.asServiceRole.entities.Episode.list()).find(ep => ep.id === episodeId)?.title : 'Newsletter';
+            const episodeTitle = episodeId ? (await base44.asServiceRole.entities.Episode.filter({ id: episodeId }))[0]?.title : 'Newsletter';
             
             await fetch('https://slack.com/api/chat.postMessage', {
                 method: 'POST',
