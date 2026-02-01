@@ -7,7 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Plus, Pencil, Trash2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, Upload, Loader2 } from 'lucide-react';
 import { format } from 'date-fns';
 
 export default function EpisodesManager() {
@@ -61,15 +61,49 @@ export default function EpisodesManager() {
       date_id: null,
       guest_ids: [],
       is_live: false,
-      status: 'upcoming'
+      status: 'upcoming',
+      hero_image: ''
     });
+    const [imageFile, setImageFile] = useState(null);
+    const [imagePreview, setImagePreview] = useState(episode?.hero_image || '');
+    const [uploading, setUploading] = useState(false);
 
-    const handleSubmit = (e) => {
+    const handleImageChange = (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        setImageFile(file);
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setImagePreview(reader.result);
+        };
+        reader.readAsDataURL(file);
+      }
+    };
+
+    const handleSubmit = async (e) => {
       e.preventDefault();
-      if (episode) {
-        updateMutation.mutate({ id: episode.id, data: formData });
-      } else {
-        createMutation.mutate(formData);
+      setUploading(true);
+      
+      try {
+        let finalData = { ...formData };
+        
+        // Upload image if a new one was selected
+        if (imageFile) {
+          const { file_url } = await base44.integrations.Core.UploadFile({
+            file: imageFile
+          });
+          finalData.hero_image = file_url;
+        }
+        
+        if (episode) {
+          updateMutation.mutate({ id: episode.id, data: finalData });
+        } else {
+          createMutation.mutate(finalData);
+        }
+      } catch (error) {
+        console.error('Upload error:', error);
+      } finally {
+        setUploading(false);
       }
     };
 
@@ -101,6 +135,24 @@ export default function EpisodesManager() {
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               className="min-h-[100px]"
             />
+
+            <div>
+              <label className="text-sm font-medium mb-2 block">Hero Image</label>
+              <div className="flex items-center gap-4">
+                {imagePreview && (
+                  <img 
+                    src={imagePreview} 
+                    alt="Preview" 
+                    className="w-32 h-20 object-cover rounded border-2"
+                  />
+                )}
+                <Input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageChange}
+                />
+              </div>
+            </div>
             <Input
               type="datetime-local"
               value={formData.date || ''}
@@ -183,8 +235,15 @@ export default function EpisodesManager() {
             </div>
 
             <div className="flex gap-2">
-              <Button type="submit" disabled={createMutation.isPending || updateMutation.isPending}>
-                {episode ? 'Update' : 'Create'}
+              <Button type="submit" disabled={createMutation.isPending || updateMutation.isPending || uploading}>
+                {uploading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Uploading...
+                  </>
+                ) : (
+                  episode ? 'Update' : 'Create'
+                )}
               </Button>
               <Button type="button" variant="outline" onClick={onCancel}>
                 Cancel
