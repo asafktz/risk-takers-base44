@@ -16,6 +16,17 @@ export default function HeroSection() {
       return upcoming[0] || null;
     }
   });
+
+  const { data: guests = [] } = useQuery({
+    queryKey: ['guests'],
+    queryFn: () => base44.entities.Guest.list()
+  });
+
+  // Get guest info for the next episode
+  const episodeGuests = nextEpisode?.guest_ids 
+    ? guests.filter(g => nextEpisode.guest_ids.includes(g.id))
+    : [];
+
   return (
     <section className="relative overflow-hidden px-4 sm:px-8 pt-8 pb-24">
       {/* Background texture noise */}
@@ -41,32 +52,45 @@ export default function HeroSection() {
           </TornPaper>
         </div>
 
-        {/* Show title */}
-        <h1 className="text-[#111111] text-2xl sm:text-3xl font-black tracking-tight mb-8 uppercase">
-          Risk Takers
-        </h1>
-
-        {/* Main quote headline */}
-        <div className="relative mb-10">
-          <TornPaper 
-            variant="both" 
-            bgColor="#FFFFFF" 
-            className="inline-block max-w-4xl"
-            rotate={0.5}
-          >
-            <blockquote className="px-6 py-8 sm:px-10 sm:py-12">
-              <p className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-[#111111] leading-[1.1] tracking-tight">
-                "AI Security / Securing the Use of AI Is Going to{' '}
-                <span className="text-[#C0392B]">Kill Me.</span>"
+        {/* Episode title and guest info */}
+        {nextEpisode && (
+          <>
+            <h1 className="text-[#111111] text-2xl sm:text-3xl font-black tracking-tight mb-4 uppercase">
+              {nextEpisode.title}
+            </h1>
+            
+            {episodeGuests.length > 0 && (
+              <p className="text-lg text-[#666666] mb-8">
+                with {episodeGuests.map(g => g.name).join(', ')}
               </p>
-            </blockquote>
-          </TornPaper>
-        </div>
+            )}
+          </>
+        )}
 
-        {/* Subhead */}
-        <p className="text-lg sm:text-xl text-[#333333] max-w-2xl mb-12 leading-relaxed">
-          Real stories and practical playbooks from security leaders, compliance teams, and operators navigating AI adoption.
-        </p>
+        {/* Episode description */}
+        {nextEpisode?.description && (
+          <div className="relative mb-10">
+            <TornPaper 
+              variant="both" 
+              bgColor="#FFFFFF" 
+              className="inline-block max-w-4xl"
+              rotate={0.5}
+            >
+              <blockquote className="px-6 py-8 sm:px-10 sm:py-12">
+                <p className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-[#111111] leading-[1.2] tracking-tight">
+                  {nextEpisode.description}
+                </p>
+              </blockquote>
+            </TornPaper>
+          </div>
+        )}
+
+        {/* Long description if available */}
+        {nextEpisode?.long_description && (
+          <p className="text-lg sm:text-xl text-[#333333] max-w-2xl mb-12 leading-relaxed">
+            {nextEpisode.long_description}
+          </p>
+        )}
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row gap-4">
