@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import TornPaper from '../components/TornPaper';
-import { Loader2, CheckCircle2, AlertCircle, Calendar, Clock, Users } from 'lucide-react';
+import { Loader2, CheckCircle2, AlertCircle, Calendar, Clock, Users, Linkedin } from 'lucide-react';
 import { format } from 'date-fns';
 
 export default function Register() {
@@ -41,6 +41,8 @@ export default function Register() {
   const [message, setMessage] = useState('');
   const [joinLink, setJoinLink] = useState('');
 
+  const isLinkedInLive = episodeData?.episode?.platform === 'linkedin_live';
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -56,8 +58,13 @@ export default function Register() {
 
       if (data.success) {
         setStatus('success');
-        setMessage('Successfully registered! Check your email for confirmation.');
-        setJoinLink(data.data[0]?.join_link || '');
+        if (isLinkedInLive) {
+          setMessage('You\'re registered! Join us on LinkedIn Live.');
+          setJoinLink(episodeData.episode.linkedin_live_url || '');
+        } else {
+          setMessage('Successfully registered! Check your email for confirmation.');
+          setJoinLink(data.data?.[0]?.join_link || '');
+        }
         setFormData({ name: '', email: '' });
       } else {
         setStatus('error');
@@ -229,15 +236,22 @@ export default function Register() {
                           href={joinLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block w-full bg-[#C0392B] hover:bg-[#A0301B] text-white font-bold px-6 py-3 rounded transition-colors"
+                          className={`inline-flex items-center justify-center gap-2 w-full font-bold px-6 py-3 rounded transition-colors ${
+                            isLinkedInLive 
+                              ? 'bg-[#0A66C2] hover:bg-[#004182] text-white' 
+                              : 'bg-[#C0392B] hover:bg-[#A0301B] text-white'
+                          }`}
                         >
-                          Join Event
+                          {isLinkedInLive && <Linkedin className="w-5 h-5" />}
+                          {isLinkedInLive ? 'Join on LinkedIn' : 'Join Event'}
                         </a>
                       )}
                     </div>
                   ) : (
                     <>
-                      <h3 className="text-xl font-black text-[#111111] mb-4">Reserve Your Spot</h3>
+                      <h3 className="text-xl font-black text-[#111111] mb-4">
+                        {isLinkedInLive ? 'Register & Get the Link' : 'Reserve Your Spot'}
+                      </h3>
                       
                       <form onSubmit={handleSubmit} className="space-y-4">
                         <div>
@@ -272,7 +286,11 @@ export default function Register() {
                         <Button 
                           type="submit" 
                           disabled={loading}
-                          className="w-full bg-[#C0392B] hover:bg-[#A0301B] text-white font-bold py-6"
+                          className={`w-full font-bold py-6 ${
+                            isLinkedInLive 
+                              ? 'bg-[#0A66C2] hover:bg-[#004182] text-white' 
+                              : 'bg-[#C0392B] hover:bg-[#A0301B] text-white'
+                          }`}
                         >
                           {loading ? (
                             <>
@@ -280,12 +298,15 @@ export default function Register() {
                               Registering...
                             </>
                           ) : (
-                            'Register Now'
+                            <span className="flex items-center gap-2">
+                              {isLinkedInLive && <Linkedin className="w-5 h-5" />}
+                              Register Now
+                            </span>
                           )}
                         </Button>
 
                         <p className="text-xs text-center text-[#666666]">
-                          Free event • You'll receive a confirmation email
+                          Free event • {isLinkedInLive ? 'Live on LinkedIn' : 'You\'ll receive a confirmation email'}
                         </p>
                       </form>
                     </>

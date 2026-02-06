@@ -62,7 +62,9 @@ export default function EpisodesManager() {
       guest_ids: [],
       is_live: false,
       status: 'upcoming',
-      hero_image: ''
+      hero_image: '',
+      platform: 'demio',
+      linkedin_live_url: ''
     });
     const [imageFile, setImageFile] = useState(null);
     const [imagePreview, setImagePreview] = useState(episode?.hero_image || '');
@@ -174,25 +176,48 @@ export default function EpisodesManager() {
               value={formData.registration_link || ''}
               onChange={(e) => setFormData({ ...formData, registration_link: e.target.value })}
             />
-            <Input
-              placeholder="Event Registration URL (Demio)"
-              value={formData.event_registration_url || ''}
-              onChange={(e) => setFormData({ ...formData, event_registration_url: e.target.value })}
-            />
-            <div className="grid grid-cols-2 gap-4">
-              <Input
-                type="number"
-                placeholder="Event ID (Demio)"
-                value={formData.event_id || ''}
-                onChange={(e) => setFormData({ ...formData, event_id: e.target.value ? parseInt(e.target.value) : null })}
-              />
-              <Input
-                type="number"
-                placeholder="Date ID (Demio)"
-                value={formData.date_id || ''}
-                onChange={(e) => setFormData({ ...formData, date_id: e.target.value ? parseInt(e.target.value) : null })}
-              />
+            <div>
+              <label className="text-sm font-medium mb-2 block">Platform</label>
+              <Select value={formData.platform || 'demio'} onValueChange={(value) => setFormData({ ...formData, platform: value })}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="demio">Demio (Webinar)</SelectItem>
+                  <SelectItem value="linkedin_live">LinkedIn Live</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
+
+            {formData.platform === 'linkedin_live' ? (
+              <Input
+                placeholder="LinkedIn Live Event URL"
+                value={formData.linkedin_live_url || ''}
+                onChange={(e) => setFormData({ ...formData, linkedin_live_url: e.target.value })}
+              />
+            ) : (
+              <>
+                <Input
+                  placeholder="Event Registration URL (Demio)"
+                  value={formData.event_registration_url || ''}
+                  onChange={(e) => setFormData({ ...formData, event_registration_url: e.target.value })}
+                />
+                <div className="grid grid-cols-2 gap-4">
+                  <Input
+                    type="number"
+                    placeholder="Event ID (Demio)"
+                    value={formData.event_id || ''}
+                    onChange={(e) => setFormData({ ...formData, event_id: e.target.value ? parseInt(e.target.value) : null })}
+                  />
+                  <Input
+                    type="number"
+                    placeholder="Date ID (Demio)"
+                    value={formData.date_id || ''}
+                    onChange={(e) => setFormData({ ...formData, date_id: e.target.value ? parseInt(e.target.value) : null })}
+                  />
+                </div>
+              </>
+            )}
 
             <div>
               <label className="text-sm font-medium mb-2 block">Status</label>
@@ -286,7 +311,12 @@ export default function EpisodesManager() {
                     )}
                   </div>
                   <p className="text-sm text-[#666666] mb-2">{format(new Date(episode.date), 'PPP p')}</p>
-                  <p className="text-sm mb-2">Status: <span className="font-medium">{episode.status}</span></p>
+                  <p className="text-sm mb-2">
+                    Status: <span className="font-medium">{episode.status}</span>
+                    {episode.platform === 'linkedin_live' && (
+                      <span className="ml-2 bg-[#0A66C2] text-white px-2 py-0.5 text-xs font-bold rounded">LinkedIn Live</span>
+                    )}
+                  </p>
                   {episode.description && <p className="text-sm">{episode.description}</p>}
                 </div>
                 <div className="flex gap-2">

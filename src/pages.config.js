@@ -49,19 +49,19 @@
  */
 import Admin from './pages/Admin';
 import Episode from './pages/Episode';
+import GuestIntake from './pages/GuestIntake';
 import Home from './pages/Home';
 import Register from './pages/Register';
 import RegisterWebinar from './pages/RegisterWebinar';
-import GuestIntake from './pages/GuestIntake';
 
 
 export const PAGES = {
     "Admin": Admin,
     "Episode": Episode,
+    "GuestIntake": GuestIntake,
     "Home": Home,
     "Register": Register,
     "RegisterWebinar": RegisterWebinar,
-    "GuestIntake": GuestIntake,
 }
 
 export const pagesConfig = {
