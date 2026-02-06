@@ -87,14 +87,16 @@ export default function HeroSection() {
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row gap-4">
-          <Button 
-            asChild
-            className="bg-[#1F1F1F] hover:bg-[#111111] text-white px-8 py-6 text-base font-bold tracking-wide transition-all hover:translate-y-[-2px]"
-          >
-            <Link to={createPageUrl('RegisterWebinar')}>
-              Register for the Next Episode
-            </Link>
-          </Button>
+          {nextEpisode && (
+            <Button 
+              asChild
+              className="bg-[#1F1F1F] hover:bg-[#111111] text-white px-8 py-6 text-base font-bold tracking-wide transition-all hover:translate-y-[-2px]"
+            >
+              <Link to={`${createPageUrl('Register')}?episodeId=${nextEpisode.id}`}>
+                Register for This Episode
+              </Link>
+            </Button>
+          )}
           <Button 
             variant="outline"
             className="border-2 border-[#1F1F1F] text-[#1F1F1F] bg-transparent hover:bg-[#1F1F1F] hover:text-white px-8 py-6 text-base font-bold tracking-wide transition-all"
