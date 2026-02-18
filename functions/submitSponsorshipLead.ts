@@ -128,6 +128,24 @@ Deno.serve(async (req) => {
             `
         });
 
+        // Send Slack notification
+        try {
+            const accessToken = await base44.asServiceRole.connectors.getAccessToken("slack");
+            await fetch('https://slack.com/api/chat.postMessage', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${accessToken}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    channel: 'C086LME4MJP',
+                    text: `📣 New Sponsorship Lead!\n\n*Name:* ${name}\n*Email:* ${email}\n*Company:* ${company}${message ? `\n*Message:* ${message}` : ''}`
+                })
+            });
+        } catch (slackErr) {
+            console.error('Slack notification failed:', slackErr);
+        }
+
         return Response.json({ success: true, lead });
     } catch (error) {
         console.error('Error:', error);
