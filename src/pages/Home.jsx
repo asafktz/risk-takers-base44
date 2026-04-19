@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
-import HeroSection from '@/components/landing/HeroSection';
+import Navbar from '@/components/landing/Navbar';
+import HeroNew from '@/components/landing/HeroNew';
 import AboutSection from '@/components/landing/AboutSection';
 import CoreQuestions from '@/components/landing/CoreQuestions';
 import EpisodesSection from '@/components/landing/EpisodesSection';
@@ -40,13 +41,8 @@ export default function Home() {
         }
       `}</style>
       
-      {user && (
-        <div className="bg-[#1F1F1F] text-white py-3 px-4 sm:px-8 text-center">
-          <p className="text-sm font-medium">Welcome, {user.full_name}</p>
-        </div>
-      )}
-      
-      <HeroSection />
+      <Navbar />
+      <HeroNew />
       <AboutSection />
       <CoreQuestions />
       <EpisodesSection />

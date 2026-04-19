@@ -1,0 +1,64 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
+  const links = [
+    { label: 'Episodes', href: '#episodes' },
+    { label: 'About', href: '#about' },
+    { label: 'Host', href: '#host' },
+    { label: 'Sponsorships', href: '#sponsorships' },
+  ];
+
+  const scrollTo = (href) => {
+    setOpen(false);
+    const id = href.replace('#', '');
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <nav className="sticky top-0 z-50 bg-[#1F1F1F] border-b border-[#333]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 flex items-center justify-between h-14">
+        <span className="text-white font-black text-lg tracking-tight">
+          RISK TAKERS
+        </span>
+
+        {/* Desktop links */}
+        <div className="hidden md:flex items-center gap-6">
+          {links.map(l => (
+            <button
+              key={l.label}
+              onClick={() => scrollTo(l.href)}
+              className="text-sm text-[#CCCCCC] hover:text-white font-medium transition-colors"
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Mobile hamburger */}
+        <button className="md:hidden text-white" onClick={() => setOpen(!open)}>
+          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
+
+      {/* Mobile menu */}
+      {open && (
+        <div className="md:hidden bg-[#1F1F1F] border-t border-[#333] px-4 pb-4">
+          {links.map(l => (
+            <button
+              key={l.label}
+              onClick={() => scrollTo(l.href)}
+              className="block w-full text-left py-3 text-sm text-[#CCCCCC] hover:text-white font-medium border-b border-[#333] last:border-0"
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </nav>
+  );
+}
