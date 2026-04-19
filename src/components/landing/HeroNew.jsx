@@ -1,27 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
-import { motion, AnimatePresence } from 'framer-motion';
 
-const HOST_IMAGES = [
-  'https://media.base44.com/images/public/695b5a111214c1e0b6066ef6/406b350dc_Gemini_Generated_Image_gmn8irgmn8irgmn8.png',
-  'https://media.base44.com/images/public/695b5a111214c1e0b6066ef6/d4532a080_Gemini_Generated_Image_kfnopfkfnopfkfno.png',
-  'https://media.base44.com/images/public/695b5a111214c1e0b6066ef6/fbcd30688_Gemini_Generated_Image_w7jf07w7jf07w7jf1.png',
-];
 
 export default function HeroNew() {
-  const [currentImg, setCurrentImg] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImg(prev => (prev + 1) % HOST_IMAGES.length);
-    }, 1800);
-    return () => clearInterval(interval);
-  }, []);
-
   const { data: nextEpisode } = useQuery({
     queryKey: ['nextEpisode'],
     queryFn: async () => {
@@ -35,10 +20,10 @@ export default function HeroNew() {
   return (
     <section className="relative bg-[#1F1F1F] overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+        <div className="flex flex-col items-center lg:items-start">
           
-          {/* Left: Text */}
-          <div className="flex-1 text-center lg:text-left">
+          {/* Text */}
+          <div className="text-center lg:text-left max-w-2xl">
             <div className="inline-block bg-[#F1C40F] px-3 py-1 mb-6">
               <span className="text-xs font-black tracking-[0.2em] text-[#1F1F1F] uppercase">
                 Live Webinar Series
@@ -81,25 +66,6 @@ export default function HeroNew() {
                 Browse Episodes
               </Button>
             </div>
-          </div>
-
-          {/* Right: Fast-cut image */}
-          <div className="relative w-72 h-80 sm:w-80 sm:h-96 lg:w-[400px] lg:h-[480px] flex-shrink-0">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={currentImg}
-                src={HOST_IMAGES[currentImg]}
-                alt="Host"
-                className="absolute inset-0 w-full h-full object-contain object-bottom drop-shadow-2xl"
-                initial={{ opacity: 0, scale: 1.05 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.15, ease: 'easeOut' }}
-              />
-            </AnimatePresence>
-            
-            {/* Glow effect behind */}
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-16 bg-[#F1C40F] opacity-20 blur-3xl rounded-full" />
           </div>
         </div>
       </div>
