@@ -18,8 +18,8 @@ export default function AIEpisodeCreator() {
     const uploaded = [];
 
     for (const file of files) {
-      const { data } = await base44.integrations.Core.UploadFile({ file });
-      uploaded.push(data.file_url);
+      const result = await base44.integrations.Core.UploadFile({ file });
+      uploaded.push(result.file_url);
     }
 
     setImages([...images, ...uploaded]);
