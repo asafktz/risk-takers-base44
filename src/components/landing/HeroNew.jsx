@@ -7,9 +7,9 @@ import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const HOST_IMAGES = [
-  'https://media.base44.com/images/public/695b5a111214c1e0b6066ef6/6a2d773b5_generated_image.png',
-  'https://media.base44.com/images/public/695b5a111214c1e0b6066ef6/96ef51521_generated_image.png',
-  'https://media.base44.com/images/public/695b5a111214c1e0b6066ef6/b49350c24_generated_image.png',
+  'https://media.base44.com/images/public/695b5a111214c1e0b6066ef6/406b350dc_Gemini_Generated_Image_gmn8irgmn8irgmn8.png',
+  'https://media.base44.com/images/public/695b5a111214c1e0b6066ef6/d4532a080_Gemini_Generated_Image_kfnopfkfnopfkfno.png',
+  'https://media.base44.com/images/public/695b5a111214c1e0b6066ef6/fbcd30688_Gemini_Generated_Image_w7jf07w7jf07w7jf1.png',
 ];
 
 export default function HeroNew() {
