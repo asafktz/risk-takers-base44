@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const links = [
     { label: 'Episodes', href: '#episodes' },
@@ -15,6 +17,10 @@ export default function Navbar() {
   const scrollTo = (href) => {
     setOpen(false);
     const id = href.replace('#', '');
+    if (location.pathname !== '/') {
+      navigate('/', { state: { scrollTo: id } });
+      return;
+    }
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
@@ -22,9 +28,9 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-50 bg-[#1F1F1F] border-b border-[#333]">
       <div className="max-w-6xl mx-auto px-4 sm:px-8 flex items-center justify-between h-14">
-        <span className="text-white font-black text-lg tracking-tight">
+        <Link to="/" className="text-white font-black text-lg tracking-tight hover:text-[#F1C40F] transition-colors">
           RISK TAKERS
-        </span>
+        </Link>
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-6">
