@@ -126,6 +126,7 @@ export default function Register() {
             src={episode.hero_image}
             alt={episode.title}
             className="w-full h-full object-cover grayscale"
+            onError={(e) => { e.target.parentElement.style.display = 'none'; }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#E8E6E1] to-transparent" />
         </div>
