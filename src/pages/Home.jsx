@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
-import Navbar from '@/components/landing/Navbar';
 import HeroNew from '@/components/landing/HeroNew';
 import AboutSection from '@/components/landing/AboutSection';
 import CoreQuestions from '@/components/landing/CoreQuestions';
@@ -41,7 +40,6 @@ export default function Home() {
         }
       `}</style>
       
-      <Navbar />
       <HeroNew />
       <AboutSection />
       <CoreQuestions />
