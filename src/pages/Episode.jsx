@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
 import TornPaper from '../components/TornPaper';
-import { Loader2, CheckCircle2, AlertCircle, Calendar, Clock, ExternalLink, Mail } from 'lucide-react';
+import { Loader2, CheckCircle2, AlertCircle, Calendar, Clock, ExternalLink, Mail, PlayCircle } from 'lucide-react';
 import { format } from 'date-fns';
 
 export default function Episode() {
@@ -126,8 +126,10 @@ export default function Episode() {
   }
 
   const { episode, guests } = episodeData;
-  const isUpcoming = episode.status === 'upcoming' || episode.status === 'live';
+  const isPast = episode.date && new Date(episode.date) < new Date();
   const hasRecording = episode.status === 'recorded' || episode.status === 'published';
+  const isUpcoming = (episode.status === 'upcoming' || episode.status === 'live') && !isPast;
+  const isEnded = isPast && !hasRecording;
 
   return (
     <div className="min-h-screen bg-[#E8E6E1]">
@@ -214,6 +216,21 @@ export default function Episode() {
                     </form>
                   </>
                 )}
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Event Ended — No Recording Yet */}
+          {isEnded && (
+            <Card className="border-4 border-[#1F1F1F]">
+              <CardContent className="p-8 bg-white text-center">
+                <div className="w-16 h-16 bg-[#F4F2ED] rounded-full flex items-center justify-center mx-auto mb-4">
+                  <PlayCircle className="w-8 h-8 text-[#666666]" />
+                </div>
+                <h2 className="text-2xl font-black text-[#111111] mb-2">This Event Has Ended</h2>
+                <p className="text-[#666666] max-w-md mx-auto">
+                  The recording will be available soon. Subscribe below to get notified when it's published.
+                </p>
               </CardContent>
             </Card>
           )}
