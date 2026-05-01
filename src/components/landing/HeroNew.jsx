@@ -44,6 +44,10 @@ export default function HeroNew() {
               <p className="text-[#F1C40F] font-black text-lg">Just real stories, real tradeoffs, and practical playbooks.</p>
             </div>
 
+            <p className="text-sm text-[#AAAAAA] font-medium mb-6">
+              🎉 Thank you <span className="text-white font-bold">2,000 attendees</span> in our events since January!
+            </p>
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               {nextEpisode && (
                 <Button
