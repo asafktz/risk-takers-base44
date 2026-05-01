@@ -9,6 +9,7 @@ import TornPaper from '../components/TornPaper';
 import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export default function Apply() {
+
   const [form, setForm] = useState({
     full_name: '',
     email: '',
