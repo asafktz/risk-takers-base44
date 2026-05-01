@@ -1,0 +1,94 @@
+{
+  "name": "Attendee",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Full name of the attendee"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Email address of the attendee"
+    },
+    "episode_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of episode IDs they registered for"
+    },
+    "hash": {
+      "type": "string",
+      "description": "Demio registration hash"
+    },
+    "join_link": {
+      "type": "string",
+      "description": "Unique join link from Demio"
+    },
+    "subscription_type": {
+      "type": "string",
+      "enum": [
+        "episode",
+        "newsletter",
+        "both"
+      ],
+      "default": "episode",
+      "description": "Type of subscription"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional description or notes about the attendee"
+    }
+  },
+  "required": [
+    "full_name",
+    "email"
+  ],
+  "rls": {
+    "create": null,
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "producer"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "producer"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "producer"
+          }
+        }
+      ]
+    }
+  }
+}

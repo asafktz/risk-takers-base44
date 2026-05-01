@@ -83,7 +83,13 @@ export default function FooterCTA() {
           <div className="text-[#111111] font-black text-xl tracking-tight uppercase">
             Risk Takers
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-6 flex-wrap">
+            <Link to="/about" className="text-[#666666] hover:text-[#111111] text-sm transition-colors">
+              About
+            </Link>
+            <Link to="/contact" className="text-[#666666] hover:text-[#111111] text-sm transition-colors">
+              Contact
+            </Link>
             <Link to={createPageUrl('Admin')} className="text-[#666666] hover:text-[#111111] text-sm transition-colors">
               Admin
             </Link>

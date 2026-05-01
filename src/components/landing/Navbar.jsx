@@ -7,11 +7,15 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const links = [
+  const scrollLinks = [
     { label: 'Episodes', href: '#episodes' },
-    { label: 'About', href: '#about' },
     { label: 'Host', href: '#host' },
     { label: 'Sponsorships', href: '#sponsorships' },
+  ];
+
+  const pageLinks = [
+    { label: 'About', to: '/about' },
+    { label: 'Contact', to: '/contact' },
   ];
 
   const scrollTo = (href) => {
@@ -34,7 +38,7 @@ export default function Navbar() {
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-6">
-          {links.map(l => (
+          {scrollLinks.map(l => (
             <button
               key={l.label}
               onClick={() => scrollTo(l.href)}
@@ -42,6 +46,15 @@ export default function Navbar() {
             >
               {l.label}
             </button>
+          ))}
+          {pageLinks.map(l => (
+            <Link
+              key={l.label}
+              to={l.to}
+              className="text-sm text-[#CCCCCC] hover:text-white font-medium transition-colors"
+            >
+              {l.label}
+            </Link>
           ))}
         </div>
 
@@ -54,14 +67,24 @@ export default function Navbar() {
       {/* Mobile menu */}
       {open && (
         <div className="md:hidden bg-[#1F1F1F] border-t border-[#333] px-4 pb-4">
-          {links.map(l => (
+          {scrollLinks.map(l => (
             <button
               key={l.label}
               onClick={() => scrollTo(l.href)}
-              className="block w-full text-left py-3 text-sm text-[#CCCCCC] hover:text-white font-medium border-b border-[#333] last:border-0"
+              className="block w-full text-left py-3 text-sm text-[#CCCCCC] hover:text-white font-medium border-b border-[#333]"
             >
               {l.label}
             </button>
+          ))}
+          {pageLinks.map(l => (
+            <Link
+              key={l.label}
+              to={l.to}
+              onClick={() => setOpen(false)}
+              className="block w-full text-left py-3 text-sm text-[#CCCCCC] hover:text-white font-medium border-b border-[#333] last:border-0"
+            >
+              {l.label}
+            </Link>
           ))}
         </div>
       )}

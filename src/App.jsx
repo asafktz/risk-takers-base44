@@ -9,6 +9,8 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
 import AppLayout from '@/components/AppLayout';
+import AboutPage from '@/pages/About';
+import ContactPage from '@/pages/Contact';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -55,6 +57,16 @@ const AuthenticatedApp = () => {
 
       {/* All other pages with Navbar */}
       <Route element={<AppLayout />}>
+        <Route path="/about" element={
+          <LayoutWrapper currentPageName="About">
+            <AboutPage />
+          </LayoutWrapper>
+        } />
+        <Route path="/contact" element={
+          <LayoutWrapper currentPageName="Contact">
+            <ContactPage />
+          </LayoutWrapper>
+        } />
         <Route path="/" element={
           <LayoutWrapper currentPageName={mainPageKey}>
             <MainPage />
