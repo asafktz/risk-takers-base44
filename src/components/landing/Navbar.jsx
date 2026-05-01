@@ -15,6 +15,7 @@ export default function Navbar() {
 
   const pageLinks = [
     { label: 'About', to: '/about' },
+    { label: 'Apply as Guest', to: '/apply' },
     { label: 'Contact', to: '/contact' },
   ];
 

@@ -1,0 +1,43 @@
+{
+  "name": "GuestApplication",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Applicant's full name"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Applicant's email address"
+    },
+    "linkedin_url": {
+      "type": "string",
+      "description": "LinkedIn profile URL"
+    },
+    "title": {
+      "type": "string",
+      "description": "Professional title and company"
+    },
+    "topic_pitch": {
+      "type": "string",
+      "description": "What topics they'd like to discuss"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "reviewed",
+        "accepted",
+        "declined"
+      ],
+      "default": "new",
+      "description": "Application status"
+    }
+  },
+  "required": [
+    "full_name",
+    "email",
+    "linkedin_url"
+  ]
+}

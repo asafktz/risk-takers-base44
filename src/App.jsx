@@ -11,6 +11,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import AppLayout from '@/components/AppLayout';
 import AboutPage from '@/pages/About';
 import ContactPage from '@/pages/Contact';
+import ApplyPage from '@/pages/Apply';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -65,6 +66,11 @@ const AuthenticatedApp = () => {
         <Route path="/contact" element={
           <LayoutWrapper currentPageName="Contact">
             <ContactPage />
+          </LayoutWrapper>
+        } />
+        <Route path="/apply" element={
+          <LayoutWrapper currentPageName="Apply">
+            <ApplyPage />
           </LayoutWrapper>
         } />
         <Route path="/" element={
