@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import HeroNew from '@/components/landing/HeroNew';
@@ -13,6 +13,7 @@ import FooterCTA from '@/components/landing/FooterCTA';
 export default function Home() {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     base44.auth.me().then(u => {
@@ -25,6 +26,19 @@ export default function Home() {
       setUser(null);
     });
   }, [navigate]);
+
+  useEffect(() => {
+    const scrollTarget = location.state?.scrollTo;
+    if (scrollTarget) {
+      // Small delay to let sections render
+      setTimeout(() => {
+        const el = document.getElementById(scrollTarget);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 300);
+      // Clear the state so it doesn't re-scroll on re-render
+      window.history.replaceState({}, '');
+    }
+  }, [location.state]);
   return (
     <div className="min-h-screen bg-[#F4F2ED]">
       <style>{`
