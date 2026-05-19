@@ -240,7 +240,20 @@ export default function Episode() {
             <Card className="border-4 border-[#1F1F1F]">
               <CardContent className="p-8 bg-white">
                 <h2 className="text-2xl font-black text-[#111111] mb-6">Watch Recording</h2>
-                {episode.youtube_link && (
+                
+                {/* Primary media based on display_media setting */}
+                {(episode.display_media === 'recording' || !episode.display_media) && episode.recording_url && (
+                  <div className="aspect-video bg-black mb-6 rounded-lg overflow-hidden">
+                    <video
+                      src={episode.recording_url}
+                      controls
+                      className="w-full h-full"
+                      poster={episode.hero_image}
+                    />
+                  </div>
+                )}
+
+                {episode.display_media === 'youtube' && episode.youtube_link && (
                   <div className="aspect-video bg-black mb-6 rounded-lg overflow-hidden">
                     <iframe
                       src={episode.youtube_link.replace('watch?v=', 'embed/')}
@@ -250,6 +263,20 @@ export default function Episode() {
                     />
                   </div>
                 )}
+
+                {episode.display_media === 'spotify' && episode.spotify_link && (
+                  <div className="mb-6 rounded-lg overflow-hidden">
+                    <iframe
+                      src={episode.spotify_link.replace('/episode/', '/embed/episode/')}
+                      width="100%"
+                      height="232"
+                      allowFullScreen
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                      title={episode.title}
+                    />
+                  </div>
+                )}
+
                 <div className="flex gap-4 flex-wrap">
                   {episode.spotify_link && (
                     <Button asChild variant="outline" className="border-2 border-[#1F1F1F]">

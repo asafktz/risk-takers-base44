@@ -12,6 +12,7 @@ import AppLayout from '@/components/AppLayout';
 import AboutPage from '@/pages/About';
 import ContactPage from '@/pages/Contact';
 import ApplyPage from '@/pages/Apply';
+import PreviousEpisodesPage from '@/pages/PreviousEpisodes';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -71,6 +72,11 @@ const AuthenticatedApp = () => {
         <Route path="/apply" element={
           <LayoutWrapper currentPageName="Apply">
             <ApplyPage />
+          </LayoutWrapper>
+        } />
+        <Route path="/episodes" element={
+          <LayoutWrapper currentPageName="PreviousEpisodes">
+            <PreviousEpisodesPage />
           </LayoutWrapper>
         } />
         <Route path="/" element={

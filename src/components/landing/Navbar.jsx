@@ -14,6 +14,7 @@ export default function Navbar() {
   ];
 
   const pageLinks = [
+    { label: 'Previous Episodes', to: '/episodes' },
     { label: 'About', to: '/about' },
     { label: 'Apply as Guest', to: '/apply' },
     { label: 'Contact', to: '/contact' },

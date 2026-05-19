@@ -55,6 +55,8 @@ export default function EpisodesManager() {
       date: '',
       spotify_link: '',
       youtube_link: '',
+      recording_url: '',
+      display_media: 'youtube',
       registration_link: '',
       event_registration_url: '',
       event_id: null,
@@ -68,6 +70,7 @@ export default function EpisodesManager() {
     });
     const [imageFile, setImageFile] = useState(null);
     const [imagePreview, setImagePreview] = useState(episode?.hero_image || '');
+    const [recordingFile, setRecordingFile] = useState(null);
     const [uploading, setUploading] = useState(false);
 
     const handleImageChange = (e) => {
@@ -95,6 +98,14 @@ export default function EpisodesManager() {
             file: imageFile
           });
           finalData.hero_image = file_url;
+        }
+
+        // Upload recording if a new one was selected
+        if (recordingFile) {
+          const { file_url } = await base44.integrations.Core.UploadFile({
+            file: recordingFile
+          });
+          finalData.recording_url = file_url;
         }
         
         if (episode) {
@@ -171,6 +182,39 @@ export default function EpisodesManager() {
               value={formData.youtube_link || ''}
               onChange={(e) => setFormData({ ...formData, youtube_link: e.target.value })}
             />
+
+            <div>
+              <label className="text-sm font-medium mb-2 block">Episode Recording</label>
+              <div className="space-y-2">
+                {(formData.recording_url || recordingFile) && (
+                  <p className="text-xs text-green-600 font-medium">
+                    ✓ Recording {recordingFile ? 'selected' : 'uploaded'}
+                  </p>
+                )}
+                <Input
+                  type="file"
+                  accept="video/*,audio/*"
+                  onChange={(e) => {
+                    if (e.target.files[0]) setRecordingFile(e.target.files[0]);
+                  }}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="text-sm font-medium mb-2 block">Display Media On Episode Page</label>
+              <Select value={formData.display_media || 'youtube'} onValueChange={(value) => setFormData({ ...formData, display_media: value })}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="youtube">YouTube</SelectItem>
+                  <SelectItem value="spotify">Spotify</SelectItem>
+                  <SelectItem value="recording">Uploaded Recording</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
             <Input
               placeholder="Registration Link"
               value={formData.registration_link || ''}

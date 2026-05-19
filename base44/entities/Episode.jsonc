@@ -1,0 +1,105 @@
+{
+  "name": "Episode",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Episode title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Episode description"
+    },
+    "long_description": {
+      "type": "string",
+      "description": "Detailed description for registration page"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Episode date and time"
+    },
+    "spotify_link": {
+      "type": "string",
+      "description": "Spotify episode URL"
+    },
+    "youtube_link": {
+      "type": "string",
+      "description": "YouTube episode URL"
+    },
+    "recording_url": {
+      "type": "string",
+      "description": "URL of uploaded raw recording file"
+    },
+    "display_media": {
+      "type": "string",
+      "enum": [
+        "recording",
+        "youtube",
+        "spotify"
+      ],
+      "default": "youtube",
+      "description": "Which media source to display on the episode page"
+    },
+    "registration_link": {
+      "type": "string",
+      "description": "Registration link for the episode"
+    },
+    "event_registration_url": {
+      "type": "string",
+      "description": "Demio event registration URL"
+    },
+    "event_id": {
+      "type": "number",
+      "description": "Demio event ID"
+    },
+    "date_id": {
+      "type": "number",
+      "description": "Demio date ID"
+    },
+    "guest_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of Guest IDs for this episode"
+    },
+    "is_live": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this episode is upcoming/live"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "upcoming",
+        "live",
+        "recorded",
+        "published"
+      ],
+      "default": "upcoming",
+      "description": "Episode status"
+    },
+    "hero_image": {
+      "type": "string",
+      "description": "Hero image URL for registration page"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "demio",
+        "linkedin_live"
+      ],
+      "default": "demio",
+      "description": "Platform for the event"
+    },
+    "linkedin_live_url": {
+      "type": "string",
+      "description": "LinkedIn Live event URL"
+    }
+  },
+  "required": [
+    "title",
+    "date"
+  ]
+}
