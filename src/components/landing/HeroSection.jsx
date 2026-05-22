@@ -2,7 +2,7 @@ import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
+import { episodePath } from '@/lib/seo';
 import TornPaper from '../TornPaper';
 import { Button } from '@/components/ui/button';
 
@@ -92,7 +92,7 @@ export default function HeroSection() {
               asChild
               className="bg-[#1F1F1F] hover:bg-[#111111] text-white px-8 py-6 text-base font-bold tracking-wide transition-all hover:translate-y-[-2px]"
             >
-              <Link to={`${createPageUrl('Register')}?episodeId=${nextEpisode.id}`}>
+              <Link to={`/register/${episodePath(nextEpisode).split('/').pop()}`}>
                 Register for This Episode
               </Link>
             </Button>

@@ -1,12 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
+import { episodePath } from '@/lib/seo';
 import TornPaper from '../TornPaper';
 import { Button } from '@/components/ui/button';
 import { Calendar, Clock, Globe } from 'lucide-react';
 
 export default function EpisodeCard({ episode }) {
-  const episodeId = episode.id;
   const {
     title,
     guest,
@@ -120,7 +119,7 @@ export default function EpisodeCard({ episode }) {
             asChild
             className="w-full bg-[#1F1F1F] hover:bg-[#111111] text-white font-bold py-5 transition-all hover:translate-y-[-2px]"
           >
-            <Link to={`${createPageUrl('Episode')}?episodeId=${episodeId}`}>
+            <Link to={episodePath(episode)}>
               {isLive ? 'Register Live' : hasRecording ? 'View Episode' : 'Learn More'}
             </Link>
           </Button>

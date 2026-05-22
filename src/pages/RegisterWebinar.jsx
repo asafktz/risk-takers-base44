@@ -5,8 +5,18 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import TornPaper from '../components/TornPaper';
 import { Loader2, Calendar, Clock, Globe, ExternalLink } from 'lucide-react';
+import { setSEO } from '@/lib/seo';
 
 export default function RegisterWebinar() {
+  React.useEffect(() => {
+    setSEO({
+      title: 'Webinar Registration',
+      description: 'Legacy Risk Takers webinar registration page.',
+      path: '/RegisterWebinar',
+      noindex: true
+    });
+  }, []);
+
   const [formData, setFormData] = useState({ name: '', email: '' });
   const [loading, setLoading] = useState(false);
   const [joinLink, setJoinLink] = useState('');

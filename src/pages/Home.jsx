@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
+import { setSEO, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import HeroNew from '@/components/landing/HeroNew';
 import AboutSection from '@/components/landing/AboutSection';
 import CoreQuestions from '@/components/landing/CoreQuestions';
@@ -14,6 +15,14 @@ export default function Home() {
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    setSEO({
+      description: 'Risk Takers is a live webinar series with candid conversations on AI adoption, cybersecurity, governance, and real-world technology risk.',
+      path: '/',
+      jsonLd: [organizationJsonLd, websiteJsonLd]
+    });
+  }, []);
 
   useEffect(() => {
     base44.auth.me().then(u => {

@@ -1,8 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import TornPaper from '../components/TornPaper';
+import { setSEO, organizationJsonLd } from '@/lib/seo';
 
 export default function About() {
+  React.useEffect(() => {
+    setSEO({
+      title: 'About',
+      description: 'Learn what Risk Takers is, who it is for, and how the show covers AI adoption, cybersecurity, governance, and risk.',
+      path: '/about',
+      jsonLd: [organizationJsonLd]
+    });
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#E8E6E1]">
       <div className="max-w-4xl mx-auto px-4 sm:px-8 py-16">

@@ -7,8 +7,16 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import TornPaper from '../components/TornPaper';
 import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { setSEO } from '@/lib/seo';
 
 export default function Apply() {
+  React.useEffect(() => {
+    setSEO({
+      title: 'Apply to Be a Guest',
+      description: 'Apply to be a guest on Risk Takers and share practical experience with AI adoption, cybersecurity, governance, or risk.',
+      path: '/apply'
+    });
+  }, []);
 
   const [form, setForm] = useState({
     full_name: '',

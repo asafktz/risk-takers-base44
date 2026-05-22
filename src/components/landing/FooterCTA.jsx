@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
+import { episodePath } from '@/lib/seo';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import TornPaper from '../TornPaper';
@@ -54,7 +55,7 @@ export default function FooterCTA() {
               asChild
               className="bg-[#1F1F1F] hover:bg-[#111111] text-white px-8 py-6 text-base font-bold tracking-wide transition-all hover:translate-y-[-2px]"
             >
-              <Link to={`${createPageUrl('Episode')}?episodeId=${nextEpisode.id}`}>
+              <Link to={episodePath(nextEpisode)}>
                 Register for the Next Episode
               </Link>
             </Button>

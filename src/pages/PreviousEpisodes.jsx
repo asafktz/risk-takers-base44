@@ -2,6 +2,7 @@ import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
+import { episodePath, setSEO, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Loader2, PlayCircle, Calendar } from 'lucide-react';
@@ -9,6 +10,15 @@ import { format } from 'date-fns';
 import TornPaper from '@/components/TornPaper';
 
 export default function PreviousEpisodes() {
+  React.useEffect(() => {
+    setSEO({
+      title: 'Previous Episodes',
+      description: 'Watch past Risk Takers episodes about AI security, governance, cybersecurity risk, and real-world AI adoption.',
+      path: '/episodes',
+      jsonLd: [organizationJsonLd, websiteJsonLd]
+    });
+  }, []);
+
   const { data: episodes = [], isLoading } = useQuery({
     queryKey: ['previousEpisodes'],
     queryFn: async () => {
@@ -69,7 +79,7 @@ export default function PreviousEpisodes() {
             {episodes.map((episode) => {
               const guestNames = getGuestNames(episode.guest_ids);
               return (
-                <Link key={episode.id} to={`/Episode?episodeId=${episode.id}`}>
+                <Link key={episode.id} to={episodePath(episode)}>
                   <Card className="border-2 border-[#1F1F1F] hover:shadow-lg transition-shadow overflow-hidden">
                     <CardContent className="p-0">
                       <div className="flex flex-col sm:flex-row">

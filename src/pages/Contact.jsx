@@ -6,8 +6,18 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Mail, CheckCircle2, Loader2 } from 'lucide-react';
 import TornPaper from '../components/TornPaper';
 import { base44 } from '@/api/base44Client';
+import { setSEO, organizationJsonLd } from '@/lib/seo';
 
 export default function Contact() {
+  React.useEffect(() => {
+    setSEO({
+      title: 'Contact',
+      description: 'Contact the Risk Takers team about episodes, guests, partnerships, sponsorships, and AI or cybersecurity conversations.',
+      path: '/contact',
+      jsonLd: [organizationJsonLd]
+    });
+  }, []);
+
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);

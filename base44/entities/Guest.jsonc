@@ -1,0 +1,73 @@
+{
+  "name": "Guest",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Guest's full public name"
+    },
+    "preferred_name": {
+      "type": "string",
+      "description": "Preferred name for introductions"
+    },
+    "title": {
+      "type": "string",
+      "description": "Professional title and company"
+    },
+    "bio": {
+      "type": "string",
+      "description": "Public guest biography"
+    },
+    "linkedin_link": {
+      "type": "string",
+      "description": "Guest LinkedIn profile URL"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Public profile image URL"
+    },
+    "photo_preference": {
+      "type": "string",
+      "enum": [
+        "upload",
+        "we_provide"
+      ],
+      "description": "How the guest wants to handle profile imagery"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Private guest phone number"
+    },
+    "phone_extension": {
+      "type": "string",
+      "description": "Private guest phone extension"
+    },
+    "shipping_address": {
+      "type": "object",
+      "description": "Private guest shipping address",
+      "properties": {
+        "line1": {
+          "type": "string"
+        },
+        "line2": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "zip": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

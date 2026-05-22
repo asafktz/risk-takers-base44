@@ -7,8 +7,18 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import TornPaper from '../components/TornPaper';
 import { Loader2, CheckCircle2, Upload, AlertCircle } from 'lucide-react';
+import { setSEO } from '@/lib/seo';
 
 export default function GuestIntake() {
+  React.useEffect(() => {
+    setSEO({
+      title: 'Guest Information',
+      description: 'Private guest intake form for upcoming Risk Takers guests.',
+      path: '/GuestIntake',
+      noindex: true
+    });
+  }, []);
+
   const [formData, setFormData] = useState({
     full_name: '',
     preferred_name: '',

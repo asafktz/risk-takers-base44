@@ -2,7 +2,7 @@ import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
+import { episodePath } from '@/lib/seo';
 import { Button } from '@/components/ui/button';
 
 
@@ -54,7 +54,7 @@ export default function HeroNew() {
                   asChild
                   className="bg-[#F1C40F] hover:bg-[#D4AC0D] text-[#1F1F1F] px-8 py-6 text-base font-bold tracking-wide transition-all hover:translate-y-[-2px]"
                 >
-                  <Link to={`${createPageUrl('Register')}?episodeId=${nextEpisode.id}`}>
+                  <Link to={`/register/${episodePath(nextEpisode).split('/').pop()}`}>
                     Register for Next Episode
                   </Link>
                 </Button>

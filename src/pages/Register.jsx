@@ -1,16 +1,19 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
+import { useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import TornPaper from '../components/TornPaper';
 import { Loader2, CheckCircle2, AlertCircle, Calendar, Clock, Users, Linkedin } from 'lucide-react';
 import { format } from 'date-fns';
+import { episodeIdFromSlug, episodePath, setSEO } from '@/lib/seo';
 
 export default function Register() {
+  const { episodeSlug } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
-  const episodeId = urlParams.get('episodeId');
+  const episodeId = urlParams.get('episodeId') || episodeIdFromSlug(episodeSlug);
 
   const { data: episodeData, isLoading: loadingEpisode } = useQuery({
     queryKey: ['episode', episodeId],
@@ -40,8 +43,21 @@ export default function Register() {
   const [status, setStatus] = useState(null);
   const [message, setMessage] = useState('');
   const [joinLink, setJoinLink] = useState('');
+  const episode = episodeData?.episode;
+  const guests = episodeData?.guests || [];
 
-  const isLinkedInLive = episodeData?.episode?.platform === 'linkedin_live';
+  const isLinkedInLive = episode?.platform === 'linkedin_live';
+
+  React.useEffect(() => {
+    if (!episode) return;
+    setSEO({
+      title: `Register: ${episode.title}`,
+      description: episode.description || 'Register for this Risk Takers live episode about AI, cybersecurity, governance, and technology risk.',
+      path: `/register/${episodePath(episode).split('/').pop()}`,
+      image: episode.hero_image,
+      noindex: true
+    });
+  }, [episode]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -114,8 +130,6 @@ export default function Register() {
       </div>
     );
   }
-
-  const { episode, guests } = episodeData;
 
   return (
     <div className="min-h-screen bg-[#E8E6E1]">

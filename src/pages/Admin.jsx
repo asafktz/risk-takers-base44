@@ -5,8 +5,18 @@ import EpisodesManager from '../components/admin/EpisodesManager';
 import GuestsManager from '../components/admin/GuestsManager';
 import AIEpisodeCreator from '../components/admin/AIEpisodeCreator';
 import GuestIntakeManager from '../components/admin/GuestIntakeManager';
+import { setSEO } from '@/lib/seo';
 
 export default function Admin() {
+  useEffect(() => {
+    setSEO({
+      title: 'Admin',
+      description: 'Risk Takers admin dashboard.',
+      path: '/Admin',
+      noindex: true
+    });
+  }, []);
+
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 

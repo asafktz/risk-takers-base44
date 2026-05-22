@@ -1,19 +1,21 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
+import { useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
 import TornPaper from '../components/TornPaper';
 import { Loader2, CheckCircle2, AlertCircle, Calendar, Clock, ExternalLink, Mail, PlayCircle } from 'lucide-react';
 import { format } from 'date-fns';
+import { episodeIdFromSlug, episodeJsonLd, episodePath, setSEO } from '@/lib/seo';
 
 export default function Episode() {
+  const { episodeSlug } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
-  const episodeId = urlParams.get('episodeId');
+  const episodeId = urlParams.get('episodeId') || episodeIdFromSlug(episodeSlug);
 
-  const { data: episodeData, isLoading: loadingEpisode, error } = useQuery({
+  const { data: episodeData, isLoading: loadingEpisode } = useQuery({
     queryKey: ['episode', episodeId],
     queryFn: async () => {
       if (!episodeId) throw new Error('No episode ID provided');
@@ -42,6 +44,20 @@ export default function Episode() {
   const [signingUp, setSigningUp] = useState(false);
   const [registrationStatus, setRegistrationStatus] = useState(null);
   const [emailSignupStatus, setEmailSignupStatus] = useState(null);
+  const episode = episodeData?.episode;
+  const guests = episodeData?.guests || [];
+
+  React.useEffect(() => {
+    if (!episode) return;
+    setSEO({
+      title: episode.title,
+      description: episode.description || episode.long_description || 'Watch or register for this Risk Takers episode about AI, cybersecurity, governance, and technology risk.',
+      path: episodePath(episode),
+      image: episode.hero_image,
+      type: 'article',
+      jsonLd: episodeJsonLd(episode, guests)
+    });
+  }, [episode, guests]);
 
   const handleRegistration = async (e) => {
     e.preventDefault();
@@ -125,7 +141,6 @@ export default function Episode() {
     );
   }
 
-  const { episode, guests } = episodeData;
   const isPast = episode.date && new Date(episode.date) < new Date();
   const hasRecording = episode.status === 'recorded' || episode.status === 'published';
   const isUpcoming = (episode.status === 'upcoming' || episode.status === 'live') && !isPast;

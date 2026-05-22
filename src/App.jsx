@@ -79,6 +79,16 @@ const AuthenticatedApp = () => {
             <PreviousEpisodesPage />
           </LayoutWrapper>
         } />
+        <Route path="/episodes/:episodeSlug" element={
+          <LayoutWrapper currentPageName="Episode">
+            <Pages.Episode />
+          </LayoutWrapper>
+        } />
+        <Route path="/register/:episodeSlug" element={
+          <LayoutWrapper currentPageName="Register">
+            <Pages.Register />
+          </LayoutWrapper>
+        } />
         <Route path="/" element={
           <LayoutWrapper currentPageName={mainPageKey}>
             <MainPage />
