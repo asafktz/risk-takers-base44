@@ -4,7 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Loader2, Mail, Phone, MapPin, User, Briefcase, Image, ExternalLink } from 'lucide-react';
+import { Loader2, Phone, MapPin, User, Briefcase, ExternalLink } from 'lucide-react';
 import { format } from 'date-fns';
 
 export default function GuestIntakeManager() {
