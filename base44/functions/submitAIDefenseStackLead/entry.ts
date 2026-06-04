@@ -2,13 +2,13 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { Resend } from 'npm:resend@4.0.0';
 
 // Bump this when redeploying so deploy status can be polled via {"ping":true}.
-const VERSION = 'resend-v2-domains';
+const VERSION = 'resend-v3';
 
 // Where every signup notification goes.
 const NOTIFY_EMAIL = 'asaf@linkedotter.com';
 
-// Verified Resend sender used by the production sponsorship flow in this app.
-const FROM = 'Risk Takers <noreply@risktakers.com>';
+// linkedotter.com is the verified Resend sending domain for this account.
+const FROM = 'Risk Takers <risktakers@linkedotter.com>';
 
 const resend = new Resend(Deno.env.get('RESEND_API_KEY'));
 
