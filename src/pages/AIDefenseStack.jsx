@@ -24,6 +24,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
 import { setSEO, organizationJsonLd, absoluteUrl } from '@/lib/seo';
+import { isBusinessEmail } from '@/lib/email';
 
 const eventJsonLd = {
   '@context': 'https://schema.org',
@@ -178,6 +179,12 @@ export default function AIDefenseStack() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+
+    if (!isBusinessEmail(form.email)) {
+      setError('Please use your work email. Free inboxes like Gmail, Outlook, or Yahoo are not accepted.');
+      return;
+    }
+
     setSubmitting(true);
     setError('');
 

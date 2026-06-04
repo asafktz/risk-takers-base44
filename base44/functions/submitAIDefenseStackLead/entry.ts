@@ -2,7 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { Resend } from 'npm:resend@4.0.0';
 
 // Bump this when redeploying so deploy status can be polled via {"ping":true}.
-const VERSION = 'resend-v4';
+const VERSION = 'resend-v5-business-email';
 
 // Where every signup notification goes.
 const NOTIFY_EMAIL = 'asaf@linkedotter.com';
@@ -17,6 +17,34 @@ const ROLE_LABELS: Record<string, string> = {
     security_team: 'Security team',
     partner: 'Partner'
 };
+
+// Free / personal email providers we don't accept — we want work emails.
+// Keep in sync with src/lib/email.js.
+const FREE_EMAIL_DOMAINS = new Set([
+    'gmail.com', 'googlemail.com',
+    'yahoo.com', 'yahoo.co.uk', 'yahoo.fr', 'yahoo.de', 'ymail.com', 'rocketmail.com',
+    'hotmail.com', 'hotmail.co.uk', 'hotmail.fr', 'outlook.com', 'outlook.fr', 'live.com', 'msn.com',
+    'icloud.com', 'me.com', 'mac.com',
+    'aol.com', 'aim.com',
+    'proton.me', 'protonmail.com', 'pm.me',
+    'gmx.com', 'gmx.net', 'gmx.de', 'mail.com', 'email.com', 'inbox.com',
+    'zoho.com', 'yandex.com', 'yandex.ru', 'fastmail.com', 'hey.com', 'hushmail.com',
+    'qq.com', '163.com', '126.com', 'sina.com', 'naver.com',
+    'gmx.at', 'web.de', 't-online.de', 'libero.it', 'orange.fr', 'wanadoo.fr', 'free.fr',
+]);
+
+function extractEmailDomain(email: string): string {
+    if (!email) return '';
+    const at = email.lastIndexOf('@');
+    if (at === -1) return '';
+    return email.slice(at + 1).trim().toLowerCase();
+}
+
+function isBusinessEmail(email: string): boolean {
+    const domain = extractEmailDomain(email);
+    if (!domain || !domain.includes('.')) return false;
+    return !FREE_EMAIL_DOMAINS.has(domain);
+}
 
 // Context-aware confirmation copy keyed off how the person filled out the form.
 function buildConfirmation(role: string, name: string) {
@@ -125,11 +153,21 @@ Deno.serve(async (req) => {
         if (!ROLE_LABELS[role]) {
             return Response.json({ error: 'Invalid role' }, { status: 400 });
         }
+        if (!isBusinessEmail(email)) {
+            return Response.json(
+                { error: 'Please use your work email. Free inboxes like Gmail, Outlook, or Yahoo are not accepted.' },
+                { status: 400 }
+            );
+        }
+
+        // Extract the company domain from the business email (e.g. jane@acme.com -> acme.com).
+        const emailDomain = extractEmailDomain(email);
 
         // 1. Persist the lead (service role bypasses RLS).
         const lead = await base44.asServiceRole.entities.AIDefenseStackLead.create({
             name,
             email,
+            email_domain: emailDomain,
             company,
             title: title || '',
             linkedin: linkedin || '',
@@ -169,6 +207,7 @@ Deno.serve(async (req) => {
                     `Name: ${name}`,
                     `Email: ${email}`,
                     `Company: ${company}`,
+                    `Company domain: ${emailDomain || '(none)'}`,
                     `Title: ${title || '(none)'}`,
                     `LinkedIn: ${linkedin || '(none)'}`,
                     `Category: ${category || '(none)'}`,

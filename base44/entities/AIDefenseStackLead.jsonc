@@ -9,7 +9,11 @@
     "email": {
       "type": "string",
       "format": "email",
-      "description": "Contact email"
+      "description": "Contact email (business email required)"
+    },
+    "email_domain": {
+      "type": "string",
+      "description": "Company domain extracted from the business email (e.g. acme.com)"
     },
     "company": {
       "type": "string",
