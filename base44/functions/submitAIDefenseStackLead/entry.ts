@@ -2,7 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { Resend } from 'npm:resend@4.0.0';
 
 // Bump this when redeploying so deploy status can be polled via {"ping":true}.
-const VERSION = 'resend-v5-business-email';
+const VERSION = 'resend-v5b-business-email';
 
 // Where every signup notification goes.
 const NOTIFY_EMAIL = 'asaf@linkedotter.com';
