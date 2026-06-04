@@ -2,7 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { Resend } from 'npm:resend@4.0.0';
 
 // Bump this when redeploying so deploy status can be polled via {"ping":true}.
-const VERSION = 'resend-v3';
+const VERSION = 'resend-v4';
 
 // Where every signup notification goes.
 const NOTIFY_EMAIL = 'asaf@linkedotter.com';
@@ -102,15 +102,9 @@ Deno.serve(async (req) => {
     try {
         const body = await req.json();
 
-        // Lightweight deploy probe: no side effects, reports version + verified Resend domains.
+        // Lightweight deploy probe: no side effects, just reports the live version.
         if (body && body.ping === true) {
-            let domains: unknown = null;
-            try {
-                domains = await resend.domains.list();
-            } catch (e) {
-                domains = `error: ${e?.message || e}`;
-            }
-            return Response.json({ ok: true, version: VERSION, domains });
+            return Response.json({ ok: true, version: VERSION });
         }
 
         const base44 = createClientFromRequest(req);
