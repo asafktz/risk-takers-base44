@@ -111,6 +111,8 @@ Deno.serve(async (req) => {
             status: 'new'
         });
 
+        const notifications = { confirmation: 'pending', staff: 'pending' };
+
         // 2. Context-aware confirmation to the person who signed up.
         try {
             const c = buildConfirmation(role, name);
@@ -120,7 +122,9 @@ Deno.serve(async (req) => {
                 body: confirmationBody(c),
                 from_name: 'Risk Takers'
             });
+            notifications.confirmation = 'sent';
         } catch (confirmErr) {
+            notifications.confirmation = `failed: ${confirmErr?.message || confirmErr}`;
             console.error('Confirmation email failed:', confirmErr);
         }
 
@@ -145,11 +149,13 @@ Deno.serve(async (req) => {
                     message || '(none)'
                 ].join('\n')
             });
+            notifications.staff = 'sent';
         } catch (notifyErr) {
+            notifications.staff = `failed: ${notifyErr?.message || notifyErr}`;
             console.error('Staff notification failed:', notifyErr);
         }
 
-        return Response.json({ success: true, role, lead });
+        return Response.json({ success: true, role, lead, notifications });
     } catch (error) {
         console.error('Error:', error);
         return Response.json({ error: error.message }, { status: 500 });
