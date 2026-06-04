@@ -1,7 +1,16 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { Resend } from 'npm:resend@4.0.0';
+
+// Bump this when redeploying so deploy status can be polled via {"ping":true}.
+const VERSION = 'resend-v1';
 
 // Where every signup notification goes.
 const NOTIFY_EMAIL = 'asaf@linkedotter.com';
+
+// Verified Resend sender used by the production sponsorship flow in this app.
+const FROM = 'Risk Takers <noreply@risktakers.com>';
+
+const resend = new Resend(Deno.env.get('RESEND_API_KEY'));
 
 const ROLE_LABELS: Record<string, string> = {
     vendor: 'Vendor',
@@ -57,29 +66,48 @@ function buildConfirmation(role: string, name: string) {
     };
 }
 
-// Base44 Core.SendEmail only supports plain-text `body`, so build text, not HTML.
-function confirmationBody(c: ReturnType<typeof buildConfirmation>) {
-    const bullets = c.bullets.map((b) => `- ${b}`).join('\n');
-    return [
-        'RISK TAKERS — The AI Defense Stack',
-        '',
-        c.heading,
-        '',
-        c.intro,
-        '',
-        bullets,
-        '',
-        c.closer,
-        '',
-        '—',
-        'Risk Takers — conversations at the edge of AI, cybersecurity, governance, and real-world risk.'
-    ].join('\n');
+function confirmationHtml(c: ReturnType<typeof buildConfirmation>) {
+    const bullets = c.bullets
+        .map(
+            (b) =>
+                `<li style="margin:0 0 10px 0;font-size:15px;line-height:1.6;color:#333333;">${b}</li>`
+        )
+        .join('');
+
+    return `<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8" /></head>
+<body style="margin:0;padding:0;background-color:#F4F2ED;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
+  <div style="max-width:600px;margin:0 auto;background-color:#FFFFFF;">
+    <div style="background-color:#1F1F1F;padding:36px 30px;text-align:center;">
+      <div style="color:#FFFFFF;font-size:26px;font-weight:900;letter-spacing:-0.5px;text-transform:uppercase;">RISK TAKERS</div>
+      <div style="color:#F1C40F;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-top:6px;">The AI Defense Stack</div>
+    </div>
+    <div style="padding:36px 30px;color:#333333;line-height:1.6;">
+      <h1 style="color:#111111;font-size:22px;font-weight:900;margin:0 0 18px 0;">${c.heading}</h1>
+      <p style="margin:0 0 18px 0;font-size:16px;">${c.intro}</p>
+      <ul style="margin:0 0 18px 0;padding-left:20px;">${bullets}</ul>
+      <p style="margin:0 0 8px 0;font-size:15px;">${c.closer}</p>
+    </div>
+    <div style="background-color:#E8E6E1;padding:26px 30px;text-align:center;color:#666666;font-size:13px;">
+      <strong style="color:#111111;font-weight:900;">RISK TAKERS</strong><br/>
+      Conversations at the edge of AI, cybersecurity, governance, and real-world risk.
+    </div>
+  </div>
+</body>
+</html>`;
 }
 
 Deno.serve(async (req) => {
     try {
-        const base44 = createClientFromRequest(req);
         const body = await req.json();
+
+        // Lightweight deploy probe: no side effects, just reports the live version.
+        if (body && body.ping === true) {
+            return Response.json({ ok: true, version: VERSION });
+        }
+
+        const base44 = createClientFromRequest(req);
         const {
             name = '',
             email = '',
@@ -116,13 +144,13 @@ Deno.serve(async (req) => {
         // 2. Context-aware confirmation to the person who signed up.
         try {
             const c = buildConfirmation(role, name);
-            await base44.asServiceRole.integrations.Core.SendEmail({
+            const res = await resend.emails.send({
+                from: FROM,
                 to: email,
                 subject: c.subject,
-                body: confirmationBody(c),
-                from_name: 'Risk Takers'
+                html: confirmationHtml(c)
             });
-            notifications.confirmation = 'sent';
+            notifications.confirmation = res?.error ? `failed: ${res.error.message || JSON.stringify(res.error)}` : 'sent';
         } catch (confirmErr) {
             notifications.confirmation = `failed: ${confirmErr?.message || confirmErr}`;
             console.error('Confirmation email failed:', confirmErr);
@@ -130,11 +158,11 @@ Deno.serve(async (req) => {
 
         // 3. Internal notification to staff for every signup.
         try {
-            await base44.asServiceRole.integrations.Core.SendEmail({
+            const res = await resend.emails.send({
+                from: FROM,
                 to: NOTIFY_EMAIL,
-                from_name: 'AI Defense Stack',
                 subject: `AI Defense Stack signup: ${ROLE_LABELS[role]} — ${company}`,
-                body: [
+                text: [
                     'New AI Defense Stack signup',
                     '',
                     `Path: ${ROLE_LABELS[role]} (${role})`,
@@ -149,13 +177,13 @@ Deno.serve(async (req) => {
                     message || '(none)'
                 ].join('\n')
             });
-            notifications.staff = 'sent';
+            notifications.staff = res?.error ? `failed: ${res.error.message || JSON.stringify(res.error)}` : 'sent';
         } catch (notifyErr) {
             notifications.staff = `failed: ${notifyErr?.message || notifyErr}`;
             console.error('Staff notification failed:', notifyErr);
         }
 
-        return Response.json({ success: true, role, lead, notifications });
+        return Response.json({ success: true, version: VERSION, role, lead, notifications });
     } catch (error) {
         console.error('Error:', error);
         return Response.json({ error: error.message }, { status: 500 });
