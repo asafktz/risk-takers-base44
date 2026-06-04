@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
 // Where every signup notification goes.
-const NOTIFY_EMAIL = 'staff@linkedotter.com';
+const NOTIFY_EMAIL = 'asaf@linkedotter.com';
 
 const ROLE_LABELS: Record<string, string> = {
     vendor: 'Vendor',
