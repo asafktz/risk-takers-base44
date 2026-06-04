@@ -182,24 +182,19 @@ export default function AIDefenseStack() {
     setError('');
 
     try {
-      await base44.integrations.Core.SendEmail({
-        to: 'hello@risktakers.live',
-        subject: `AI Defense Stack lead: ${form.role} - ${form.company}`,
-        body: [
-          'New AI Defense Stack lead',
-          '',
-          `Path: ${form.role}`,
-          `Name: ${form.name}`,
-          `Email: ${form.email}`,
-          `Company: ${form.company}`,
-          `Title: ${form.title}`,
-          `LinkedIn: ${form.linkedin}`,
-          `Category: ${form.category}`,
-          '',
-          'Message:',
-          form.message || '(none)'
-        ].join('\n')
+      const { data } = await base44.functions.invoke('submitAIDefenseStackLead', {
+        name: form.name,
+        email: form.email,
+        company: form.company,
+        title: form.title,
+        linkedin: form.linkedin,
+        role: form.role,
+        category: form.category,
+        message: form.message
       });
+      if (data?.error) {
+        throw new Error(data.error);
+      }
       setSubmitted(true);
       setForm(initialForm);
     } catch (submitError) {

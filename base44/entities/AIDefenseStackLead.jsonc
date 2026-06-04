@@ -1,0 +1,69 @@
+{
+  "name": "AIDefenseStackLead",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Contact name"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Contact email"
+    },
+    "company": {
+      "type": "string",
+      "description": "Company name"
+    },
+    "title": {
+      "type": "string",
+      "description": "Job title"
+    },
+    "linkedin": {
+      "type": "string",
+      "description": "LinkedIn profile URL"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "vendor",
+        "security_team",
+        "partner"
+      ],
+      "default": "vendor",
+      "description": "Which side of the room the lead belongs in"
+    },
+    "category": {
+      "type": "string",
+      "description": "Security category the lead is most relevant to"
+    },
+    "message": {
+      "type": "string",
+      "description": "Free-text context from the lead"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "contacted",
+        "qualified",
+        "declined"
+      ],
+      "default": "new",
+      "description": "Lead status"
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "company",
+    "role"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
