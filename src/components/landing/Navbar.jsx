@@ -15,7 +15,8 @@ export default function Navbar() {
 
   const pageLinks = [
     { label: 'AI Defense Stack', to: '/AIDefenseStack' },
-    { label: 'Previous Episodes', to: '/episodes' },
+    // Hidden until episode videos are uploaded — restore to show the Previous Episodes archive.
+    // { label: 'Previous Episodes', to: '/episodes' },
     { label: 'About', to: '/about' },
     { label: 'Apply as Guest', to: '/apply' },
     { label: 'Contact', to: '/contact' },

@@ -3,7 +3,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -12,7 +12,8 @@ import AppLayout from '@/components/AppLayout';
 import AboutPage from '@/pages/About';
 import ContactPage from '@/pages/Contact';
 import ApplyPage from '@/pages/Apply';
-import PreviousEpisodesPage from '@/pages/PreviousEpisodes';
+// PreviousEpisodesPage hidden until episode videos are uploaded — see /episodes route below.
+// import PreviousEpisodesPage from '@/pages/PreviousEpisodes';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -74,11 +75,9 @@ const AuthenticatedApp = () => {
             <ApplyPage />
           </LayoutWrapper>
         } />
-        <Route path="/episodes" element={
-          <LayoutWrapper currentPageName="PreviousEpisodes">
-            <PreviousEpisodesPage />
-          </LayoutWrapper>
-        } />
+        {/* Previous Episodes hidden until episode videos are uploaded — redirects home for now.
+            To restore: re-enable the import above and swap this back to <PreviousEpisodesPage />. */}
+        <Route path="/episodes" element={<Navigate to="/" replace />} />
         <Route path="/episodes/:episodeSlug" element={
           <LayoutWrapper currentPageName="Episode">
             <Pages.Episode />
