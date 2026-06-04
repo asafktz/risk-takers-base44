@@ -48,6 +48,7 @@
  * The mainPage value must match a key in the PAGES object exactly.
  */
 import Admin from './pages/Admin';
+import AIDefenseStack from './pages/AIDefenseStack';
 import Episode from './pages/Episode';
 import GuestIntake from './pages/GuestIntake';
 import Home from './pages/Home';
@@ -57,6 +58,7 @@ import RegisterWebinar from './pages/RegisterWebinar';
 
 export const PAGES = {
     "Admin": Admin,
+    "AIDefenseStack": AIDefenseStack,
     "Episode": Episode,
     "GuestIntake": GuestIntake,
     "Home": Home,
