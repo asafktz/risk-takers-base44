@@ -4,27 +4,27 @@
   "properties": {
     "name": {
       "type": "string",
-      "description": "Guest's full public name"
+      "description": "Full name of the guest"
     },
     "preferred_name": {
       "type": "string",
-      "description": "Preferred name for introductions"
+      "description": "How they prefer to be called"
     },
     "title": {
       "type": "string",
-      "description": "Professional title and company"
+      "description": "Professional title"
     },
     "bio": {
       "type": "string",
-      "description": "Public guest biography"
+      "description": "Guest biography and how they'd like to be introduced"
     },
     "linkedin_link": {
       "type": "string",
-      "description": "Guest LinkedIn profile URL"
+      "description": "LinkedIn profile URL"
     },
     "image_url": {
       "type": "string",
-      "description": "Public profile image URL"
+      "description": "URL to guest photo"
     },
     "photo_preference": {
       "type": "string",
@@ -32,19 +32,11 @@
         "upload",
         "we_provide"
       ],
-      "description": "How the guest wants to handle profile imagery"
-    },
-    "phone": {
-      "type": "string",
-      "description": "Private guest phone number"
-    },
-    "phone_extension": {
-      "type": "string",
-      "description": "Private guest phone extension"
+      "description": "Whether guest uploaded photo or we provide one"
     },
     "shipping_address": {
       "type": "object",
-      "description": "Private guest shipping address",
+      "description": "Shipping address for gifts",
       "properties": {
         "line1": {
           "type": "string"
@@ -65,6 +57,14 @@
           "type": "string"
         }
       }
+    },
+    "phone": {
+      "type": "string",
+      "description": "Contact phone number"
+    },
+    "phone_extension": {
+      "type": "string",
+      "description": "Phone extension if applicable"
     }
   },
   "required": [
