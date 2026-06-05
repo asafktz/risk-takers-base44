@@ -21,17 +21,28 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
-    await base44.integrations.Core.SendEmail({
-      to: form.email,
-      subject: `Contact from ${form.name}`,
-      body: `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`
-    });
-    setSent(true);
-    setSending(false);
+    setError('');
+    try {
+      const { data } = await base44.functions.invoke('submitContactMessage', {
+        name: form.name,
+        email: form.email,
+        message: form.message
+      });
+      if (data?.error) {
+        throw new Error(data.error);
+      }
+      setSent(true);
+      setForm({ name: '', email: '', message: '' });
+    } catch (submitError) {
+      setError('Something went wrong. Please email hello@risktakers.live directly.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -95,6 +106,9 @@ export default function Contact() {
                       rows={5}
                       className="border-2 border-[#1F1F1F]"
                     />
+                    {error && (
+                      <p className="text-[#C0392B] text-sm font-medium">{error}</p>
+                    )}
                     <Button
                       type="submit"
                       disabled={sending}

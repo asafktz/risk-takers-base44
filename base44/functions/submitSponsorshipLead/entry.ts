@@ -21,9 +21,11 @@ Deno.serve(async (req) => {
             status: 'new'
         });
 
-        // Send confirmation email
+        // Send confirmation email.
+        // linkedotter.com is the verified Resend sending domain for this account;
+        // risktakers.com is NOT verified, so sending from it silently fails.
         await resend.emails.send({
-            from: 'Risk Takers <noreply@risktakers.com>',
+            from: 'Risk Takers <risktakers@linkedotter.com>',
             to: email,
             subject: 'Thank you for your interest in Risk Takers sponsorship',
             html: `
