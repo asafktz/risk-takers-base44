@@ -3,7 +3,7 @@ import { Resend } from 'npm:resend@4.0.0';
 import { isValidPhoneNumber, parsePhoneNumber } from 'npm:libphonenumber-js@1.13.5';
 
 // Bump on redeploy so deploy status can be polled via {"ping":true}.
-const VERSION = 'vendor-v1';
+const VERSION = 'vendor-v2-accounts';
 
 const NOTIFY_EMAIL = 'asaf@linkedotter.com';
 const FROM = 'Risk Takers <risktakers@linkedotter.com>';
@@ -127,7 +127,8 @@ Deno.serve(async (req) => {
             phone = '',
             company = '',
             note = '',
-            presenter = ''
+            presenter = '',
+            target_accounts = ''
         } = body;
 
         if (!name || !work_email || !phone || !company) {
@@ -163,6 +164,7 @@ Deno.serve(async (req) => {
             website,
             note: note || '',
             presenter: presenter || '',
+            target_accounts: target_accounts || '',
             site_summary: summary,
             signals,
             suggested_band,
@@ -213,6 +215,7 @@ Deno.serve(async (req) => {
                     `Company: ${company}`,
                     `Website: ${website}`,
                     `Presenter: ${presenter || '(not given)'}`,
+                    `Target accounts they want invited: ${target_accounts || '(none)'}`,
                     `Their note: ${note || '(none)'}`,
                     '',
                     `Site signals: ${signals.length ? signals.join(', ') : '(none detected)'}`,

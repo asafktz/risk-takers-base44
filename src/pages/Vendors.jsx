@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, CheckCircle2, Loader2, ShieldCheck, Mic, Building2, CalendarCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Loader2, ShieldCheck, Mic, Building2, CalendarCheck, Target } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,7 +15,8 @@ const initialForm = {
   phone: '',
   company: '',
   note: '',
-  presenter: ''
+  presenter: '',
+  target_accounts: ''
 };
 
 export default function Vendors() {
@@ -99,15 +100,22 @@ export default function Vendors() {
             <div className="flex items-start gap-3">
               <Building2 className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#C0392B]" />
               <p className="text-base leading-7 text-[#2B2B2B]">
-                <span className="font-black">Exposure to hundreds of companies.</span> Your demo and follow-up reach
-                security teams across the Risk Takers network — not a handful in a webinar.
+                <span className="font-black">Reach beyond the room.</span> We push the event across our network of
+                security companies and leaders — your demo and follow-up travel far past the people in the room.
+              </p>
+            </div>
+            <div className="flex items-start gap-3">
+              <Target className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#C0392B]" />
+              <p className="text-base leading-7 text-[#2B2B2B]">
+                <span className="font-black">Open doors at the accounts you want.</span> Tell us which companies you'd
+                love in the room and we'll work to get them invited — an indirect intro to the accounts on your list.
               </p>
             </div>
             <div className="flex items-start gap-3">
               <CalendarCheck className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#C0392B]" />
               <p className="text-base leading-7 text-[#2B2B2B]">
-                <span className="font-black">Meetings booked — during and after.</span> We capture interest live and keep
-                working it after the event, booking you qualified meetings so your pipeline keeps growing.
+                <span className="font-black">Meetings when there's interest.</span> We capture interest during and after
+                the event and work to book you qualified meetings wherever there's a real fit.
               </p>
             </div>
           </div>
@@ -167,6 +175,11 @@ export default function Vendors() {
               <div>
                 <Label htmlFor="v-presenter" className="font-black uppercase tracking-wide">Who would present? <span className="font-semibold normal-case text-[#6D665B]">(optional)</span></Label>
                 <Input id="v-presenter" value={form.presenter} onChange={(e) => setForm({ ...form, presenter: e.target.value })} placeholder="Name, title" className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
+              </div>
+
+              <div>
+                <Label htmlFor="v-accounts" className="font-black uppercase tracking-wide">Accounts you'd want in the room <span className="font-semibold normal-case text-[#6D665B]">(optional)</span></Label>
+                <Textarea id="v-accounts" value={form.target_accounts} onChange={(e) => setForm({ ...form, target_accounts: e.target.value })} rows={2} placeholder="Companies you'd love us to invite — we'll work to get them there." className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
               </div>
 
               {error && <p className="border-2 border-[#C0392B] bg-red-50 p-3 text-sm font-bold text-[#C0392B]">{error}</p>}

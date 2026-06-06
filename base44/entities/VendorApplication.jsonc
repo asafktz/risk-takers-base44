@@ -35,6 +35,10 @@
       "type": "string",
       "description": "Who would present (name + title)"
     },
+    "target_accounts": {
+      "type": "string",
+      "description": "Accounts the vendor wants invited to the room (their target list)"
+    },
     "site_summary": {
       "type": "string",
       "description": "Auto-extracted summary of the company website"
