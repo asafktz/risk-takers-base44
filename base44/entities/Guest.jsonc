@@ -71,7 +71,7 @@
     "name"
   ],
   "rls": {
-    "create": {},
+    "create": null,
     "read": {},
     "update": {
       "$or": [
