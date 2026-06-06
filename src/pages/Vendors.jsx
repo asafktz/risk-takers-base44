@@ -8,6 +8,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { setSEO, organizationJsonLd } from '@/lib/seo';
 import { isBusinessEmail } from '@/lib/email';
 import { isValidPhone } from '@/lib/phone';
+import PhoneInput from 'react-phone-number-input';
+import 'react-phone-number-input/style.css';
 
 const initialForm = {
   name: '',
@@ -73,6 +75,9 @@ export default function Vendors() {
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
         .vendors-page * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
         .vendors-page ::selection { background: #F1C40F; color: #111; }
+        .vendors-page .phone-input { display: flex; align-items: center; gap: 0.5rem; border: 2px solid #1F1F1F; background: #fff; padding: 0 0.6rem; height: 2.5rem; }
+        .vendors-page .phone-input .PhoneInputInput { border: none; outline: none; background: transparent; height: 100%; font-size: 0.95rem; color: #111; }
+        .vendors-page .phone-input .PhoneInputCountryIcon { box-shadow: none; }
       `}</style>
 
       <div className="vendors-page mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
@@ -159,7 +164,15 @@ export default function Vendors() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <Label htmlFor="v-phone" className="font-black uppercase tracking-wide">Phone *</Label>
-                  <Input id="v-phone" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+1 415 555 0123" required className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
+                  <PhoneInput
+                    id="v-phone"
+                    international
+                    defaultCountry="US"
+                    value={form.phone}
+                    onChange={(value) => setForm({ ...form, phone: value || '' })}
+                    placeholder="Enter phone number"
+                    className="phone-input mt-2"
+                  />
                 </div>
                 <div>
                   <Label htmlFor="v-company" className="font-black uppercase tracking-wide">Company *</Label>
