@@ -23,6 +23,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
+import { Link } from 'react-router-dom';
 import { setSEO, organizationJsonLd, absoluteUrl } from '@/lib/seo';
 import { isBusinessEmail } from '@/lib/email';
 
@@ -108,13 +109,13 @@ const initialForm = {
   company: '',
   title: '',
   linkedin: '',
-  role: 'vendor',
+  role: 'security_team',
   category: '',
   message: ''
 };
 
+// Vendors apply on the dedicated /vendors page, so they're not an inline option here.
 const roleOptions = [
-  { value: 'vendor', label: 'Vendor', description: 'I want a demo slot.' },
   { value: 'security_team', label: 'Security team', description: 'I want an invite.' },
   { value: 'partner', label: 'Partner', description: 'I can help the room.' }
 ];
@@ -162,9 +163,8 @@ export default function AIDefenseStack() {
   const [error, setError] = useState('');
 
   const ctaLabel = useMemo(() => {
-    if (form.role === 'security_team') return 'Request invite';
     if (form.role === 'partner') return 'Start partner conversation';
-    return 'Request vendor brief';
+    return 'Request invite';
   }, [form.role]);
 
   useEffect(() => {
@@ -235,10 +235,10 @@ export default function AIDefenseStack() {
                 Risk Takers is curating a focused room for security teams that need better defenses against AI-speed attacks.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button onClick={scrollToForm} className="h-12 rounded-none bg-[#F1C40F] px-6 text-sm font-black uppercase tracking-wide text-[#111111] hover:bg-[#d9b00e]">
-                  Sign up
+                <Link to="/vendors" className="inline-flex h-12 items-center justify-center gap-2 rounded-none bg-[#F1C40F] px-6 text-sm font-black uppercase tracking-wide text-[#111111] hover:bg-[#d9b00e]">
+                  Apply as vendor
                   <ArrowRight className="h-4 w-4" />
-                </Button>
+                </Link>
                 <Button onClick={scrollToFormat} variant="outline" className="h-12 rounded-none border-2 border-white bg-transparent px-6 text-sm font-black uppercase tracking-wide text-white hover:bg-white hover:text-[#111111]">
                   See the format
                 </Button>
@@ -275,9 +275,9 @@ export default function AIDefenseStack() {
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                      <h2 className="text-2xl font-black uppercase leading-none sm:text-3xl">Get the brief or invite</h2>
+                      <h2 className="text-2xl font-black uppercase leading-none sm:text-3xl">Request an invite</h2>
                       <p className="mt-2 text-sm font-semibold leading-6 text-[#55504A]">
-                        Pick your path. We will route vendors, security teams, and partners separately. Judges are handpicked.
+                        Security teams and partners — pick your path below. Vendors: <Link to="/vendors" className="font-black text-[#C0392B] underline">apply for a demo slot</Link>. Judges are handpicked.
                       </p>
                     </div>
 
@@ -362,9 +362,9 @@ export default function AIDefenseStack() {
                   Each vendor needs a category role. We are curating the stack so security teams can compare how different controls respond to AI-speed risk.
                 </p>
               </div>
-              <Button onClick={scrollToForm} className="h-11 rounded-none bg-[#F1C40F] px-5 text-sm font-black uppercase text-[#111111] hover:bg-[#d9b00e]">
+              <Link to="/vendors" className="inline-flex h-11 items-center justify-center rounded-none bg-[#F1C40F] px-5 text-sm font-black uppercase text-[#111111] hover:bg-[#d9b00e]">
                 Apply for a slot
-              </Button>
+              </Link>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {categories.map(({ name, icon: Icon, detail }) => (
@@ -472,10 +472,10 @@ export default function AIDefenseStack() {
             <div>
               <h2 className="text-4xl font-black uppercase leading-none tracking-tight sm:text-5xl">Request access</h2>
               <p className="mt-5 text-lg leading-8 text-[#D9D4CA]">
-                Tell us which side of the room you belong in. We will route vendors, security teams, and partners separately so the follow-up fits the ask. Judges are invited directly.
+                Tell us which side of the room you belong in. Security teams and partners use this form. Vendors apply on the <Link to="/vendors" className="font-black text-[#F1C40F] underline">vendor application</Link>. Judges are invited directly.
               </p>
               <div className="mt-8 space-y-4 text-sm font-semibold text-[#E8E6E1]">
-                <p className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#F1C40F]" /> Vendors get the participation brief and qualification questions.</p>
+                <p className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#F1C40F]" /> Vendors apply for a demo slot and get the participation brief if there's a fit.</p>
                 <p className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#F1C40F]" /> Security teams get the invite path and category shortlist as it forms.</p>
                 <p className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#F1C40F]" /> Judges are selected and invited directly by Risk Takers.</p>
               </div>

@@ -12,6 +12,7 @@ import AppLayout from '@/components/AppLayout';
 import AboutPage from '@/pages/About';
 import ContactPage from '@/pages/Contact';
 import ApplyPage from '@/pages/Apply';
+import VendorsPage from '@/pages/Vendors';
 // PreviousEpisodesPage hidden until episode videos are uploaded — see /episodes route below.
 // import PreviousEpisodesPage from '@/pages/PreviousEpisodes';
 
@@ -73,6 +74,11 @@ const AuthenticatedApp = () => {
         <Route path="/apply" element={
           <LayoutWrapper currentPageName="Apply">
             <ApplyPage />
+          </LayoutWrapper>
+        } />
+        <Route path="/vendors" element={
+          <LayoutWrapper currentPageName="Vendors">
+            <VendorsPage />
           </LayoutWrapper>
         } />
         {/* Previous Episodes hidden until episode videos are uploaded — redirects home for now.

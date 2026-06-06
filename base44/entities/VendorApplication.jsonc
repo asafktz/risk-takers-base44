@@ -1,0 +1,96 @@
+{
+  "name": "VendorApplication",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Applicant name"
+    },
+    "work_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Work email (business email required)"
+    },
+    "email_domain": {
+      "type": "string",
+      "description": "Company domain extracted from the work email"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Phone number, normalized to E.164"
+    },
+    "company": {
+      "type": "string",
+      "description": "Company name"
+    },
+    "website": {
+      "type": "string",
+      "description": "Company website (derived from email domain or provided)"
+    },
+    "note": {
+      "type": "string",
+      "description": "Free-text: demo link, site, or one-liner from the applicant"
+    },
+    "presenter": {
+      "type": "string",
+      "description": "Who would present (name + title)"
+    },
+    "site_summary": {
+      "type": "string",
+      "description": "Auto-extracted summary of the company website"
+    },
+    "signals": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Auto-detected signals from the website scan"
+    },
+    "suggested_band": {
+      "type": "string",
+      "description": "Heuristic triage band suggestion (internal, not final)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "screening_call",
+        "priority_a",
+        "priority_b",
+        "watchlist",
+        "pass"
+      ],
+      "default": "new",
+      "description": "Application status"
+    }
+  },
+  "required": [
+    "name",
+    "work_email",
+    "phone",
+    "company"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        { "user_condition": { "role": "admin" } },
+        { "user_condition": { "role": "producer" } }
+      ]
+    },
+    "update": {
+      "$or": [
+        { "user_condition": { "role": "admin" } },
+        { "user_condition": { "role": "producer" } }
+      ]
+    },
+    "delete": {
+      "$or": [
+        { "user_condition": { "role": "admin" } },
+        { "user_condition": { "role": "producer" } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,161 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
+import { base44 } from '@/api/base44Client';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { setSEO, organizationJsonLd } from '@/lib/seo';
+import { isBusinessEmail } from '@/lib/email';
+import { isValidPhone } from '@/lib/phone';
+
+const initialForm = {
+  name: '',
+  work_email: '',
+  phone: '',
+  company: '',
+  note: '',
+  presenter: ''
+};
+
+export default function Vendors() {
+  const [form, setForm] = useState(initialForm);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    setSEO({
+      title: 'Apply as a Vendor — The AI Defense Stack',
+      description:
+        'Apply for a demo slot at Risk Takers: The AI Defense Stack. We handpick 4-5 emerging cybersecurity companies with a clear role in the AI defense stack.',
+      path: '/vendors',
+      jsonLd: [organizationJsonLd]
+    });
+  }, []);
+
+  const companyFromEmail = useMemo(() => {
+    const at = form.work_email.lastIndexOf('@');
+    return at > -1 ? form.work_email.slice(at + 1).split('.')[0] : '';
+  }, [form.work_email]);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    if (!isBusinessEmail(form.work_email)) {
+      setError('Please use your work email. Free inboxes like Gmail, Outlook, or Yahoo are not accepted.');
+      return;
+    }
+    if (!isValidPhone(form.phone)) {
+      setError('Please enter a valid phone number, including country code (e.g. +1 415 555 0123).');
+      return;
+    }
+
+    setSubmitting(true);
+    setError('');
+    try {
+      const { data } = await base44.functions.invoke('submitVendorApplication', form);
+      if (data?.error) throw new Error(data.error);
+      setSubmitted(true);
+      setForm(initialForm);
+    } catch (submitError) {
+      const msg = submitError?.response?.data?.error || submitError?.message;
+      setError(msg || 'Something went wrong. Please email hello@risktakers.live and mention The AI Defense Stack.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <main className="min-h-screen bg-[#F4F2ED] text-[#151515]">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        .vendors-page * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .vendors-page ::selection { background: #F1C40F; color: #111; }
+      `}</style>
+
+      <div className="vendors-page mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
+        <div className="flex flex-col justify-center">
+          <span className="inline-flex w-fit items-center gap-2 border-2 border-[#1F1F1F] bg-[#F1C40F] px-3 py-1 text-xs font-black uppercase tracking-[0.16em]">
+            <ShieldCheck className="h-4 w-4" /> Vendor application
+          </span>
+          <h1 className="mt-5 text-[2.6rem] font-black uppercase leading-[0.95] tracking-tight sm:text-5xl">
+            Apply for a demo slot
+          </h1>
+          <p className="mt-5 max-w-xl text-lg leading-8 text-[#49443D]">
+            We handpick 4-5 emerging cybersecurity companies with a clear role in the AI defense stack — a sharp technical
+            wedge, a demo security leaders can grasp quickly, and either early market proof or technology strong enough to
+            deserve a serious look.
+          </p>
+          <p className="mt-5 max-w-xl text-base font-semibold leading-7 text-[#6D665B]">
+            Takes under a minute. Just the essentials — we do our homework on our side before we follow up.
+          </p>
+        </div>
+
+        <div className="border-4 border-[#1F1F1F] bg-white p-5 shadow-[10px_10px_0_#1F1F1F] sm:p-7">
+          {submitted ? (
+            <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
+              <CheckCircle2 className="h-16 w-16 text-green-600" />
+              <h2 className="mt-5 text-3xl font-black uppercase">Application received</h2>
+              <p className="mt-3 max-w-md text-base leading-7 text-[#55504A]">
+                Thanks. We review every applicant for fit before we follow up. If there's a match, you'll hear from us with
+                next steps.
+              </p>
+              <Button onClick={() => setSubmitted(false)} className="mt-7 rounded-none bg-[#1F1F1F] px-5 font-black uppercase text-white hover:bg-[#333]">
+                Submit another
+              </Button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <h2 className="text-2xl font-black uppercase leading-none sm:text-3xl">Tell us who you are</h2>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="v-name" className="font-black uppercase tracking-wide">Name *</Label>
+                  <Input id="v-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
+                </div>
+                <div>
+                  <Label htmlFor="v-email" className="font-black uppercase tracking-wide">Work email *</Label>
+                  <Input id="v-email" type="email" value={form.work_email}
+                    onChange={(e) => setForm({ ...form, work_email: e.target.value })}
+                    onBlur={() => { if (!form.company && companyFromEmail) setForm((f) => ({ ...f, company: companyFromEmail })); }}
+                    required className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="v-phone" className="font-black uppercase tracking-wide">Phone *</Label>
+                  <Input id="v-phone" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+1 415 555 0123" required className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
+                </div>
+                <div>
+                  <Label htmlFor="v-company" className="font-black uppercase tracking-wide">Company *</Label>
+                  <Input id="v-company" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} required className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="v-note" className="font-black uppercase tracking-wide">Show us what you do best</Label>
+                <Textarea id="v-note" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} rows={3} placeholder="Drop a demo link, your site, or a one-liner on what makes you timely." className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
+              </div>
+
+              <div>
+                <Label htmlFor="v-presenter" className="font-black uppercase tracking-wide">Who would present? <span className="font-semibold normal-case text-[#6D665B]">(optional)</span></Label>
+                <Input id="v-presenter" value={form.presenter} onChange={(e) => setForm({ ...form, presenter: e.target.value })} placeholder="Name, title" className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
+              </div>
+
+              {error && <p className="border-2 border-[#C0392B] bg-red-50 p-3 text-sm font-bold text-[#C0392B]">{error}</p>}
+
+              <Button type="submit" disabled={submitting} className="h-12 w-full rounded-none bg-[#C0392B] text-sm font-black uppercase tracking-wide text-white hover:bg-[#9f2f24]">
+                {submitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending</> : <>Submit application <ArrowRight className="h-4 w-4" /></>}
+              </Button>
+              <p className="text-xs font-semibold leading-5 text-[#6D665B]">
+                Work email required. Submission does not guarantee selection — we review fit before follow-up.
+              </p>
+            </form>
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}
