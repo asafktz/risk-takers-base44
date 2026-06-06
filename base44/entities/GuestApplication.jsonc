@@ -41,7 +41,7 @@
     "linkedin_url"
   ],
   "rls": {
-    "create": {},
+    "create": null,
     "read": {
       "$or": [
         {
