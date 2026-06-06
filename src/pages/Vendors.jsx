@@ -21,6 +21,16 @@ const initialForm = {
   target_accounts: ''
 };
 
+const idealFit = [
+  'Emerging companies with a new or recently launched AI-era security product.',
+  'Out of stealth in the last 12 months, or a major new product/module launched recently.',
+  'Strong technical differentiation — not just another dashboard.',
+  'A clear demo that shows the product working.',
+  'Early customer proof: pilots, design partners, or credible case studies.',
+  'Strong technology is still welcome even if commercial proof is early.',
+  'Relevant to AI-era defense: agent security, identity, cloud, AppSec, endpoint, data, human-layer attacks, SecOps, automation, exposure management, or similar.'
+];
+
 export default function Vendors() {
   const [form, setForm] = useState(initialForm);
   const [submitting, setSubmitting] = useState(false);
@@ -207,6 +217,37 @@ export default function Vendors() {
           )}
         </div>
       </div>
+
+      <section className="vendors-page border-t-2 border-[#1F1F1F]/15">
+        <div className="mx-auto max-w-5xl px-4 py-14 sm:px-8">
+          <h2 className="text-3xl font-black uppercase leading-none tracking-tight sm:text-4xl">Who should apply</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-8 text-[#49443D]">
+            We're looking for cybersecurity startups building what defenders will need next.
+          </p>
+
+          <p className="mt-9 text-sm font-black uppercase tracking-[0.16em] text-[#C0392B]">Ideal fit</p>
+          <ul className="mt-4 grid max-w-4xl gap-3 sm:grid-cols-2">
+            {idealFit.map((item) => (
+              <li key={item} className="flex items-start gap-3">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#C0392B]" />
+                <span className="text-base leading-7 text-[#2B2B2B]">{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 max-w-3xl border-l-4 border-[#1F1F1F] bg-white p-5 shadow-[6px_6px_0_#1F1F1F]">
+            <p className="text-base font-semibold leading-7 text-[#2B2B2B]">
+              This is not only for brand-new companies. If you're an older startup with a genuinely new product that
+              security leaders haven't seen yet, you may still be a fit.
+            </p>
+          </div>
+
+          <p className="mt-8 max-w-3xl text-lg leading-8 text-[#49443D]">
+            We're selecting for novelty, practical defensive value, and whether the product gives security teams a real
+            advantage against the next wave of attacks.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
