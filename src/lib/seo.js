@@ -1,9 +1,9 @@
 export const SITE = {
   name: 'Risk Takers',
-  url: 'https://risk-takers.show',
+  url: 'https://risktakers.show',
   description:
     'Risk Takers is a live webinar and interview series about real-world AI adoption, cybersecurity, governance, and technology risk.',
-  image: 'https://risk-takers.show/og-risk-takers.svg',
+  image: 'https://risktakers.show/og-risk-takers.svg',
   email: 'hello@risktakers.live',
   sameAs: []
 };

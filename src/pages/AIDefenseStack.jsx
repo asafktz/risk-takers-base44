@@ -38,7 +38,7 @@ const eventJsonLd = {
   organizer: {
     '@type': 'Organization',
     name: 'Risk Takers',
-    url: 'https://risk-takers.show'
+    url: 'https://risktakers.show'
   },
   url: absoluteUrl('/AIDefenseStack')
 };

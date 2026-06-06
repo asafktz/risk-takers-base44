@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://risk-takers.show/sitemap.xml
+Sitemap: https://risktakers.show/sitemap.xml

@@ -13,9 +13,9 @@
 
 ## Critical launch work
 
-1. Fix DNS for `risk-takers.show` and `www.risk-takers.show`.
+1. Fix DNS for `risktakers.show` and `www.risktakers.show`.
 2. Choose one canonical host and redirect the other host to it.
-3. Submit `https://risk-takers.show/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+3. Submit `https://risktakers.show/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 4. Verify the deployed HTML source contains the Risk Takers metadata, not `Base44 APP`.
 5. Re-check that all episode slug URLs return the app correctly after deployment.
 
