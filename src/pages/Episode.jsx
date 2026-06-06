@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import TornPaper from '../components/TornPaper';
-import { Loader2, CheckCircle2, AlertCircle, Calendar, Clock, ExternalLink, Mail, PlayCircle } from 'lucide-react';
+import { Loader2, CheckCircle2, AlertCircle, Calendar, Clock, ExternalLink, Mail, PlayCircle, FileText, ChevronDown } from 'lucide-react';
 import { format } from 'date-fns';
 import { episodeIdFromSlug, episodeJsonLd, episodePath, setSEO } from '@/lib/seo';
 
@@ -44,6 +44,7 @@ export default function Episode() {
   const [signingUp, setSigningUp] = useState(false);
   const [registrationStatus, setRegistrationStatus] = useState(null);
   const [emailSignupStatus, setEmailSignupStatus] = useState(null);
+  const [showTranscript, setShowTranscript] = useState(false);
   const episode = episodeData?.episode;
   const guests = episodeData?.guests || [];
 
@@ -179,6 +180,28 @@ export default function Episode() {
                 <Clock className="w-5 h-5" />
                 <span className="font-bold">{format(new Date(episode.date), 'h:mm a')}</span>
               </div>
+            </div>
+          )}
+
+          {episode.sponsor_name && (
+            <div className="flex justify-center">
+              <TornPaper variant="both" bgColor="#FFFFFF" className="inline-block" rotate={0.4}>
+                <a
+                  href={episode.sponsor_url || undefined}
+                  target={episode.sponsor_url ? '_blank' : undefined}
+                  rel={episode.sponsor_url ? 'noopener noreferrer' : undefined}
+                  className="flex items-center gap-3 px-5 py-3"
+                >
+                  <span className="text-[11px] font-black tracking-[0.18em] text-[#666666] uppercase">
+                    Sponsored by
+                  </span>
+                  {episode.sponsor_logo_url ? (
+                    <img src={episode.sponsor_logo_url} alt={episode.sponsor_name} className="h-6 w-auto" />
+                  ) : (
+                    <span className="text-base font-black text-[#111111]">{episode.sponsor_name}</span>
+                  )}
+                </a>
+              </TornPaper>
             </div>
           )}
         </div>
@@ -357,6 +380,36 @@ export default function Episode() {
                     </div>
                   ))}
                 </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Full Transcript */}
+          {episode.transcript && (
+            <Card className="border-4 border-[#1F1F1F]">
+              <CardContent className="p-8 bg-white">
+                <div className="flex items-center gap-3 mb-4">
+                  <FileText className="w-6 h-6 text-[#111111]" />
+                  <h2 className="text-2xl font-black text-[#111111]">Full Transcript</h2>
+                </div>
+                <div className="relative">
+                  <div
+                    className={`prose prose-sm max-w-none text-[#333333] whitespace-pre-wrap leading-relaxed transition-all ${showTranscript ? '' : 'max-h-72 overflow-hidden'}`}
+                  >
+                    {episode.transcript}
+                  </div>
+                  {!showTranscript && (
+                    <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white to-transparent pointer-events-none" />
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowTranscript((v) => !v)}
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#C0392B] hover:text-[#A0301B]"
+                >
+                  {showTranscript ? 'Collapse transcript' : 'Read full transcript'}
+                  <ChevronDown className={`w-4 h-4 transition-transform ${showTranscript ? 'rotate-180' : ''}`} />
+                </button>
               </CardContent>
             </Card>
           )}

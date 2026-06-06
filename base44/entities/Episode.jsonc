@@ -96,6 +96,22 @@
     "linkedin_live_url": {
       "type": "string",
       "description": "LinkedIn Live event URL"
+    },
+    "transcript": {
+      "type": "string",
+      "description": "Full episode transcript (paragraphed plain text)"
+    },
+    "sponsor_name": {
+      "type": "string",
+      "description": "Name of the episode sponsor (e.g. Vendict)"
+    },
+    "sponsor_logo_url": {
+      "type": "string",
+      "description": "Sponsor logo image URL (optional)"
+    },
+    "sponsor_url": {
+      "type": "string",
+      "description": "Sponsor website URL (optional)"
     }
   },
   "required": [

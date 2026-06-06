@@ -115,6 +115,11 @@ export default function PreviousEpisodes() {
                           {episode.description && (
                             <p className="text-sm text-[#666] line-clamp-2">{episode.description}</p>
                           )}
+                          {episode.sponsor_name && (
+                            <p className="text-xs text-[#888] mt-2 uppercase tracking-wide">
+                              Sponsored by <span className="font-bold text-[#555]">{episode.sponsor_name}</span>
+                            </p>
+                          )}
                         </div>
                       </div>
                     </CardContent>
