@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Loader2, ShieldCheck, Mic, Building2, CalendarCheck } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -87,7 +87,32 @@ export default function Vendors() {
             wedge, a demo security leaders can grasp quickly, and either early market proof or technology strong enough to
             deserve a serious look.
           </p>
-          <p className="mt-5 max-w-xl text-base font-semibold leading-7 text-[#6D665B]">
+
+          <div className="mt-7 max-w-xl space-y-4">
+            <div className="flex items-start gap-3">
+              <Mic className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#C0392B]" />
+              <p className="text-base leading-7 text-[#2B2B2B]">
+                <span className="font-black">Pitch live to world-class CISOs.</span> Demo your product to senior security
+                leaders and judges in the room — live, not a recording.
+              </p>
+            </div>
+            <div className="flex items-start gap-3">
+              <Building2 className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#C0392B]" />
+              <p className="text-base leading-7 text-[#2B2B2B]">
+                <span className="font-black">Exposure to hundreds of companies.</span> Your demo and follow-up reach
+                security teams across the Risk Takers network — not a handful in a webinar.
+              </p>
+            </div>
+            <div className="flex items-start gap-3">
+              <CalendarCheck className="mt-0.5 h-6 w-6 flex-shrink-0 text-[#C0392B]" />
+              <p className="text-base leading-7 text-[#2B2B2B]">
+                <span className="font-black">Meetings booked — during and after.</span> We capture interest live and keep
+                working it after the event, booking you qualified meetings so your pipeline keeps growing.
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-7 max-w-xl text-base font-semibold leading-7 text-[#6D665B]">
             Takes under a minute. Just the essentials — we do our homework on our side before we follow up.
           </p>
         </div>
