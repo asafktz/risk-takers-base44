@@ -2,13 +2,19 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { Resend } from 'npm:resend@4.0.0';
 
 // Bump this when redeploying so deploy status can be polled via {"ping":true}.
-const VERSION = 'resend-v5b-business-email';
+const VERSION = 'resend-v6-date';
 
 // Where every signup notification goes.
 const NOTIFY_EMAIL = 'asaf@linkedotter.com';
 
 // linkedotter.com is the verified Resend sending domain for this account.
 const FROM = 'Risk Takers <risktakers@linkedotter.com>';
+
+// Event date/time — keep in sync with src/lib/event.js (date may change).
+const EVENT = {
+    dateLabel: 'Tuesday, September 1, 2026',
+    timeLine: '1:00 PM New York (ET) · 10:00 AM Los Angeles (PT) · 8:00 PM Israel'
+};
 
 const resend = new Resend(Deno.env.get('RESEND_API_KEY'));
 
@@ -113,6 +119,11 @@ function confirmationHtml(c: ReturnType<typeof buildConfirmation>) {
     </div>
     <div style="padding:36px 30px;color:#333333;line-height:1.6;">
       <h1 style="color:#111111;font-size:22px;font-weight:900;margin:0 0 18px 0;">${c.heading}</h1>
+      <div style="background-color:#F1C40F;border-left:4px solid #1F1F1F;padding:14px 16px;margin:0 0 18px 0;">
+        <div style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#1F1F1F;">Save the date</div>
+        <div style="font-size:16px;font-weight:900;color:#111111;margin-top:4px;">${EVENT.dateLabel}</div>
+        <div style="font-size:13px;color:#333333;margin-top:2px;">${EVENT.timeLine}</div>
+      </div>
       <p style="margin:0 0 18px 0;font-size:16px;">${c.intro}</p>
       <ul style="margin:0 0 18px 0;padding-left:20px;">${bullets}</ul>
       <p style="margin:0 0 8px 0;font-size:15px;">${c.closer}</p>

@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { setSEO, organizationJsonLd } from '@/lib/seo';
 import { isBusinessEmail } from '@/lib/email';
 import { isValidPhone } from '@/lib/phone';
+import { EVENT } from '@/lib/event';
 import PhoneInput from 'react-phone-number-input';
 import 'react-phone-number-input/style.css';
 
@@ -98,6 +99,9 @@ export default function Vendors() {
           <h1 className="mt-5 text-[2.6rem] font-black uppercase leading-[0.95] tracking-tight sm:text-5xl">
             Apply for a demo slot
           </h1>
+          <p className="mt-4 text-base font-black uppercase tracking-wide text-[#C0392B]">
+            {EVENT.dateLabel} · {EVENT.timeShort}
+          </p>
           <p className="mt-5 max-w-xl text-lg leading-8 text-[#49443D]">
             We handpick 4-5 emerging cybersecurity companies with a clear role in the AI defense stack — a sharp technical
             wedge, a demo security leaders can grasp quickly, and either early market proof or technology strong enough to

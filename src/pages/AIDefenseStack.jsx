@@ -26,13 +26,16 @@ import { Textarea } from '@/components/ui/textarea';
 import { Link } from 'react-router-dom';
 import { setSEO, organizationJsonLd, absoluteUrl } from '@/lib/seo';
 import { isBusinessEmail } from '@/lib/email';
+import { EVENT } from '@/lib/event';
 
 const eventJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: 'Risk Takers: The AI Defense Stack',
   description:
-    'A pre-Black-Hat demo forum for 4-5 cybersecurity startups, senior security judges, and invited security teams looking at defenses for AI-speed attacks.',
+    'A live demo forum for 4-5 cybersecurity startups, senior security judges, and invited security teams looking at defenses for AI-speed attacks.',
+  startDate: EVENT.startISO,
+  endDate: EVENT.endISO,
   eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
   eventStatus: 'https://schema.org/EventScheduled',
   organizer: {
@@ -171,7 +174,7 @@ export default function AIDefenseStack() {
     setSEO({
       title: 'The AI Defense Stack',
       description:
-        'Risk Takers: The AI Defense Stack is a pre-Black-Hat demo forum for handpicked cybersecurity startups, senior security judges, and invited security teams.',
+        'Risk Takers: The AI Defense Stack is a live demo forum for handpicked cybersecurity startups, senior security judges, and invited security teams.',
       path: '/AIDefenseStack',
       jsonLd: [organizationJsonLd, eventJsonLd]
     });
@@ -229,7 +232,10 @@ export default function AIDefenseStack() {
                 <span className="block">startups</span>
               </h1>
               <p className="mt-7 max-w-2xl break-words text-lg font-extrabold leading-tight text-[#F1C40F] sm:text-2xl">
-                4-5 handpicked vendors. Senior security judges. Invited security teams from top cyber markets. Late July, before Black Hat.
+                4-5 handpicked vendors. Senior security judges. Invited security teams from top cyber markets.
+              </p>
+              <p className="mt-3 max-w-2xl text-base font-black uppercase tracking-wide text-white sm:text-lg">
+                {EVENT.dateLabel} · {EVENT.timeShort}
               </p>
               <p className="mt-6 max-w-2xl text-base leading-7 text-[#E8E6E1] sm:text-lg sm:leading-8">
                 Risk Takers is curating a focused room for security teams that need better defenses against AI-speed attacks.
@@ -253,8 +259,8 @@ export default function AIDefenseStack() {
                   <span className="text-[#CFCBC2]">judge seats</span>
                 </div>
                 <div className="min-w-0 pl-4">
-                  <strong className="block text-xl font-black text-white sm:text-2xl">July</strong>
-                  <span className="text-[#CFCBC2]">before Black Hat</span>
+                  <strong className="block text-xl font-black text-white sm:text-2xl">Sep 1</strong>
+                  <span className="text-[#CFCBC2]">2026</span>
                 </div>
               </div>
             </div>

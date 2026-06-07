@@ -3,11 +3,17 @@ import { Resend } from 'npm:resend@4.0.0';
 import { isValidPhoneNumber, parsePhoneNumber } from 'npm:libphonenumber-js@1.13.5';
 
 // Bump on redeploy so deploy status can be polled via {"ping":true}.
-const VERSION = 'vendor-v2-accounts';
+const VERSION = 'vendor-v3-date';
 
 const NOTIFY_EMAIL = 'asaf@linkedotter.com';
 const FROM = 'Risk Takers <risktakers@linkedotter.com>';
 const resend = new Resend(Deno.env.get('RESEND_API_KEY'));
+
+// Event date/time — keep in sync with src/lib/event.js (date may change).
+const EVENT = {
+    dateLabel: 'Tuesday, September 1, 2026',
+    timeLine: '1:00 PM New York (ET) · 10:00 AM Los Angeles (PT) · 8:00 PM Israel'
+};
 
 // Free / personal email providers we don't accept — keep in sync with src/lib/email.js.
 const FREE_EMAIL_DOMAINS = new Set([
@@ -188,6 +194,11 @@ Deno.serve(async (req) => {
     </div>
     <div style="padding:34px 30px;color:#333;line-height:1.6;">
       <h1 style="color:#111;font-size:22px;font-weight:900;margin:0 0 16px;">Thanks, ${first} — your application is in</h1>
+      <div style="background:#F1C40F;border-left:4px solid #1F1F1F;padding:14px 16px;margin:0 0 18px;">
+        <div style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#1F1F1F;">Save the date</div>
+        <div style="font-size:16px;font-weight:900;color:#111;margin-top:4px;">${EVENT.dateLabel}</div>
+        <div style="font-size:13px;color:#333;margin-top:2px;">${EVENT.timeLine}</div>
+      </div>
       <p style="margin:0 0 16px;font-size:16px;">We review every applicant for fit before we follow up. There are only 4-5 demo slots, so we're selective about the room.</p>
       <p style="margin:0 0 16px;font-size:16px;">If there's a fit, you'll hear from us with next steps and the participation brief. Feel free to reply with a demo link or anything you'd want a senior security audience to see.</p>
       <p style="margin:0;font-size:15px;">— Risk Takers</p>
