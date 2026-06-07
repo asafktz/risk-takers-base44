@@ -22,7 +22,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Textarea } from '@/components/ui/textarea';
 import { Link } from 'react-router-dom';
 import { setSEO, organizationJsonLd, absoluteUrl } from '@/lib/seo';
 import { isBusinessEmail } from '@/lib/email';
@@ -265,7 +264,7 @@ export default function AIDefenseStack() {
               </div>
             </div>
 
-            <div className="min-w-0 max-w-[calc(100vw-2rem)] sm:max-w-none lg:w-full lg:max-w-[560px] lg:justify-self-end">
+            <div id="ai-defense-stack-apply" className="min-w-0 max-w-[calc(100vw-2rem)] sm:max-w-none lg:w-full lg:max-w-[560px] lg:justify-self-end">
               <div className="border-4 border-[#F1C40F] bg-white p-5 text-[#111111] shadow-[10px_10px_0_rgba(0,0,0,0.35)] sm:p-7">
                 {submitted ? (
                   <div className="flex min-h-[390px] flex-col items-center justify-center text-center">
@@ -473,88 +472,6 @@ export default function AIDefenseStack() {
           </div>
         </section>
 
-        <section id="ai-defense-stack-apply" className="bg-[#1F1F1F] py-16 text-white">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-[0.82fr_1.18fr]">
-            <div>
-              <h2 className="text-4xl font-black uppercase leading-none tracking-tight sm:text-5xl">Request access</h2>
-              <p className="mt-5 text-lg leading-8 text-[#D9D4CA]">
-                Tell us which side of the room you belong in. Security teams and partners use this form. Vendors apply on the <Link to="/vendors" className="font-black text-[#F1C40F] underline">vendor application</Link>. Judges are invited directly.
-              </p>
-              <div className="mt-8 space-y-4 text-sm font-semibold text-[#E8E6E1]">
-                <p className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#F1C40F]" /> Vendors apply for a demo slot and get the participation brief if there's a fit.</p>
-                <p className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#F1C40F]" /> Security teams get the invite path and category shortlist as it forms.</p>
-                <p className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#F1C40F]" /> Judges are selected and invited directly by Risk Takers.</p>
-              </div>
-            </div>
-
-            <div className="border-4 border-[#F1C40F] bg-white p-5 text-[#111111] sm:p-7">
-              {submitted ? (
-                <div className="flex min-h-[430px] flex-col items-center justify-center text-center">
-                  <CheckCircle2 className="h-16 w-16 text-green-600" />
-                  <h3 className="mt-5 text-3xl font-black uppercase">Request received</h3>
-                  <p className="mt-3 max-w-md text-base leading-7 text-[#55504A]">
-                    Thanks. We will review the fit and follow up with the right brief or invite path.
-                  </p>
-                  <Button onClick={() => setSubmitted(false)} className="mt-7 rounded-none bg-[#1F1F1F] px-5 font-black uppercase text-white hover:bg-[#333333]">
-                    Submit another request
-                  </Button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <Label htmlFor="name" className="font-black uppercase tracking-wide">Name *</Label>
-                      <Input id="name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
-                    </div>
-                    <div>
-                      <Label htmlFor="email" className="font-black uppercase tracking-wide">Email *</Label>
-                      <Input id="email" type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} required className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
-                    </div>
-                  </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <Label htmlFor="company" className="font-black uppercase tracking-wide">Company *</Label>
-                      <Input id="company" value={form.company} onChange={(event) => setForm({ ...form, company: event.target.value })} required className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
-                    </div>
-                    <div>
-                      <Label htmlFor="title" className="font-black uppercase tracking-wide">Title</Label>
-                      <Input id="title" value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
-                    </div>
-                  </div>
-                  <div>
-                    <Label className="font-black uppercase tracking-wide">I am a *</Label>
-                    <div className="mt-2">
-                      <RoleSelector value={form.role} onChange={(role) => setForm({ ...form, role })} />
-                    </div>
-                  </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <Label htmlFor="category" className="font-black uppercase tracking-wide">Category</Label>
-                      <Input id="category" value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} placeholder="Identity, AppSec, AI agents..." className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
-                    </div>
-                  </div>
-                  <div>
-                    <Label htmlFor="linkedin" className="font-black uppercase tracking-wide">LinkedIn URL</Label>
-                    <Input id="linkedin" type="url" value={form.linkedin} onChange={(event) => setForm({ ...form, linkedin: event.target.value })} placeholder="https://linkedin.com/in/..." className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
-                  </div>
-                  <div>
-                    <Label htmlFor="message" className="font-black uppercase tracking-wide">What should we know?</Label>
-                    <Textarea id="message" value={form.message} onChange={(event) => setForm({ ...form, message: event.target.value })} rows={5} className="mt-2 rounded-none border-2 border-[#1F1F1F]" />
-                  </div>
-
-                  {error && <p className="border-2 border-[#C0392B] bg-red-50 p-3 text-sm font-bold text-[#C0392B]">{error}</p>}
-
-                  <Button type="submit" disabled={submitting} className="h-12 w-full rounded-none bg-[#C0392B] text-sm font-black uppercase tracking-wide text-white hover:bg-[#9f2f24]">
-                    {submitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending</> : <>{ctaLabel}<Mail className="h-4 w-4" /></>}
-                  </Button>
-                  <p className="text-xs font-semibold leading-5 text-[#6D665B]">
-                    Submission does not guarantee acceptance, attendance, judge participation, or vendor selection. We review fit before follow-up.
-                  </p>
-                </form>
-              )}
-            </div>
-          </div>
-        </section>
 
         <section className="bg-[#F4F2ED] py-16">
           <div className="mx-auto max-w-5xl px-4 sm:px-8">
