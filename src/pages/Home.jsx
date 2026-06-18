@@ -4,6 +4,7 @@ import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { setSEO, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import HeroNew from '@/components/landing/HeroNew';
+import FeaturedShow from '@/components/landing/FeaturedShow';
 import AboutSection from '@/components/landing/AboutSection';
 import CoreQuestions from '@/components/landing/CoreQuestions';
 import EpisodesSection from '@/components/landing/EpisodesSection';
@@ -64,6 +65,7 @@ export default function Home() {
       `}</style>
       
       <HeroNew />
+      <FeaturedShow />
       <AboutSection />
       <CoreQuestions />
       <EpisodesSection />
