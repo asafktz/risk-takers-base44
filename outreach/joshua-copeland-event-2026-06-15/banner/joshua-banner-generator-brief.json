@@ -1,0 +1,124 @@
+{
+  "asset_type": "LinkedIn event banner",
+  "canvas": {
+    "aspect_ratio": "16:9",
+    "recommended_size_px": {
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "reference_style": {
+    "reference_file": "/Users/ak/Downloads/carlione wong banner.jpeg",
+    "instruction": "Use the same structure as the reference Risk Takers event banner: compact text block on the left, Risk Takers logo badge at top right, diagonal olive ribbon across the composition, guest portrait as a large circular image in the middle overlapping the ribbon, host portrait as a smaller circular image at bottom left, guest name on the right ribbon, and a red call-to-action pill."
+  },
+  "brand": {
+    "name": "Risk Takers",
+    "site": "RiskTakers.show",
+    "colors": {
+      "off_white": "#F8F7F2",
+      "black": "#151515",
+      "navy": "#1E2742",
+      "olive": "#8C8A06",
+      "dark_olive": "#565500",
+      "yellow": "#F1C40F",
+      "red": "#C0392B",
+      "cyan_glow": "#08B6D8"
+    },
+    "logo_treatment": "Use a compact black Risk Takers badge in the top-right corner, similar to the reference image. If an exact logo is unavailable, use bold white text RISK TAKERS inside a slightly tilted black badge with a small yellow underline."
+  },
+  "event": {
+    "title": "Unpopular Opinion: Using AI to Cut Headcount Is Playing Small",
+    "date": "Mon, Jul 6, 2026",
+    "time": "9:00-9:45 AM CT",
+    "location_context": "Chicago time",
+    "cta": "Join Us"
+  },
+  "people": {
+    "guest": {
+      "name": "Joshua Copeland",
+      "role": "Cybersecurity Leader + Unpopular Opinion Guy",
+      "photo": "/Users/ak/Downloads/joshua.jpeg",
+      "placement": "Large circular portrait centered, overlapping the diagonal ribbon. The guest photo should be in front of the ribbon, with a dark navy ring and subtle cyan glow, matching the Caroline Wong reference."
+    },
+    "host": {
+      "name": "Asaf Katz",
+      "role": "Cybersecurity Growth + Risk Takers Host",
+      "photo": "/Users/ak/Downloads/asaf katz.jpeg",
+      "placement": "Small circular portrait at bottom-left, with a dark slanted label block reading HOSTED BY / ASAF KATZ / CYBERSECURITY GROWTH + RISK TAKERS HOST."
+    }
+  },
+  "talking_points": [
+    "AI should remove garbage work",
+    "Clear the noise, then raise the bar",
+    "Fix risks that never made the roadmap",
+    "The talent shortage is a leadership problem"
+  ],
+  "layout": {
+    "left_block": {
+      "title": [
+        "\"UNPOPULAR OPINION:\"",
+        "USING AI TO CUT",
+        "HEADCOUNT IS",
+        "PLAYING SMALL"
+      ],
+      "date_time": [
+        "MON, JUL 6, 2026",
+        "9:00-9:45 AM CT | CHICAGO"
+      ],
+      "talking_points_style": "Small red arrow bullets, dark navy text, compact list under the date."
+    },
+    "center": {
+      "primary_visual": "Joshua Copeland circular guest portrait, largest visual element.",
+      "layering": "Diagonal ribbon behind guest circle; guest photo circle in front of ribbon."
+    },
+    "right_block": {
+      "guest_label": [
+        "FEATURING",
+        "JOSHUA",
+        "COPELAND",
+        "CYBERSECURITY LEADER",
+        "+ UNPOPULAR OPINION GUY"
+      ],
+      "cta": "Red rounded pill with white text JOIN US and a small arrow."
+    },
+    "bottom_left": {
+      "host_label": [
+        "HOSTED BY",
+        "ASAF KATZ",
+        "CYBERSECURITY GROWTH",
+        "+ RISK TAKERS HOST"
+      ]
+    },
+    "bottom_right": {
+      "brand_text": [
+        "RISKTAKERS.SHOW",
+        "LIVE SESSION"
+      ]
+    }
+  },
+  "text_replacement_instructions": {
+    "replace_reference_title_with": "\"UNPOPULAR OPINION:\" USING AI TO CUT HEADCOUNT IS PLAYING SMALL",
+    "replace_reference_date_with": "MON, JUL 6, 2026",
+    "replace_reference_time_with": "9:00-9:45 AM CT | CHICAGO",
+    "replace_reference_guest_with": "JOSHUA COPELAND",
+    "replace_reference_guest_role_with": "CYBERSECURITY LEADER + UNPOPULAR OPINION GUY",
+    "replace_reference_host_with": "ASAF KATZ",
+    "replace_reference_host_role_with": "CYBERSECURITY GROWTH + RISK TAKERS HOST",
+    "replace_reference_bullets_with": [
+      "AI should remove garbage work",
+      "Clear the noise, then raise the bar",
+      "Fix risks that never made the roadmap",
+      "The talent shortage is a leadership problem"
+    ],
+    "replace_reference_giveaway_or_sponsor_area_with": "JOIN US and RiskTakers.show / Live Session branding"
+  },
+  "quality_requirements": [
+    "Keep all text readable at LinkedIn feed size.",
+    "Do not crop Joshua's face or beard awkwardly.",
+    "Do not cover Asaf's face with text.",
+    "Keep Joshua as the biggest visual element.",
+    "Keep the diagonal ribbon visible behind Joshua.",
+    "Use the Risk Takers olive, black, yellow, red, and off-white look, not a generic blue corporate webinar style.",
+    "Avoid adding extra logos or sponsor marks."
+  ]
+}

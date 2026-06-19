@@ -1,0 +1,266 @@
+{
+  "generated_at": "2026-06-05T05:53:19.444Z",
+  "source_files": [
+    {
+      "file": "All Past Event Attendees - Risk Takers - All Attendees.csv",
+      "rows": 645,
+      "usable": 645
+    },
+    {
+      "file": "Caroline Wong Event Attendees - LinkedIn Export - Attendees.csv",
+      "rows": 274,
+      "usable": 274
+    },
+    {
+      "file": "MASTER_What changes when Anthropic enters the cyber game_ with Rinki Sethi_2025-11-26_2026-02-24 - _What changes when Anthropic enters the cyber game_ with Rinki Sethi_2025-11-26_2026-02-24.csv",
+      "rows": 334,
+      "usable": 333
+    },
+    {
+      "file": "Vendict Webinar_Ravit Dotan 21 - Vendict Webinar_Ravit Dotan 21.csv",
+      "rows": 158,
+      "usable": 158
+    }
+  ],
+  "source_rows": 1411,
+  "usable_source_rows": 1410,
+  "unique_attendees": 1136,
+  "attendees_with_email": 333,
+  "attendees_with_linkedin": 803,
+  "attendees_with_company": 604,
+  "attendees_with_title": 1129,
+  "audience_segments": [
+    {
+      "name": "Executive / C-suite / Founder",
+      "count": 381
+    },
+    {
+      "name": "Other / unknown",
+      "count": 242
+    },
+    {
+      "name": "AI / data / technical builder",
+      "count": 216
+    },
+    {
+      "name": "Security leadership / practitioner",
+      "count": 158
+    },
+    {
+      "name": "Governance / risk / compliance",
+      "count": 64
+    },
+    {
+      "name": "Marketing / GTM / revenue",
+      "count": 43
+    },
+    {
+      "name": "Advisor / consultant / investor",
+      "count": 32
+    }
+  ],
+  "top_companies": [
+    {
+      "name": "Sola Security",
+      "count": 22
+    },
+    {
+      "name": "KeyValue Software Systems",
+      "count": 9
+    },
+    {
+      "name": "Freelance",
+      "count": 5
+    },
+    {
+      "name": "Alteryx",
+      "count": 4
+    },
+    {
+      "name": "Microsoft",
+      "count": 4
+    },
+    {
+      "name": "EY",
+      "count": 3
+    },
+    {
+      "name": "IBM",
+      "count": 3
+    },
+    {
+      "name": "KeyValue",
+      "count": 3
+    },
+    {
+      "name": "Matters.AI",
+      "count": 3
+    },
+    {
+      "name": "Palo Alto Networks",
+      "count": 3
+    },
+    {
+      "name": "Self-employed",
+      "count": 3
+    },
+    {
+      "name": "Upwind Security",
+      "count": 3
+    },
+    {
+      "name": "Accenture",
+      "count": 2
+    },
+    {
+      "name": "Amdocs",
+      "count": 2
+    },
+    {
+      "name": "Armis",
+      "count": 2
+    },
+    {
+      "name": "Center for AI and Digital Policy",
+      "count": 2
+    },
+    {
+      "name": "Cyera",
+      "count": 2
+    },
+    {
+      "name": "Deloitte",
+      "count": 2
+    },
+    {
+      "name": "FMXA",
+      "count": 2
+    },
+    {
+      "name": "INCD",
+      "count": 2
+    },
+    {
+      "name": "Paychex",
+      "count": 2
+    },
+    {
+      "name": "Privaclave.AI",
+      "count": 2
+    },
+    {
+      "name": "Vendict",
+      "count": 2
+    },
+    {
+      "name": "XM Cyber",
+      "count": 2
+    },
+    {
+      "name": "---",
+      "count": 1
+    }
+  ],
+  "top_titles_sample": [
+    {
+      "name": "Founder",
+      "count": 16
+    },
+    {
+      "name": "Co-Founder",
+      "count": 6
+    },
+    {
+      "name": "Chief Information Security Officer",
+      "count": 5
+    },
+    {
+      "name": "Senior Software Engineer",
+      "count": 5
+    },
+    {
+      "name": "CEO",
+      "count": 4
+    },
+    {
+      "name": "Chief Executive Officer",
+      "count": 4
+    },
+    {
+      "name": "Member",
+      "count": 4
+    },
+    {
+      "name": "Account Executive",
+      "count": 3
+    },
+    {
+      "name": "Advisory Board Member",
+      "count": 3
+    },
+    {
+      "name": "CISO",
+      "count": 3
+    },
+    {
+      "name": "Founder & CEO",
+      "count": 3
+    },
+    {
+      "name": "Founder and CEO",
+      "count": 3
+    },
+    {
+      "name": "Partner",
+      "count": 3
+    },
+    {
+      "name": "Senior Advisor",
+      "count": 3
+    },
+    {
+      "name": "CEO & Founder",
+      "count": 2
+    },
+    {
+      "name": "Chief People Officer",
+      "count": 2
+    },
+    {
+      "name": "Chief Technology Officer",
+      "count": 2
+    },
+    {
+      "name": "Co-Founder and CEO",
+      "count": 2
+    },
+    {
+      "name": "Consultant",
+      "count": 2
+    },
+    {
+      "name": "CTO",
+      "count": 2
+    },
+    {
+      "name": "Cyber Security Analyst",
+      "count": 2
+    },
+    {
+      "name": "Data Scientist",
+      "count": 2
+    },
+    {
+      "name": "Director",
+      "count": 2
+    },
+    {
+      "name": "Director of Operations",
+      "count": 2
+    },
+    {
+      "name": "Head of Growth",
+      "count": 2
+    }
+  ]
+}

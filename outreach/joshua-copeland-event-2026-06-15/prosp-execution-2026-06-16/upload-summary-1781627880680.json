@@ -1,0 +1,30 @@
+{
+  "asaf": {
+    "total": 250,
+    "skipped_existing": 1,
+    "success": 35,
+    "existing_added": 0,
+    "failed": 214
+  },
+  "aviad": {
+    "total": 250,
+    "skipped_existing": 0,
+    "success": 34,
+    "existing_added": 0,
+    "failed": 216
+  },
+  "ariel": {
+    "total": 250,
+    "skipped_existing": 0,
+    "success": 0,
+    "existing_added": 0,
+    "failed": 250
+  },
+  "ina": {
+    "total": 250,
+    "skipped_existing": 0,
+    "success": 38,
+    "existing_added": 0,
+    "failed": 212
+  }
+}

@@ -1,0 +1,40 @@
+Risk Takers attendee audience signal source ledger
+
+Generated: 2026-06-05
+
+Input exports:
+- All Past Event Attendees - Risk Takers - All Attendees.csv
+- Caroline Wong Event Attendees - LinkedIn Export - Attendees.csv
+- MASTER_What changes when Anthropic enters the cyber game_ with Rinki Sethi_2025-11-26_2026-02-24 - _What changes when Anthropic enters the cyber game_ with Rinki Sethi_2025-11-26_2026-02-24.csv
+- Vendict Webinar_Ravit Dotan 21 - Vendict Webinar_Ravit Dotan 21.csv
+
+Normalization output:
+- Source rows: 1,411
+- Usable source rows: 1,410
+- Unique attendees after dedupe: 1,136
+- Attendees with title data: 1,129
+- Attendees with company data: 604
+- Attendees with email: 333
+- Attendees with LinkedIn URL: 803
+
+Role profile grouping:
+- Executive / C-suite / Founder: 381
+- AI / data / technical builder: 216
+- Security leadership / practitioner: 158
+- Governance / risk / compliance: 64
+- Marketing / GTM / revenue: 43
+- Advisor / consultant / investor: 32
+- Other / unknown: 242
+
+Website DB sync:
+- Base44 app id: 695b5a111214c1e0b6066ef6
+- Attendee schema extended locally with company/title/source/audience fields.
+- 1,136 canonical attendee records were created in Base44 Attendee:
+  - 1 test record
+  - 100 records from first fast batch before rate limit
+  - 2 resumed test records
+  - 1,033 final paced-bulk records
+
+Important limitations:
+- Company data is present for 53% of deduped attendees; some company values are inferred from title strings containing @ or "at".
+- The slide is fit for a media-kit audience signal, but not a guaranteed sponsor lead-count claim.

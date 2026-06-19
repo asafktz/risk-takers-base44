@@ -1,0 +1,17 @@
+task mode: create
+primary deck-profile: gtm-growth
+secondary gates: audience/media-kit claim discipline
+required proof objects:
+- guest profile pie chart based on episode-linked public Risk Takers guest records
+- company/title proof list for every episode-linked guest found
+- source note that distinguishes guest signal from attendee demographics
+source requirements:
+- Base44 public Guest and Episode entities for Risk Takers app id 695b5a111214c1e0b6066ef6
+- Internal sponsorship media-kit note at /Users/ak/Documents/Codex Mission Control/data/risk-takers-sponsorship-media-kit.md
+known missing inputs:
+- attendee-level title/company data is not available in the repo or public Attendee entity; the public Attendee query returned 0 records
+- Demio/Base44 attendee export is needed before making attendee-demographic claims
+profile-specific QA gates:
+- chart labels must sum to the exact verified guest count
+- no inflated audience-size or conversion claims
+- slide must work as a standalone media-kit insert

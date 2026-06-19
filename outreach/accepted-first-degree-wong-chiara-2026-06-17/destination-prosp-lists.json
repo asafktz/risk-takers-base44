@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-06-17T05:15:48.379Z",
+  "results": [
+    {
+      "sender": "Asaf",
+      "name": "Risk Takers accepted 1st - Asaf - Wong+Chiara",
+      "created": true,
+      "id": "73065a00-674e-4644-ae4e-2cb9958c47a3",
+      "count": 0,
+      "response_status": 200,
+      "response_message": "Contact list created successfully"
+    },
+    {
+      "sender": "Aviad",
+      "name": "Risk Takers accepted 1st - Aviad - Wong+Chiara",
+      "created": true,
+      "id": "8538a76b-df63-46b2-a190-0c75642bf462",
+      "count": 0,
+      "response_status": 200,
+      "response_message": "Contact list created successfully"
+    },
+    {
+      "sender": "Inna",
+      "name": "Risk Takers accepted 1st - Inna - Wong+Chiara",
+      "created": true,
+      "id": "9b672e45-adbd-4e38-964e-e14f9a689725",
+      "count": 0,
+      "response_status": 200,
+      "response_message": "Contact list created successfully"
+    },
+    {
+      "sender": "Ariel",
+      "name": "Risk Takers accepted 1st - Ariel - Wong+Chiara",
+      "created": true,
+      "id": "82494ad3-dfe9-4b1d-a7a9-fa4c19700985",
+      "count": 0,
+      "response_status": 200,
+      "response_message": "Contact list created successfully"
+    }
+  ]
+}

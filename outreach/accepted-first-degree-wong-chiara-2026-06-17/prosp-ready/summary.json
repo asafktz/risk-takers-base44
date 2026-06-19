@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-06-17T08:56:05.783Z",
+  "event_url": "https://www.linkedin.com/events/7472673999731347456",
+  "message_template": "Hey {{First name}}, saw you around one of our recent Risk Takers events, so I wanted to share the next one. We're hosting Joshua Copeland for a live session on why using AI just to cut headcount is playing small, what cyber teams should do with the time AI gives back, and how leaders can build real capability instead of shrinking teams. Thought you might want to join: https://www.linkedin.com/events/7472673999731347456",
+  "confirmed_accepted": {
+    "Asaf": 0,
+    "Aviad": 0,
+    "Inna": 0,
+    "Ariel": 0
+  },
+  "pending_stage_check": {
+    "Asaf": 785,
+    "Aviad": 518,
+    "Inna": 783,
+    "Ariel": 686
+  },
+  "checked_not_accepted": 6
+}

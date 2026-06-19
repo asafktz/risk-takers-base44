@@ -1,0 +1,41 @@
+{
+  "checked": {
+    "2151fc4a-f971-4375-b343-7505fe229f79|https://www.linkedin.com/in/kavya-pearlman": {
+      "checked_at": "2026-06-17T05:17:59.187Z",
+      "ok": true,
+      "http_status": 200,
+      "accepted": false
+    },
+    "2151fc4a-f971-4375-b343-7505fe229f79|https://www.linkedin.com/in/alghous": {
+      "checked_at": "2026-06-17T08:54:14.132Z",
+      "ok": true,
+      "http_status": 200,
+      "accepted": false
+    },
+    "2151fc4a-f971-4375-b343-7505fe229f79|https://www.linkedin.com/in/paul-gustafson-0596b611": {
+      "checked_at": "2026-06-17T08:54:29.497Z",
+      "ok": true,
+      "http_status": 200,
+      "accepted": false
+    },
+    "2151fc4a-f971-4375-b343-7505fe229f79|https://www.linkedin.com/in/deepakparashar": {
+      "checked_at": "2026-06-17T08:54:44.814Z",
+      "ok": true,
+      "http_status": 200,
+      "accepted": false
+    },
+    "2151fc4a-f971-4375-b343-7505fe229f79|https://www.linkedin.com/in/realryanmurray": {
+      "checked_at": "2026-06-17T08:55:00.167Z",
+      "ok": true,
+      "http_status": 200,
+      "accepted": false
+    },
+    "2151fc4a-f971-4375-b343-7505fe229f79|https://www.linkedin.com/in/dalexa": {
+      "checked_at": "2026-06-17T08:55:15.522Z",
+      "ok": true,
+      "http_status": 200,
+      "accepted": false
+    }
+  },
+  "accepted": {}
+}

@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-06-05T05:58:49.005Z",
+  "canonical_unique_attendees": 1136,
+  "source_rows": 1411,
+  "usable_source_rows": 1410,
+  "attendee_schema_extended": true,
+  "base44_app_id": "695b5a111214c1e0b6066ef6",
+  "base44_records_created_total": 1136,
+  "base44_sync_notes": [
+    "1 test record created successfully",
+    "100 records created in first fast batch before rate limiting",
+    "2 records created in resumed bulk test",
+    "1033 records created in final paced bulk sync"
+  ],
+  "last_sync": {
+    "offset": 103,
+    "attempted": 1033,
+    "created": 1033,
+    "errors": 0
+  }
+}

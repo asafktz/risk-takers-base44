@@ -1,0 +1,38 @@
+{
+  "asaf": {
+    "sender": "Asaf",
+    "csv": "/Users/ak/Documents/Risk Takers/outreach/joshua-copeland-event-2026-06-15/prosp-splits-by-sender/joshua-copeland-event-prosp-asaf-2026-06-15.csv",
+    "campaign_id": "1ad5e0a6-f909-4152-a8ed-9cacd5f64fb6",
+    "campaign_name": "Joshua Copeland- Asaf",
+    "list_id": "812c1a47-6833-486a-b022-d7bda0849381",
+    "list_name": "Joshua Copeland - Asaf",
+    "rows": 250
+  },
+  "aviad": {
+    "sender": "Aviad",
+    "csv": "/Users/ak/Documents/Risk Takers/outreach/joshua-copeland-event-2026-06-15/prosp-splits-by-sender/joshua-copeland-event-prosp-aviad-2026-06-15.csv",
+    "campaign_id": "f75f5cb6-d34f-4d48-af2c-e1ec2e3c71c8",
+    "campaign_name": "Joshua Copeland - Aviad",
+    "list_id": "5c13d679-e3b5-45db-9d70-9773b03797cd",
+    "list_name": "Joshua Copeland - Aviad",
+    "rows": 250
+  },
+  "ariel": {
+    "sender": "Ariel",
+    "csv": "/Users/ak/Documents/Risk Takers/outreach/joshua-copeland-event-2026-06-15/prosp-splits-by-sender/joshua-copeland-event-prosp-ariel-2026-06-15.csv",
+    "campaign_id": "af4c262b-dfb0-4ab3-b4e6-73b045a668bd",
+    "campaign_name": "Joshua Copeland - Ariel",
+    "list_id": "45e64bf0-2ea8-4856-8bb5-6d5681d21767",
+    "list_name": "Joshua Copeland - Ariel",
+    "rows": 250
+  },
+  "ina": {
+    "sender": "Ina",
+    "csv": "/Users/ak/Documents/Risk Takers/outreach/joshua-copeland-event-2026-06-15/prosp-splits-by-sender/joshua-copeland-event-prosp-ina-2026-06-15.csv",
+    "campaign_id": "d2e675ff-91ad-416f-a163-7fc5db9c48ce",
+    "campaign_name": "Joshua Copeland- Inna",
+    "list_id": "679caf88-82ea-416c-9c0f-390c9514c4ef",
+    "list_name": "Joshua Copeland - Inna",
+    "rows": 250
+  }
+}

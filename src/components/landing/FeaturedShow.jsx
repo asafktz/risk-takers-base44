@@ -3,19 +3,23 @@ import TornPaper from '../TornPaper';
 import { Calendar, Clock, Radio } from 'lucide-react';
 
 /**
- * FeaturedShow — a native Risk Takers section that hosts a live Showrunner
- * event (registration -> live -> replay) plus an inline signup form, styled to
- * match the rest of the site (torn-paper headers, #1F1F1F borders, red accent).
+ * FeaturedShow — a native Risk Takers section that promotes the featured live
+ * Showrunner event and registers visitors, styled to match the rest of the site
+ * (torn-paper headers, #1F1F1F borders, red accent).
  *
  * Showrunner app:  https://webinar-show.vercel.app
  * Event slug:      building-resilient-systems-insig-s1pc
  *   ("Unpopular Opinion: Using AI to Cut Headcount Is Playing Small")
  *
- * Tracking: the first-party sr.js pixel is loaded site-wide from index.html.
- * sr.js installs its own (origin-verified) message listener, so when the signup
- * widget posts { __srIdentify: email } from the Showrunner origin on
- * registration, the visitor's on-site journey is automatically attributed —
- * no extra wiring needed here.
+ * We embed ONE thing: the compact /widget signup. (We used to also embed the full
+ * /embed event page beside it, but pre-event that just renders a second, identical
+ * registration form in a big mostly-empty box — a duplicate that looked broken. The
+ * live stream / replay player can be re-added at showtime as its own section.)
+ *
+ * Tracking: the first-party sr.js pixel is loaded site-wide from index.html. sr.js
+ * installs its own (origin-verified) message listener, so when the signup widget
+ * posts { __srIdentify: email } from the Showrunner origin on registration, the
+ * visitor's on-site journey is automatically attributed — no extra wiring here.
  */
 
 const SHOWRUNNER_ORIGIN = 'https://webinar-show.vercel.app';
@@ -40,44 +44,30 @@ export default function FeaturedShow() {
           </span>
         </div>
 
-        {/* Title + meta */}
-        <div className="mb-10 max-w-3xl">
-          <h3 className="text-3xl sm:text-4xl font-black text-[#111111] leading-tight mb-4">
-            Unpopular Opinion:{' '}
-            <span className="text-[#C0392B]">Using AI to Cut Headcount Is Playing Small.</span>
-          </h3>
-          <p className="text-lg text-[#333333] leading-relaxed mb-5">
-            Everyone&apos;s racing to use AI to shrink teams. The bigger move is using it to do
-            things you simply couldn&apos;t before. A candid Risk Takers session on where AI
-            actually creates leverage — and where cutting headcount quietly costs you.
-          </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[#111111]">
-            <div className="flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-[#C0392B]" />
-              <span className="font-bold">Monday, July 6, 2026</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Clock className="w-5 h-5 text-[#C0392B]" />
-              <span className="font-bold">2:00 PM UTC · 45 min</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Embed grid: live show experience + inline signup */}
+        {/* Marquee (left) + single signup card (right) */}
         <div className="grid lg:grid-cols-3 gap-8 items-start">
-          {/* Full event experience (registration -> live -> replay) */}
           <div className="lg:col-span-2">
-            <div className="border-4 border-[#1F1F1F] bg-[#1F1F1F] p-2 shadow-2xl">
-              <iframe
-                title="Risk Takers — Unpopular Opinion: Using AI to Cut Headcount Is Playing Small"
-                src={`${SHOWRUNNER_ORIGIN}/embed/${EVENT_SLUG}`}
-                width="100%"
-                height="600"
-                frameBorder="0"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                style={IFRAME_STYLE}
-              />
+            <h3 className="text-3xl sm:text-4xl font-black text-[#111111] leading-tight mb-4">
+              Unpopular Opinion:{' '}
+              <span className="text-[#C0392B]">Using AI to Cut Headcount Is Playing Small.</span>
+            </h3>
+            <p className="text-lg text-[#333333] leading-relaxed mb-6">
+              Everyone&apos;s racing to use AI to shrink teams. The bigger move is using it to do
+              things you simply couldn&apos;t before. A candid Risk Takers session on where AI
+              actually creates leverage — and where cutting headcount quietly costs you.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[#111111]">
+              <div className="flex items-center gap-2">
+                <Calendar className="w-5 h-5 text-[#C0392B]" />
+                <span className="font-bold">Monday, July 6, 2026</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-5 h-5 text-[#C0392B]" />
+                <span className="font-bold">2:00 PM UTC · 45 min</span>
+              </div>
+              <span className="inline-flex items-center bg-[#1F1F1F] text-white text-xs font-black tracking-wide uppercase px-3 py-1.5">
+                Free · live + replay
+              </span>
             </div>
           </div>
 

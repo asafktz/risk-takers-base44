@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "microsoft",
+    "name": "Microsoft",
+    "domain": "microsoft.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/microsoft.png",
+    "bytes": 426
+  },
+  {
+    "slug": "palo-alto-networks",
+    "name": "Palo Alto Networks",
+    "domain": "paloaltonetworks.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/palo-alto-networks.png",
+    "bytes": 726
+  },
+  {
+    "slug": "ibm",
+    "name": "IBM",
+    "domain": "ibm.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/ibm.png",
+    "bytes": 2379
+  },
+  {
+    "slug": "ey",
+    "name": "EY",
+    "domain": "ey.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/ey.png",
+    "bytes": 346
+  },
+  {
+    "slug": "alteryx",
+    "name": "Alteryx",
+    "domain": "alteryx.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/alteryx.png",
+    "bytes": 5817
+  },
+  {
+    "slug": "armis",
+    "name": "Armis",
+    "domain": "armis.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/armis.png",
+    "bytes": 2580
+  },
+  {
+    "slug": "cyera",
+    "name": "Cyera",
+    "domain": "cyera.io",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/cyera.png",
+    "bytes": 7252
+  },
+  {
+    "slug": "upwind",
+    "name": "Upwind Security",
+    "domain": "upwind.io",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/upwind.png",
+    "bytes": 4822
+  },
+  {
+    "slug": "xm-cyber",
+    "name": "XM Cyber",
+    "domain": "xmcyber.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/xm-cyber.png",
+    "bytes": 9424
+  },
+  {
+    "slug": "vendict",
+    "name": "Vendict",
+    "domain": "vendict.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/vendict.png",
+    "bytes": 10126
+  },
+  {
+    "slug": "accenture",
+    "name": "Accenture",
+    "domain": "accenture.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/accenture.png",
+    "bytes": 1264
+  },
+  {
+    "slug": "deloitte",
+    "name": "Deloitte",
+    "domain": "deloitte.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/deloitte.png",
+    "bytes": 553
+  },
+  {
+    "slug": "amdocs",
+    "name": "Amdocs",
+    "domain": "amdocs.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/amdocs.png",
+    "bytes": 1906
+  },
+  {
+    "slug": "paychex",
+    "name": "Paychex",
+    "domain": "paychex.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/paychex.png",
+    "bytes": 2736
+  },
+  {
+    "slug": "sola-security",
+    "name": "Sola Security",
+    "domain": "solasecurity.com",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/sola-security.png",
+    "bytes": 3884
+  },
+  {
+    "slug": "keyvalue",
+    "name": "KeyValue",
+    "domain": "keyvalue.systems",
+    "path": "/Users/ak/Documents/Risk Takers/outputs/019e964c-dfcc-7031-a983-ae7387ebbf06/presentations/risk-takers-audience-signal/assets/logos/keyvalue.png",
+    "bytes": 9472
+  }
+]

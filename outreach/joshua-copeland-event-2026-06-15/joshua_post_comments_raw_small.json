@@ -1,0 +1,6 @@
+{
+  "error": {
+    "type": "actor-disabled",
+    "message": "Monthly usage hard limit exceeded. Please upgrade your subscription or contact support@apify.com"
+  }
+}

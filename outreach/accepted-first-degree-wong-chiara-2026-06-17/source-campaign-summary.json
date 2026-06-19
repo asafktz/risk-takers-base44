@@ -1,0 +1,79 @@
+{
+  "created_at": "2026-06-17T05:16:54.266Z",
+  "campaignSummary": [
+    {
+      "show": "Caroline Wong",
+      "sender": "Asaf",
+      "campaign_name": "Caroline Wong - Asaf",
+      "campaign_id": "2151fc4a-f971-4375-b343-7505fe229f79",
+      "status": 200,
+      "count": 298,
+      "message": "Leads fetched successfully"
+    },
+    {
+      "show": "Caroline Wong",
+      "sender": "Aviad",
+      "campaign_name": "Caroline Wong- Aviad",
+      "campaign_id": "bd3bc33b-161a-4e83-8d0a-9cbe61ddf5fd",
+      "status": 200,
+      "count": 292,
+      "message": "Leads fetched successfully"
+    },
+    {
+      "show": "Caroline Wong",
+      "sender": "Inna",
+      "campaign_name": "Caroline Wong - Inna",
+      "campaign_id": "f70545a0-3b81-4089-baea-64cecbffe6c1",
+      "status": 200,
+      "count": 292,
+      "message": "Leads fetched successfully"
+    },
+    {
+      "show": "Caroline Wong",
+      "sender": "Ariel",
+      "campaign_name": "Caroline Wong- Ariel",
+      "campaign_id": "293ccde1-75f3-4a52-892b-d8efc97ae8bb",
+      "status": 200,
+      "count": 290,
+      "message": "Leads fetched successfully"
+    },
+    {
+      "show": "Chiara Gallese",
+      "sender": "Asaf",
+      "campaign_name": "Chiara Gallese - Asaf",
+      "campaign_id": "08fe6de8-c5de-42bb-9088-71921426f40e",
+      "status": 200,
+      "count": 499,
+      "message": "Leads fetched successfully"
+    },
+    {
+      "show": "Chiara Gallese",
+      "sender": "Aviad",
+      "campaign_name": "Chiara Gallese - Aviad",
+      "campaign_id": "3b3f9982-1c2d-4743-8b7b-a5ad313aab05",
+      "status": 200,
+      "count": 226,
+      "message": "Leads fetched successfully"
+    },
+    {
+      "show": "Chiara Gallese",
+      "sender": "Inna",
+      "campaign_name": "Chiara Gallese - Inna",
+      "campaign_id": "bd0e7ff3-6b0f-47d3-ba36-fb59a726acaf",
+      "status": 200,
+      "count": 491,
+      "message": "Leads fetched successfully"
+    },
+    {
+      "show": "Chiara Gallese",
+      "sender": "Ariel",
+      "campaign_name": "Chiara Gallese - Ariel",
+      "campaign_id": "4347545a-5d86-4a63-9be4-7783281c379b",
+      "status": 200,
+      "count": 397,
+      "message": "Leads fetched successfully"
+    }
+  ],
+  "total_rows": 2785,
+  "deduped_by_sender_url": 2778
+}

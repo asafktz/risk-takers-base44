@@ -1,0 +1,78 @@
+[
+  {
+    "name": "Joshua Copeland - Asaf",
+    "created": false,
+    "list": {
+      "id": "812c1a47-6833-486a-b022-d7bda0849381",
+      "name": "Joshua Copeland - Asaf",
+      "color": "#FFA800",
+      "count": 0
+    }
+  },
+  {
+    "name": "Joshua Copeland - Aviad",
+    "created": true,
+    "response": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "data": {
+          "id": "5c13d679-e3b5-45db-9d70-9773b03797cd",
+          "name": "Joshua Copeland - Aviad",
+          "color": "#96F9FF"
+        },
+        "message": "Contact list created successfully"
+      }
+    },
+    "list": {
+      "id": "5c13d679-e3b5-45db-9d70-9773b03797cd",
+      "name": "Joshua Copeland - Aviad",
+      "color": "#96F9FF",
+      "count": 0
+    }
+  },
+  {
+    "name": "Joshua Copeland - Ariel",
+    "created": true,
+    "response": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "data": {
+          "id": "45e64bf0-2ea8-4856-8bb5-6d5681d21767",
+          "name": "Joshua Copeland - Ariel",
+          "color": "#FFD337"
+        },
+        "message": "Contact list created successfully"
+      }
+    },
+    "list": {
+      "id": "45e64bf0-2ea8-4856-8bb5-6d5681d21767",
+      "name": "Joshua Copeland - Ariel",
+      "color": "#FFD337",
+      "count": 0
+    }
+  },
+  {
+    "name": "Joshua Copeland - Inna",
+    "created": true,
+    "response": {
+      "status": 200,
+      "ok": true,
+      "body": {
+        "data": {
+          "id": "679caf88-82ea-416c-9c0f-390c9514c4ef",
+          "name": "Joshua Copeland - Inna",
+          "color": "#00D1FF"
+        },
+        "message": "Contact list created successfully"
+      }
+    },
+    "list": {
+      "id": "679caf88-82ea-416c-9c0f-390c9514c4ef",
+      "name": "Joshua Copeland - Inna",
+      "color": "#00D1FF",
+      "count": 0
+    }
+  }
+]

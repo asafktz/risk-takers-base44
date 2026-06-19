@@ -1,0 +1,12 @@
+{
+  "asaf": {
+    "campaign_name": "Joshua Copeland- Asaf",
+    "campaign_id": "1ad5e0a6-f909-4152-a8ed-9cacd5f64fb6",
+    "list_name": "Joshua Copeland - Asaf",
+    "list_id": "812c1a47-6833-486a-b022-d7bda0849381",
+    "is_active": false,
+    "lead_count": 1,
+    "status_response": "Campaign status fetched successfully",
+    "leads_response": "Leads fetched successfully"
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "fetched_at": "2026-06-17T04:57:55.736Z",
+  "status": 200,
+  "lists": [
+    {
+      "id": "277750b3-eae3-4165-b62e-85a908c2eefc",
+      "name": "test list",
+      "count": 381,
+      "color": "#FFA800"
+    },
+    {
+      "id": "fd723430-41bf-4491-92fb-0f2b9907de58",
+      "name": "Tier 1",
+      "count": 485,
+      "color": "#96F9FF"
+    },
+    {
+      "id": "150ff3e5-33ed-418c-80b3-3d9d0aa8da82",
+      "name": "Torch BLACKLiST",
+      "count": 262,
+      "color": "#96F9FF"
+    },
+    {
+      "id": "65654a22-0fe2-4340-882b-e63bc936c22a",
+      "name": "HUD Recent Job Changed",
+      "count": 19,
+      "color": "#00D1FF"
+    },
+    {
+      "id": "f8523d7d-d2ff-4ce4-94fc-340b181eec01",
+      "name": "Torch Senior GAL",
+      "count": 201,
+      "color": "#48F34F"
+    },
+    {
+      "id": "dba22da4-abf6-4566-97ae-e9ec13cecd28",
+      "name": "Torch Roni Senior",
+      "count": 229,
+      "color": "#93B8FF"
+    },
+    {
+      "id": "2ec6ab66-6f66-4a4b-8a4a-1a4b6a26fc5c",
+      "name": "Hud cursor ",
+      "count": 348,
+      "color": "#96F9FF"
+    },
+    {
+      "id": "28ac4860-25ca-4dcc-8661-0a134f7fbbc1",
+      "name": "IK VP Of marketing outreach",
+      "count": 338,
+      "color": "#6039DB"
+    },
+    {
+      "id": "2f28e7e6-b792-4cde-9edd-44ff394f8997",
+      "name": "Hot Post list",
+      "count": 1413,
+      "color": "#FFD337"
+    },
+    {
+      "id": "aa2dfab2-56a0-42a0-91d4-bc055a2efeff",
+      "name": "inna vp mkting israel",
+      "count": 596,
+      "color": "#A9FF93"
+    },
+    {
+      "id": "f381ae1c-9a1b-4058-b398-2a1469cca2eb",
+      "name": "vp marketing cyber global",
+      "count": 1125,
+      "color": "#00D1FF"
+    },
+    {
+      "id": "c7bdf49b-f4e5-4430-85d8-a3385a9085a0",
+      "name": "vp makreting north america ocenia",
+      "count": 497,
+      "color": "#6039DB"
+    },
+    {
+      "id": "b6fa2405-55ce-47d1-9908-b6a2e2f80076",
+      "name": "YUKI email contacted",
+      "count": 12000,
+      "color": "#48F34F"
+    },
+    {
+      "id": "c93b5c5d-5646-48f7-9146-10e7e4e05a2e",
+      "name": "Chris",
+      "count": 95,
+      "color": "#FFA800"
+    },
+    {
+      "id": "8580eaf8-e19a-484b-9a4f-51c2f053b337",
+      "name": "jose siles",
+      "count": 3174,
+      "color": "#93B8FF"
+    },
+    {
+      "id": "ddaee9d7-3a74-47db-b60f-f1373c338700",
+      "name": "vp of mkting NA 10-200 emp 2nd deg",
+      "count": 1677,
+      "color": "#FFD337"
+    },
+    {
+      "id": "b27e4db3-cd30-4698-be12-b67ffd0d9d3d",
+      "name": "The 2026 Marketing Mix: What Top CMOs Are Prioritizing Right Now",
+      "count": 1127,
+      "color": "#A9FF93"
+    },
+    {
+      "id": "a3784763-7f52-47bd-ad3f-c19395db58c7",
+      "name": "Fortune 100 CISOs",
+      "count": 279,
+      "color": "#6039DB"
+    },
+    {
+      "id": "d0b30991-03a5-4417-a9ce-89c54019d917",
+      "name": "Asaf 1st connection CISOs",
+      "count": 399,
+      "color": "#48F34F"
+    },
+    {
+      "id": "492411af-2d7a-4057-8b9f-b0202f42241d",
+      "name": "Inna: General Rock outreach",
+      "count": 583,
+      "color": "#00D1FF"
+    },
+    {
+      "id": "2909c99e-bd8d-423c-9e5d-02bf0a49ae88",
+      "name": "rock_lambrose_tracking_inna_top_targets.csv",
+      "count": 1,
+      "color": "#F34848"
+    },
+    {
+      "id": "86b6b1ac-8d37-4d67-9981-48656f41e933",
+      "name": "inna top target engagers rock lambros",
+      "count": 332,
+      "color": "#A9FF93"
+    },
+    {
+      "id": "cdcb57a5-ac90-4ae8-ac49-79b88208d687",
+      "name": "asaf rock engagers top targets",
+      "count": 133,
+      "color": "#48F34F"
+    },
+    {
+      "id": "b8bbdf5e-dd34-4e0b-b213-434ed2677328",
+      "name": "inna 1st connection security related",
+      "count": 1422,
+      "color": "#FFD337"
+    },
+    {
+      "id": "ad6498c2-1392-4973-848b-9f39a41f73f6",
+      "name": "ari followers - inna",
+      "count": 70,
+      "color": "#A9FF93"
+    },
+    {
+      "id": "3c753933-0a19-4b6a-90d5-87c660be558e",
+      "name": "vp makreting for webinars from sales nav",
+      "count": 371,
+      "color": "#9866FF"
+    },
+    {
+      "id": "88e069bc-be25-401c-a67f-b6b6fd2428a3",
+      "name": "CMS TARGETS",
+      "count": 747,
+      "color": "#00D1FF"
+    },
+    {
+      "id": "64c658bb-bcbe-4f03-acea-f8386c728f61",
+      "name": "Inna Chiara",
+      "count": 488,
+      "color": "#6039DB"
+    },
+    {
+      "id": "9b92c073-92e1-4f17-b5cf-8f06d119d7ab",
+      "name": "Chiara Asaf",
+      "count": 495,
+      "color": "#F34848"
+    },
+    {
+      "id": "bf484fa6-0ded-4dab-9d60-375670c6ce54",
+      "name": "Chiara Aviad",
+      "count": 226,
+      "color": "#96F9FF"
+    },
+    {
+      "id": "7d7760e5-5bd2-48fc-a566-33c771493eae",
+      "name": "Ariel chiara",
+      "count": 357,
+      "color": "#9866FF"
+    },
+    {
+      "id": "4d3917c0-a4b5-4801-9fa7-b7ec5acfe451",
+      "name": "angela test list 1",
+      "count": 1,
+      "color": "#FFA800"
+    },
+    {
+      "id": "b0a36750-506c-498f-87f6-f5aea34a9ca5",
+      "name": "Angela Test 02.",
+      "count": 266,
+      "color": "#F34848"
+    },
+    {
+      "id": "6e044195-da36-42d5-8c4a-ffe520b0f25f",
+      "name": "Rinki User 1",
+      "count": 0,
+      "color": "#48F34F"
+    },
+    {
+      "id": "26735c4b-3ef4-4447-bf92-a8232e0e24a9",
+      "name": "Rinki - Angela",
+      "count": 371,
+      "color": "#FFD337"
+    },
+    {
+      "id": "65611126-2129-4204-96de-1fcd5f5e3bc6",
+      "name": "Rinki Sethi - Asaf",
+      "count": 371,
+      "color": "#9866FF"
+    },
+    {
+      "id": "c2405591-326c-4d24-9889-e4083bd77257",
+      "name": "Rinki Sethi - Ariel",
+      "count": 368,
+      "color": "#FF9393"
+    },
+    {
+      "id": "65c0de40-9980-4488-8dcb-1ff7ae611caa",
+      "name": "Rinki Sethi - Aviad",
+      "count": 0,
+      "color": "#48F34F"
+    },
+    {
+      "id": "45d5856f-574f-46d4-8da3-fc94fe99c9d4",
+      "name": "Rinki Sethi - Aviad 1",
+      "count": 369,
+      "color": "#93B8FF"
+    },
+    {
+      "id": "e0d478b5-d1bd-4fe6-9584-2c23b66773fb",
+      "name": "Rinki Sethi - Inna",
+      "count": 1,
+      "color": "#96F9FF"
+    },
+    {
+      "id": "b32f80ef-0087-4fb5-96c1-bd53cb6dc76a",
+      "name": "Rinki Comments 1",
+      "count": 232,
+      "color": "#6039DB"
+    },
+    {
+      "id": "87457fbd-95ef-4d9f-944a-689aa7b6ac91",
+      "name": "Rinki User 5",
+      "count": 370,
+      "color": "#A9FF93"
+    },
+    {
+      "id": "2f802ef1-0584-4ff6-9f37-1a0391f786c9",
+      "name": "Rinki Comments 2",
+      "count": 243,
+      "color": "#FF9393"
+    },
+    {
+      "id": "4db36616-7f96-4a3b-af36-b1485433073c",
+      "name": "Rinki Comments 3",
+      "count": 242,
+      "color": "#48F34F"
+    },
+    {
+      "id": "35a52c4e-b095-4817-a70b-84fe9b378fb6",
+      "name": "asaf wong",
+      "count": 295,
+      "color": "#4878F3"
+    },
+    {
+      "id": "1eac12c5-8029-4931-b33c-0614b49dc732",
+      "name": "aviad wong",
+      "count": 289,
+      "color": "#93B8FF"
+    },
+    {
+      "id": "04c61c88-88ea-430a-90d5-b963eed29462",
+      "name": "inna wong",
+      "count": 292,
+      "color": "#F34848"
+    },
+    {
+      "id": "cb21eccf-bd19-45c0-88f9-a93081a9951b",
+      "name": "ariel wong",
+      "count": 290,
+      "color": "#9866FF"
+    },
+    {
+      "id": "b3f2f986-a660-48c3-b88a-f7aeaeabd8ef",
+      "name": "BOLTX",
+      "count": 251,
+      "color": "#FFA800"
+    },
+    {
+      "id": "ec0369a1-75f7-4b6b-9e5f-429392cf89f2",
+      "name": "Asaf CISOS",
+      "count": 40,
+      "color": "#93B8FF"
+    },
+    {
+      "id": "5bb91ad1-dfac-4c6f-9747-84c7f947725b",
+      "name": "Asaf 1st connection founders",
+      "count": 1725,
+      "color": "#FFA800"
+    },
+    {
+      "id": "9b51bf68-d9f2-4799-8ce2-af87f91325b2",
+      "name": "ASAF CISO EXPANSION",
+      "count": 1862,
+      "color": "#F34848"
+    },
+    {
+      "id": "4e212eef-74dc-40e9-8428-60b94d352d78",
+      "name": "Asaf Engagers",
+      "count": 126,
+      "color": "#A9FF93"
+    },
+    {
+      "id": "812c1a47-6833-486a-b022-d7bda0849381",
+      "name": "Joshua Copeland - Asaf",
+      "count": 36,
+      "color": "#FFA800"
+    },
+    {
+      "id": "5c13d679-e3b5-45db-9d70-9773b03797cd",
+      "name": "Joshua Copeland - Aviad",
+      "count": 34,
+      "color": "#96F9FF"
+    },
+    {
+      "id": "45e64bf0-2ea8-4856-8bb5-6d5681d21767",
+      "name": "Joshua Copeland - Ariel",
+      "count": 0,
+      "color": "#FFD337"
+    },
+    {
+      "id": "679caf88-82ea-416c-9c0f-390c9514c4ef",
+      "name": "Joshua Copeland - Inna",
+      "count": 38,
+      "color": "#00D1FF"
+    },
+    {
+      "id": "ca3b3656-da4d-4791-97cf-5b19ecbe9be7",
+      "name": "Risk Takers",
+      "count": 885,
+      "color": "#FFD337"
+    }
+  ]
+}
