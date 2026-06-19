@@ -2,7 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { Resend } from 'npm:resend@4.0.0';
 
 // Bump this when redeploying so deploy status can be polled via {"ping":true}.
-const VERSION = 'resend-v6-date';
+const VERSION = 'resend-v7-series';
 
 // Where every signup notification goes.
 const NOTIFY_EMAIL = 'asaf@linkedotter.com';
@@ -58,16 +58,16 @@ function buildConfirmation(role: string, name: string) {
 
     if (role === 'vendor') {
         return {
-            subject: 'Your AI Defense Stack demo slot request',
-            heading: `Thanks, ${firstName} — your vendor request is in`,
+            subject: 'Your AI Defense Stack application is in',
+            heading: `Thanks, ${firstName} — your application is in`,
             intro:
-                "You asked for a demo slot at Risk Takers: The AI Defense Stack. There are only 4-5 vendor slots, and each one maps to a specific category in the stack, so we review every applicant for fit before we follow up.",
+                'You asked about demoing on Risk Takers: The AI Defense Stack. Each show puts exactly one emerging vendor on stage opposite one senior CISO, so slots are limited and we review every applicant for fit.',
             bullets: [
-                'We\'ll look at your category relevance, stage, and what you\'d demo in 8-10 minutes.',
-                'If there\'s a fit, you\'ll get the participation brief and the qualification questions next.',
-                'Vendor participation is planned at $5,000 plus a 5% success fee on qualifying event-generated first-year net-new revenue, subject to final order-form approval.'
+                'We’ll look at your category, stage, and what you’d demo live in 8–10 minutes.',
+                'If there’s a fit, you’ll hear from us with next steps and the participation brief.',
+                'Vendor participation is by application — reach out and we’ll walk you through how a slot works.'
             ],
-            closer: 'If you have a deck, a demo link, or a one-liner on your category role, just reply to this email and it\'ll reach the right person.'
+            closer: 'If you have a demo link or a one-liner on what’s genuinely new, just reply and it’ll reach the right person.'
         };
     }
 
@@ -76,13 +76,13 @@ function buildConfirmation(role: string, name: string) {
             subject: 'Your AI Defense Stack invite request',
             heading: `Thanks, ${firstName} — your invite request is in`,
             intro:
-                "You asked for an invite to Risk Takers: The AI Defense Stack. This room is curated for security leaders and operators, so we keep it to a short, relevant list rather than a crowded vendor webinar.",
+                'You asked for an invite to Risk Takers: The AI Defense Stack. It’s a recurring show — every two weeks, one emerging vendor demos a new product and one senior CISO pressure-tests it live. We curate the audience for security leaders and operators, so we keep it to a short, relevant list rather than a crowded vendor webinar.',
             bullets: [
-                'We\'ll confirm role fit and category relevance, then send the invite path.',
-                'You\'ll get the category shortlist as the vendor lineup is selected.',
-                'No vendor spam — follow-up only happens with your opt-in.'
+                'A front-row seat to one new tool per show, stress-tested before you ever take a sales call — no slide marathons, no panel hedging.',
+                'A senior CISO asking the questions you’d ask — what’s real, what’s missing, what’s worth a meeting.',
+                'An opt-in line to the vendor afterward, only if you want it. No follow-up you didn’t ask for.'
             ],
-            closer: 'If there\'s a specific category you most want to see pressure-tested, reply and let us know — it helps us shape the room.'
+            closer: 'We’ll confirm your spot for the launch show on September 1, 2026, and keep you on the list for the ones that fit. See you in the audience.'
         };
     }
 
@@ -91,12 +91,12 @@ function buildConfirmation(role: string, name: string) {
         subject: 'Your AI Defense Stack partner note',
         heading: `Thanks, ${firstName} — got your note`,
         intro:
-            "You reached out about helping with Risk Takers: The AI Defense Stack. We're assembling vendors, judges, and invited security teams in parallel, and the right partners make the room better.",
+            'Appreciate you reaching out about Risk Takers: The AI Defense Stack. It’s a recurring show — one emerging vendor, one senior CISO pressure-testing it live, a new show every two weeks, with security teams watching.',
         bullets: [
-            'We\'ll review where your help fits best — judges, security-team intros, or amplification.',
-            'Expect a direct, personal follow-up rather than a templated path.'
+            'Tell us what you have in mind — a CISO for a show, an audience to bring, or a way to amplify the series — and we’ll point you to the right fit.',
+            'If it’s a match, we’ll come back with specifics on how partnering works across the run of shows.'
         ],
-        closer: 'Reply with a sentence on how you\'d like to plug in and it\'ll get to the host directly.'
+        closer: 'I’ll follow up personally to find the right fit. Glad you’re in.'
     };
 }
 
@@ -127,6 +127,7 @@ function confirmationHtml(c: ReturnType<typeof buildConfirmation>) {
       <p style="margin:0 0 18px 0;font-size:16px;">${c.intro}</p>
       <ul style="margin:0 0 18px 0;padding-left:20px;">${bullets}</ul>
       <p style="margin:0 0 8px 0;font-size:15px;">${c.closer}</p>
+      <p style="margin:14px 0 0 0;font-size:15px;font-weight:700;color:#111111;">— Asaf Katz, Risk Takers</p>
     </div>
     <div style="background-color:#E8E6E1;padding:26px 30px;text-align:center;color:#666666;font-size:13px;">
       <strong style="color:#111111;font-weight:900;">RISK TAKERS</strong><br/>

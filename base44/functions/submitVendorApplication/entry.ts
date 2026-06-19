@@ -3,7 +3,7 @@ import { Resend } from 'npm:resend@4.0.0';
 import { isValidPhoneNumber, parsePhoneNumber } from 'npm:libphonenumber-js@1.13.5';
 
 // Bump on redeploy so deploy status can be polled via {"ping":true}.
-const VERSION = 'vendor-v3-date';
+const VERSION = 'vendor-v4-series';
 
 const NOTIFY_EMAIL = 'asaf@linkedotter.com';
 const FROM = 'Risk Takers <risktakers@linkedotter.com>';
@@ -185,7 +185,7 @@ Deno.serve(async (req) => {
             const res = await resend.emails.send({
                 from: FROM,
                 to: work_email,
-                subject: 'Your AI Defense Stack vendor application',
+                subject: 'Your AI Defense Stack application is in',
                 html: `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#F4F2ED;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
   <div style="max-width:600px;margin:0 auto;background:#fff;">
     <div style="background:#1F1F1F;padding:34px 30px;text-align:center;">
@@ -195,13 +195,13 @@ Deno.serve(async (req) => {
     <div style="padding:34px 30px;color:#333;line-height:1.6;">
       <h1 style="color:#111;font-size:22px;font-weight:900;margin:0 0 16px;">Thanks, ${first} — your application is in</h1>
       <div style="background:#F1C40F;border-left:4px solid #1F1F1F;padding:14px 16px;margin:0 0 18px;">
-        <div style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#1F1F1F;">Save the date</div>
-        <div style="font-size:16px;font-weight:900;color:#111;margin-top:4px;">${EVENT.dateLabel}</div>
-        <div style="font-size:13px;color:#333;margin-top:2px;">${EVENT.timeLine}</div>
+        <div style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#1F1F1F;">The series</div>
+        <div style="font-size:16px;font-weight:900;color:#111;margin-top:4px;">Launches ${EVENT.dateLabel}</div>
+        <div style="font-size:13px;color:#333;margin-top:2px;">${EVENT.timeLine} · new show every two weeks</div>
       </div>
-      <p style="margin:0 0 16px;font-size:16px;">We review every applicant for fit before we follow up. There are only 4-5 demo slots, so we're selective about the room.</p>
-      <p style="margin:0 0 16px;font-size:16px;">If there's a fit, you'll hear from us with next steps and the participation brief. Feel free to reply with a demo link or anything you'd want a senior security audience to see.</p>
-      <p style="margin:0;font-size:15px;">— Risk Takers</p>
+      <p style="margin:0 0 16px;font-size:16px;">We review every applicant for fit before we follow up. Each show puts exactly one emerging vendor on stage, so slots are genuinely limited — we're looking for a real, demoable AI-era product that can stand up to a senior CISO's questions live.</p>
+      <p style="margin:0 0 16px;font-size:16px;">If there's a fit, you'll hear from us with next steps, the show you're being considered for, and the participation brief. Each episode pairs you with one senior CISO who will pressure-test your demo unscripted — so come ready to show the real thing, not a deck. If the timing isn't right for this run of shows, we'll tell you that too — straight, no ghosting.</p>
+      <p style="margin:0;font-size:15px;font-weight:700;">— Asaf Katz, Risk Takers</p>
     </div>
   </div></body></html>`
             });

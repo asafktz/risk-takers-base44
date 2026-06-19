@@ -32,7 +32,7 @@ const eventJsonLd = {
   '@type': 'Event',
   name: 'Risk Takers: The AI Defense Stack',
   description:
-    'A live demo forum for 4-5 cybersecurity startups, senior security judges, and invited security teams looking at defenses for AI-speed attacks.',
+    'A recurring live cybersecurity show where one emerging vendor demos a genuinely new AI-era security product and one senior CISO pressure-tests it on the spot, in front of a curated audience of security teams. A new show airs every two weeks, launching September 1, 2026. Hosted by Asaf Katz, Risk Takers. Vendors apply for a demo slot; security leaders request an invite to the series.',
   startDate: EVENT.startISO,
   endDate: EVENT.endISO,
   eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
@@ -47,39 +47,32 @@ const eventJsonLd = {
 
 const roomLanes = [
   {
-    title: 'Vendors',
+    title: 'The vendor',
     icon: ShieldCheck,
-    promise: '4-5 handpicked cybersecurity startups get a clear category slot and focused demo attention.',
-    proof: 'Built for founders and CEOs with real AI-defense relevance, not generic sponsor noise.'
+    promise: 'One slot, one product, full attention. No shared stage, no panel to perform for. Just your product against a real CISO’s real questions.',
+    proof: 'One company per show. If your AI-era product is genuinely new, this is the hardest, fairest demo you’ll get in front of buyers.'
   },
   {
-    title: 'Judges',
+    title: 'The CISO',
     icon: ClipboardCheck,
-    promise: 'Senior CISOs and security operators are invited to challenge, compare, and sharpen the room.',
-    proof: 'Judge announcements happen only after confirmations, so the signal stays credible.'
+    promise: 'A senior security leader who has owned the budget and the breach, pressure-testing your product unscripted, live and on the record.',
+    proof: 'A different CISO each show — asking exactly what they’d ask in a procurement room. One operator, one verdict the audience trusts.'
   },
   {
     title: 'Security teams',
     icon: Users,
-    promise: 'Invited security leaders see a curated shortlist instead of another crowded vendor webinar.',
-    proof: 'The invite path is selective: role fit, category relevance, and practical security ownership.'
+    promise: 'Watch a real CISO interrogate a new tool before you spend a cycle on it. One new product, stripped to what it actually does — every two weeks.',
+    proof: 'A curated audience of security leaders and operators. Opt-in follow-up only. No vendor spam, ever.'
   }
 ];
 
 const categories = [
-  { name: 'Agentic security', icon: Bot, detail: 'Control planes, guardrails, and monitoring for autonomous AI systems.' },
-  { name: 'Identity defense', icon: LockKeyhole, detail: 'Access, privilege, non-human identity, and governance under AI pressure.' },
-  { name: 'AppSec, API, WAF', icon: Network, detail: 'Protection for apps, APIs, workloads, and exposed attack paths.' },
-  { name: 'Endpoint and browser', icon: Eye, detail: 'Defense where users, devices, browsers, and AI workflows collide.' },
-  { name: 'Data and posture', icon: Building2, detail: 'Risk visibility, sensitive data control, and prioritized remediation.' },
-  { name: 'SecOps automation', icon: BrainCircuit, detail: 'Detection, triage, response, and decision support at machine speed.' }
-];
-
-const judgeSlots = [
-  { slot: 'Judge 01', lens: 'Enterprise CISO', detail: 'Name masked until confirmed.' },
-  { slot: 'Judge 02', lens: 'AI security leader', detail: 'Name masked until confirmed.' },
-  { slot: 'Judge 03', lens: 'Security operator', detail: 'Name masked until confirmed.' },
-  { slot: 'Judge 04', lens: 'Wildcard expert seat', detail: 'Held for the strongest confirmed fit.' }
+  { name: 'Agentic security', icon: Bot, detail: 'Controlling what autonomous agents can do before they do it.' },
+  { name: 'Identity defense', icon: LockKeyhole, detail: 'Stopping the credential, the token, and the impersonation at machine speed.' },
+  { name: 'AppSec, API, WAF', icon: Network, detail: 'Holding the line where the app meets the internet.' },
+  { name: 'Endpoint and browser', icon: Eye, detail: 'The last mile, where the user actually clicks.' },
+  { name: 'Data and posture', icon: Building2, detail: 'Knowing what you have and where it’s exposed.' },
+  { name: 'SecOps automation', icon: BrainCircuit, detail: 'Closing the gap between alert and action.' }
 ];
 
 const vendorSlots = [
@@ -91,18 +84,18 @@ const vendorSlots = [
 ];
 
 const formatSteps = [
-  ['Opening thesis', 'Why AI-speed attacks change what security teams need from the stack.'],
-  ['Founder demos', '8-10 minute demos from selected companies, each with a clear category role.'],
-  ['Judge Q&A', 'Senior security judges pressure-test what is real, what is missing, and what security teams should take seriously.'],
-  ['Security-team follow-up', 'Opt-in introductions and qualified follow-up routed after the event.']
+  ['Opening thesis', 'Why AI-speed attacks change what security teams need from the stack, framed fresh for this show’s category — in plain language, before the demo starts.'],
+  ['The demo', 'One founder. Eight to ten minutes. The real product doing the thing it claims to do, with a clear category role. No slideware marathon.'],
+  ['The CISO cross-examination', 'One senior CISO pressure-tests what’s real, what’s missing, and whether a security team should take it seriously. On the spot. No script, no softballs. The part you came for.'],
+  ['Security-team follow-up', 'Opt-in introductions and qualified follow-up, routed after the show. Only if the audience wants it.']
 ];
 
 const faqs = [
-  ['Is this a webinar?', 'No. It is a curated demo forum with judge Q&A, invited security-team attendance, and structured follow-up.'],
-  ['Who should apply as a vendor?', 'Cybersecurity startups with a clear role in the AI-defense stack: agentic security, identity, AppSec/API, endpoint, data, human-layer defense, or SecOps automation.'],
-  ['Are judges confirmed?', 'Judge seats are shown as masked placeholders until each person explicitly confirms. Judges are invited directly by Risk Takers.'],
-  ['What does participation cost?', 'Vendor participation is planned at $5,000 plus a 5% success fee on qualifying event-generated first-year net-new customer revenue, subject to final order-form approval.'],
-  ['Can security teams attend?', 'Yes, by invite or request. The room is curated for security leaders, operators, and relevant investors with category fit.']
+  ['Is this a webinar?', 'No. It’s a recurring show. One emerging vendor demos a real product, one senior CISO pressure-tests it unscripted, and a curated security-team audience watches the scrutiny. New show every two weeks. Closer to a live stress test than a slide deck.'],
+  ['Who should apply as a vendor?', 'Emerging companies with a genuinely new AI-era security product — something built for how attacks actually move now, not a rebadged legacy tool. If you can demo it live and stand behind it under a CISO’s questions, you’re who we’re looking for. One company per show, so we’re selective.'],
+  ['Is the CISO confirmed?', 'A different senior CISO joins each show. We announce each name only once that person has explicitly confirmed for their show — no masked placeholder stands in for a commitment we don’t have yet.'],
+  ['What does it cost to be the vendor?', 'Vendor participation is by application. We keep the commercial details to a real conversation, not a price tag on a landing page — reach out and we’ll walk you through how a slot works and whether you’re a fit. Contact us to start.'],
+  ['Can security teams attend?', 'Yes — by invite or request. The audience is curated for security leaders and operators, so we keep it relevant rather than crowded. Ask for an invite and we’ll get you on the list for an upcoming show.']
 ];
 
 const initialForm = {
@@ -119,7 +112,7 @@ const initialForm = {
 // Vendors apply on the dedicated /vendors page, so they're not an inline option here.
 const roleOptions = [
   { value: 'security_team', label: 'Security team', description: 'I want an invite.' },
-  { value: 'partner', label: 'Partner', description: 'I can help the room.' }
+  { value: 'partner', label: 'Partner', description: 'I can help the show.' }
 ];
 
 function scrollToForm() {
@@ -173,7 +166,7 @@ export default function AIDefenseStack() {
     setSEO({
       title: 'The AI Defense Stack',
       description:
-        'Risk Takers: The AI Defense Stack is a live demo forum for handpicked cybersecurity startups, senior security judges, and invited security teams.',
+        'Risk Takers: The AI Defense Stack is a recurring cybersecurity show. Every two weeks, one emerging vendor demos its AI-era product live and one senior CISO pressure-tests it on the spot, with a curated security-team audience watching. Launches September 1, 2026.',
       path: '/AIDefenseStack',
       jsonLd: [organizationJsonLd, eventJsonLd]
     });
@@ -226,18 +219,18 @@ export default function AIDefenseStack() {
           <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-8 lg:grid-cols-[0.9fr_0.95fr] lg:gap-24 lg:py-16 xl:gap-28">
             <div className="flex min-w-0 max-w-[calc(100vw-2rem)] flex-col justify-center sm:max-w-none lg:max-w-[560px]">
               <h1 className="text-[2.85rem] font-black uppercase leading-[0.9] tracking-tight sm:text-6xl lg:text-[4.4rem]">
-                <span className="block">Demo day for</span>
-                <span className="block">AI security</span>
-                <span className="block">startups</span>
+                <span className="block">One startup.</span>
+                <span className="block">One CISO.</span>
+                <span className="block">Every two weeks.</span>
               </h1>
               <p className="mt-7 max-w-2xl break-words text-lg font-extrabold leading-tight text-[#F1C40F] sm:text-2xl">
-                4-5 handpicked vendors. Senior security judges. Invited security teams from top cyber markets.
+                A live cybersecurity show. Every two weeks, one emerging vendor demos its AI-era product live — and one senior CISO pressure-tests it on the spot. Security teams watch the scrutiny, not the pitch.
               </p>
               <p className="mt-3 max-w-2xl text-base font-black uppercase tracking-wide text-white sm:text-lg">
-                {EVENT.dateLabel} · {EVENT.timeShort}
+                Launch show: {EVENT.dateLabel} · {EVENT.timeShort} · new show every two weeks
               </p>
               <p className="mt-6 max-w-2xl text-base leading-7 text-[#E8E6E1] sm:text-lg sm:leading-8">
-                Risk Takers is curating a focused room for security teams that need better defenses against AI-speed attacks.
+                Risk Takers runs the room and keeps it honest — the question every show asks is whether a new product actually helps when attackers move at automation speed.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link to="/vendors" className="inline-flex h-12 items-center justify-center gap-2 rounded-none bg-[#F1C40F] px-6 text-sm font-black uppercase tracking-wide text-[#111111] hover:bg-[#d9b00e]">
@@ -250,16 +243,16 @@ export default function AIDefenseStack() {
               </div>
               <div className="mt-9 grid max-w-2xl grid-cols-3 overflow-hidden border-y border-white/16 py-5 text-sm">
                 <div>
-                  <strong className="block text-xl font-black text-white sm:text-2xl">4-5</strong>
-                  <span className="text-[#CFCBC2]">vendor slots</span>
+                  <strong className="block text-xl font-black text-white sm:text-2xl">1 vendor</strong>
+                  <span className="text-[#CFCBC2]">per show</span>
                 </div>
                 <div className="border-x border-white/16 px-4">
-                  <strong className="block text-xl font-black text-white sm:text-2xl">3-4</strong>
-                  <span className="text-[#CFCBC2]">judge seats</span>
+                  <strong className="block text-xl font-black text-white sm:text-2xl">1 CISO</strong>
+                  <span className="text-[#CFCBC2]">on the spot</span>
                 </div>
                 <div className="min-w-0 pl-4">
-                  <strong className="block text-xl font-black text-white sm:text-2xl">Sep 1</strong>
-                  <span className="text-[#CFCBC2]">2026</span>
+                  <strong className="block text-xl font-black text-white sm:text-2xl">Every 2 wks</strong>
+                  <span className="text-[#CFCBC2]">new show</span>
                 </div>
               </div>
             </div>
@@ -282,7 +275,7 @@ export default function AIDefenseStack() {
                     <div>
                       <h2 className="text-2xl font-black uppercase leading-none sm:text-3xl">Request an invite</h2>
                       <p className="mt-2 text-sm font-semibold leading-6 text-[#55504A]">
-                        Security teams and partners — pick your path below. Vendors: <Link to="/vendors" className="font-black text-[#C0392B] underline">apply for a demo slot</Link>. Judges are handpicked.
+                        Security teams and partners — pick your path below. Vendors: <Link to="/vendors" className="font-black text-[#C0392B] underline">apply for a demo slot</Link>. CISOs are invited directly.
                       </p>
                     </div>
 
@@ -328,7 +321,7 @@ export default function AIDefenseStack() {
           <div className="mx-auto grid max-w-7xl gap-6 px-4 py-7 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
             <h2 className="text-3xl font-black uppercase leading-none tracking-tight text-[#111111]">Why now</h2>
             <p className="text-lg font-semibold leading-8 text-[#1F1F1F]">
-              AI is shrinking the time between reconnaissance, payload generation, social engineering, exploitation, and response. The old security-stack conversation is too slow. This room is being built to ask what actually helps when attackers move at automation speed.
+              AI is collapsing the time between reconnaissance, payload generation, social engineering, exploitation, and response. The old security-stack conversation moves too slow to keep up. So we built a show that runs on a schedule attackers would recognize: relentless, every two weeks. One new product. One hard conversation. The only question that matters — does this actually help when attackers move at automation speed?
             </p>
           </div>
         </section>
@@ -338,10 +331,10 @@ export default function AIDefenseStack() {
             <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">
               <div>
                 <h2 className="text-4xl font-black uppercase leading-none tracking-tight sm:text-5xl">
-                  Build the room all at once
+                  Who each show is for
                 </h2>
                 <p className="mt-5 text-lg leading-8 text-[#49443D]">
-                  This only works if all three sides move together. Vendors need to know serious judges and security teams are being invited. Judges need to know the companies will be worth their time. Security teams need a short list, not another vendor circus.
+                  Every episode pulls three sides together — one vendor, one CISO, and the security teams watching. They all win in the same room, and the scrutiny is the point.
                 </p>
               </div>
               <div className="grid gap-4 md:grid-cols-3">
@@ -364,7 +357,7 @@ export default function AIDefenseStack() {
               <div>
                 <h2 className="text-4xl font-black uppercase leading-none tracking-tight sm:text-5xl">Demo categories</h2>
                 <p className="mt-4 max-w-2xl text-lg leading-8 text-[#D9D4CA]">
-                  Each vendor needs a category role. We are curating the stack so security teams can compare how different controls respond to AI-speed risk.
+                  Every show has one vendor and one category. Across the series we rotate the stack on purpose, so security teams can watch how different controls hold up against AI-speed risk — one show, one category, one product at a time.
                 </p>
               </div>
               <Link to="/vendors" className="inline-flex h-11 items-center justify-center rounded-none bg-[#F1C40F] px-5 text-sm font-black uppercase text-[#111111] hover:bg-[#d9b00e]">
@@ -388,7 +381,7 @@ export default function AIDefenseStack() {
             <div>
               <h2 className="text-4xl font-black uppercase leading-none tracking-tight sm:text-5xl">The format</h2>
               <p className="mt-5 text-lg leading-8 text-[#49443D]">
-                The event is designed for fast comparison and real pressure-testing. No long sponsor monologues, no vague future-of-AI panel, no crowded expo floor.
+                Every show is built for real pressure-testing, not a pitch. No long sponsor monologues, no vague future-of-AI panel, no crowded expo floor — one product, one CISO, the truth.
               </p>
             </div>
             <div className="border-l-4 border-[#1F1F1F]">
@@ -409,11 +402,11 @@ export default function AIDefenseStack() {
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
             <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="text-sm font-black uppercase tracking-[0.18em] text-[#C0392B]">Lineup</p>
-                <h2 className="mt-3 text-4xl font-black uppercase leading-none tracking-tight sm:text-5xl">Being revealed</h2>
+                <p className="text-sm font-black uppercase tracking-[0.18em] text-[#C0392B]">Built show by show</p>
+                <h2 className="mt-3 text-4xl font-black uppercase leading-none tracking-tight sm:text-5xl">Who’s on the show</h2>
               </div>
               <p className="max-w-2xl text-lg font-semibold leading-8 text-[#49443D]">
-                The host is set. Judges are being handpicked. Vendor slots stay masked until each company is selected.
+                The host is set. A new CISO and a new vendor are locked for each show — and a name only goes up once it’s real.
               </p>
             </div>
 
@@ -424,7 +417,7 @@ export default function AIDefenseStack() {
                 <h3 className="mt-3 break-words text-4xl font-black uppercase leading-none tracking-tight sm:text-5xl">Asaf Katz</h3>
                 <p className="mt-4 text-lg font-bold leading-7 text-white">Risk Takers</p>
                 <p className="mt-5 text-base leading-7 text-[#D9D4CA]">
-                  Curating the room, moderating the pressure-test, and routing the right follow-up after the demos.
+                  He runs the room and keeps it honest — moderating the cross-examination and routing the right follow-up after each show.
                 </p>
               </article>
 
@@ -432,37 +425,27 @@ export default function AIDefenseStack() {
                 <div>
                   <div className="mb-4 flex items-center gap-3">
                     <ClipboardCheck className="h-7 w-7 text-[#C0392B]" />
-                    <h3 className="text-2xl font-black uppercase leading-none">Judges to be revealed</h3>
+                    <h3 className="text-2xl font-black uppercase leading-none">The CISO — a new one every show</h3>
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    {judgeSlots.map(({ slot, lens, detail }) => (
-                      <article key={slot} className="min-w-0 border-2 border-[#1F1F1F] bg-white p-5 shadow-[5px_5px_0_#1F1F1F]">
-                        <div className="flex items-start justify-between gap-4">
-                          <div>
-                            <p className="text-xs font-black uppercase tracking-[0.16em] text-[#C0392B]">{slot}</p>
-                            <h4 className="mt-3 text-xl font-black uppercase leading-tight">{lens}</h4>
-                          </div>
-                          <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center border-2 border-[#1F1F1F] bg-[#F4F2ED] text-lg font-black">
-                            ??
-                          </span>
-                        </div>
-                        <p className="mt-4 text-sm font-semibold leading-6 text-[#55504A]">{detail}</p>
-                      </article>
-                    ))}
-                  </div>
+                  <p className="text-base font-semibold leading-7 text-[#49443D]">
+                    A different senior CISO sits across from the vendor each show — operators who have owned the budget, run the team, and lived the breach. We confirm them one show at a time, and a name only goes up after that person explicitly signs on. No masked placeholders standing in for commitments we don’t have yet.
+                  </p>
                 </div>
 
                 <div className="pt-3">
                   <div className="mb-4 flex items-center gap-3">
                     <Target className="h-7 w-7 text-[#C0392B]" />
-                    <h3 className="text-2xl font-black uppercase leading-none">Vendors to be revealed</h3>
+                    <h3 className="text-2xl font-black uppercase leading-none">Upcoming shows — one vendor each</h3>
                   </div>
+                  <p className="mb-4 text-base font-semibold leading-7 text-[#49443D]">
+                    One emerging company per show, booked ahead across the calendar — each selected for a genuinely new AI-era product worth a CISO’s hour, and masked until the show is locked. Launch show September 1, 2026; a new vendor every two weeks after. <Link to="/vendors" className="font-black text-[#C0392B] underline">Want a slot? Apply as a vendor.</Link>
+                  </p>
                   <div className="grid gap-3">
                     {vendorSlots.map((slot, index) => (
                       <article key={slot} className="grid min-w-0 gap-3 border-2 border-[#1F1F1F] bg-[#F1C40F] p-4 text-[#111111] sm:grid-cols-[92px_1fr_auto] sm:items-center">
-                        <p className="text-xs font-black uppercase tracking-[0.16em]">Vendor {String(index + 1).padStart(2, '0')}</p>
+                        <p className="text-xs font-black uppercase tracking-[0.16em]">Show {String(index + 1).padStart(2, '0')}</p>
                         <h4 className="text-lg font-black uppercase leading-tight">{slot}</h4>
-                        <p className="text-sm font-bold leading-6 text-[#49443D]">Company to be revealed</p>
+                        <p className="text-sm font-bold leading-6 text-[#49443D]">Vendor to be revealed</p>
                       </article>
                     ))}
                   </div>
@@ -490,9 +473,9 @@ export default function AIDefenseStack() {
         <section className="bg-[#C0392B] px-4 py-12 text-white sm:px-8">
           <div className="mx-auto flex max-w-7xl flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div>
-              <h2 className="text-3xl font-black uppercase leading-none tracking-tight">Get in before the room is set.</h2>
+              <h2 className="text-3xl font-black uppercase leading-none tracking-tight">Get on the show.</h2>
               <p className="mt-3 max-w-2xl text-base font-semibold leading-7 text-white/88">
-                Vendors, judges, and security teams are being assembled in parallel. The best fit gets reviewed first.
+                A new show every two weeks — one vendor to demo, one CISO to test it, security teams to watch. Built something genuinely new for the AI era? This is the one demo that matters. Premieres September 1, 2026.
               </p>
             </div>
             <Button onClick={scrollToForm} className="h-12 rounded-none bg-[#F1C40F] px-6 text-sm font-black uppercase text-[#111111] hover:bg-[#d9b00e]">
