@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Play, LockKeyhole, ArrowUpRight, Check, Film, Captions, Clock3 } from 'lucide-react';
 import { RECORDINGS, RECORDING_EVENT } from '../../config/recordings';
 import { setSEO } from '@/lib/seo';
+import PrivacyCollectionNotice from '@/components/PrivacyCollectionNotice';
 import './RecordingLibrary.css';
 const duration = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 function Player({ recording, onExpired }) {
