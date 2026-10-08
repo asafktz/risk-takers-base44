@@ -1,8 +1,11 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from '@/App.jsx'
 import '@/index.css'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <App />
-)
+const root = ReactDOM.createRoot(document.getElementById('root'))
+
+if (window.location.pathname.startsWith('/watch/')) {
+  import('./watch-main.jsx').then(({ default: WatchApp }) => root.render(<WatchApp />))
+} else {
+  import('@/App.jsx').then(({ default: App }) => root.render(<App />))
+}
