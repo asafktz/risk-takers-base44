@@ -126,16 +126,24 @@ const AuthenticatedApp = () => {
 
 function App() {
 
+  const isPublicWatchRoute = window.location.pathname.startsWith('/watch/');
+
   return (
-    <AuthProvider>
-      <QueryClientProvider client={queryClientInstance}>
-        <Router>
-          <NavigationTracker />
-          <AuthenticatedApp />
-        </Router>
-        <Toaster />
-      </QueryClientProvider>
-    </AuthProvider>
+    <QueryClientProvider client={queryClientInstance}>
+      <Router>
+        <NavigationTracker />
+        {isPublicWatchRoute ? (
+          <Routes>
+            <Route path="/watch/:slug" element={<WatchPage />} />
+          </Routes>
+        ) : (
+          <AuthProvider>
+            <AuthenticatedApp />
+          </AuthProvider>
+        )}
+      </Router>
+      <Toaster />
+    </QueryClientProvider>
   )
 }
 
