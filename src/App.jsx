@@ -13,6 +13,7 @@ import AboutPage from '@/pages/About';
 import ContactPage from '@/pages/Contact';
 import ApplyPage from '@/pages/Apply';
 import VendorsPage from '@/pages/Vendors';
+import WatchPage from '@/pages/Watch';
 // PreviousEpisodesPage hidden until episode videos are uploaded — see /episodes route below.
 // import PreviousEpisodesPage from '@/pages/PreviousEpisodes';
 
@@ -79,6 +80,11 @@ const AuthenticatedApp = () => {
         <Route path="/vendors" element={
           <LayoutWrapper currentPageName="Vendors">
             <VendorsPage />
+          </LayoutWrapper>
+        } />
+        <Route path="/watch/:slug" element={
+          <LayoutWrapper currentPageName="Watch">
+            <WatchPage />
           </LayoutWrapper>
         } />
         {/* Previous Episodes hidden until episode videos are uploaded — redirects home for now.
