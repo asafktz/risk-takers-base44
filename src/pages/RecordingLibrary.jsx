@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play, LockKeyhole, ArrowUpRight, Check, Film, Captions, Clock3 } from 'lucide-react';
-import Hls from 'hls.js';
 import { RECORDINGS, RECORDING_EVENT } from '../../config/recordings';
 import { setSEO } from '@/lib/seo';
 import './RecordingLibrary.css';
@@ -14,7 +13,14 @@ function Player({ recording, onExpired }) {
     const video = ref.current;
     const url = `/api/replay?action=stream&id=${recording.id}`;
     let player;
-    if (Hls.isSupported()) {
+    let cancelled = false;
+    if (video.canPlayType('application/vnd.apple.mpegurl')) video.src = url;
+    else import('hls.js').then(({ default: Hls }) => {
+      if (cancelled) return;
+      if (!Hls.isSupported()) {
+        setError('Your browser cannot play this recording. Please use a current version of Safari, Chrome, Edge, or Firefox.');
+        return;
+      }
       player = new Hls();
       player.loadSource(url);
       player.attachMedia(video);
@@ -23,9 +29,8 @@ function Player({ recording, onExpired }) {
         if (data.response?.code === 401) onExpired();
         else setError('This recording could not load. Please try again.');
       });
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) video.src = url;
-    else setError('Your browser cannot play this recording. Please use a current version of Safari, Chrome, Edge, or Firefox.');
-    return () => { player?.destroy(); video.removeAttribute('src'); video.load(); };
+    }).catch(() => setError('This recording could not load. Please try again.'));
+    return () => { cancelled = true; player?.destroy(); video.removeAttribute('src'); video.load(); };
   }, [recording.id, attempt, onExpired]);
   return <div className="rl-player"><video key={recording.id} ref={ref} controls playsInline preload="metadata" poster={recording.poster} aria-label={`${recording.title}: ${recording.label}`} onError={() => setError('This recording could not load. Please try again.')} />{error && <div className="rl-player-error" role="alert"><p>{error}</p><button onClick={() => setAttempt(n => n + 1)}>Try again</button></div>}</div>;
 }
