@@ -131,13 +131,13 @@ function App() {
   return (
     <QueryClientProvider client={queryClientInstance}>
       <Router>
-        <NavigationTracker />
         {isPublicWatchRoute ? (
           <Routes>
             <Route path="/watch/:slug" element={<WatchPage />} />
           </Routes>
         ) : (
           <AuthProvider>
+            <NavigationTracker />
             <AuthenticatedApp />
           </AuthProvider>
         )}
