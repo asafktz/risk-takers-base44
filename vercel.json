@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/api/apps/:path*", "destination": "https://app.base44.com/api/apps/:path*" },
     { "source": "/((?!api/|assets/).*)", "destination": "/index.html" }
   ]
 }
