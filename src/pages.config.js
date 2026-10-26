@@ -49,6 +49,7 @@
  */
 import Admin from './pages/Admin';
 import AIDefenseStack from './pages/AIDefenseStack';
+import CompanyCommunity from './pages/CompanyCommunity';
 import Episode from './pages/Episode';
 import GuestIntake from './pages/GuestIntake';
 import Home from './pages/Home';
@@ -59,6 +60,7 @@ import RegisterWebinar from './pages/RegisterWebinar';
 export const PAGES = {
     "Admin": Admin,
     "AIDefenseStack": AIDefenseStack,
+    "CompanyCommunity": CompanyCommunity,
     "Episode": Episode,
     "GuestIntake": GuestIntake,
     "Home": Home,

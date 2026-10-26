@@ -1,0 +1,20 @@
+.git
+.vercel
+.env*
+node_modules
+.codex-preview
+.tmp
+.worktrees
+
+Brand Assets
+Content
+Reports
+Video Pipeline
+artifacts
+docs
+outreach
+research
+
+*.log
+*.jsonl
+.DS_Store
