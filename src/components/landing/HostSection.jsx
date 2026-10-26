@@ -4,7 +4,7 @@ import { Linkedin } from 'lucide-react';
 
 export default function HostSection() {
   return (
-    <section className="py-20 px-4 sm:px-8">
+    <section id="host" className="py-20 px-4 sm:px-8 scroll-mt-20">
       <div className="max-w-5xl mx-auto">
         {/* Section header */}
         <div className="mb-12">
@@ -53,7 +53,7 @@ export default function HostSection() {
               Asaf Katz
             </h3>
             <p className="text-lg text-[#666666] italic mb-6">
-              Cybersecurity Investor & Advisor
+              Host, Investor & Advisor
             </p>
             
             <div className="space-y-4 text-[#333333] leading-relaxed">
@@ -61,7 +61,7 @@ export default function HostSection() {
                 Asaf has spent over a decade at the intersection of security, technology, and risk. As an investor, he's backed companies tackling identity, authorization, and AI safety before they became buzzwords.
               </p>
               <p>
-                He started Risk Takers because the most important conversations about AI and security weren't happening in public — and they needed to.
+                On Risk Takers, he brings that curiosity to world models, digital twins, robotics and autonomous systems, connecting the people building the technology with those using and investing in it.
               </p>
             </div>
           </div>

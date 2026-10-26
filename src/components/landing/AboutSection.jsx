@@ -22,15 +22,15 @@ export default function AboutSection() {
         {/* Main copy */}
         <div className="space-y-6 text-lg sm:text-xl text-[#333333] leading-relaxed">
           <p>
-            Risk Takers is a show about what really happens when AI moves from "pilot" to "production" across a company.
+            Risk Takers brings together the people building, deploying and investing in the next generation of AI, from digital systems to the physical world.
           </p>
 
           <p>
-            AI adoption is not just a tech project. It changes how teams work, how data moves, how decisions get made, and how risk shows up. Most companies are moving fast. The guardrails are not keeping up.
+            We explore world models, digital twins, robotics and autonomous systems: how they learn, how we test them, and what it takes to make them work in the real world. Cybersecurity, trust and governance remain part of that conversation.
           </p>
 
           <p>
-            We bring in the people who live this every day: security leaders, privacy and compliance teams, CTOs, operators, builders, and researchers.
+            We welcome founders, researchers, engineers, operators, investors and security leaders. Different perspectives, concrete examples, and room to disagree.
           </p>
 
           {/* Stacked statements */}

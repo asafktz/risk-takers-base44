@@ -8,6 +8,8 @@ export default function Navbar() {
   const location = useLocation();
 
   const scrollLinks = [
+    { label: 'World Models', href: '#world-models' },
+    { label: 'Topics', href: '#topics' },
     { label: 'Episodes', href: '#episodes' },
     { label: 'Host', href: '#host' },
     { label: 'Sponsorships', href: '#sponsorships' },
@@ -42,7 +44,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden xl:flex items-center gap-4">
           {scrollLinks.map(l => (
             <button
               key={l.label}
@@ -64,14 +66,14 @@ export default function Navbar() {
         </div>
 
         {/* Mobile hamburger */}
-        <button className="md:hidden text-white" onClick={() => setOpen(!open)}>
+        <button aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} className="xl:hidden text-white p-2" onClick={() => setOpen(!open)}>
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-[#1F1F1F] border-t border-[#333] px-4 pb-4">
+        <div className="xl:hidden bg-[#1F1F1F] border-t border-[#333] px-4 pb-4 max-h-[80vh] overflow-y-auto">
           {scrollLinks.map(l => (
             <button
               key={l.label}

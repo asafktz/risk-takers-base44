@@ -13,7 +13,7 @@ export default function Apply() {
   React.useEffect(() => {
     setSEO({
       title: 'Apply to Be a Guest',
-      description: 'Apply to be a guest on Risk Takers and share practical experience with AI adoption, cybersecurity, governance, or risk.',
+      description: 'Join Risk Takers as a guest to discuss world models, digital twins, robotics, autonomous systems, physical AI or cybersecurity.',
       path: '/apply'
     });
   }, []);
@@ -71,7 +71,7 @@ export default function Apply() {
             </h1>
           </TornPaper>
           <p className="text-lg text-[#333333] max-w-xl mx-auto">
-            Have a story about navigating AI risk, cybersecurity challenges, or bold technology decisions? We'd love to hear from you.
+            Building world models, creating digital twins, deploying robotics or autonomous systems, investing in physical AI, or tackling cybersecurity? We'd love to hear what you are learning.
           </p>
         </div>
 
@@ -120,7 +120,7 @@ export default function Apply() {
                   id="title"
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  placeholder="e.g., CISO @ Acme Corp"
+                  placeholder="e.g., Robotics Founder, Researcher, Investor or CISO"
                   className="mt-1 border-2 border-[#E5E3DE]"
                 />
               </div>

@@ -4,7 +4,7 @@ import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { setSEO, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import HeroNew from '@/components/landing/HeroNew';
-import FeaturedShow from '@/components/landing/FeaturedShow';
+import WorldModelsSeries from '@/components/landing/WorldModelsSeries';
 import AboutSection from '@/components/landing/AboutSection';
 import CoreQuestions from '@/components/landing/CoreQuestions';
 import EpisodesSection from '@/components/landing/EpisodesSection';
@@ -19,7 +19,7 @@ export default function Home() {
 
   useEffect(() => {
     setSEO({
-      description: 'Risk Takers is a live webinar series with candid conversations on AI adoption, cybersecurity, governance, and real-world technology risk.',
+      description: 'Conversations with the builders, researchers, operators and investors shaping world models, digital twins, robotics, autonomous systems and cybersecurity.',
       path: '/',
       jsonLd: [organizationJsonLd, websiteJsonLd]
     });
@@ -65,7 +65,7 @@ export default function Home() {
       `}</style>
       
       <HeroNew />
-      <FeaturedShow />
+      <WorldModelsSeries />
       <AboutSection />
       <CoreQuestions />
       <EpisodesSection />

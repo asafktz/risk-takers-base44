@@ -34,7 +34,7 @@ export default function EpisodesSection() {
             primary: "11:00 AM ET | 10:00 AM CT | 9:00 AM MT | 8:00 AM PT",
             international: "5:00 PM CET | 4:00 PM UK | 6:00 PM Israel"
           },
-          isLive: ep.is_live,
+          isLive: Boolean(ep.is_live) && episodeDate >= new Date(),
           spotify_link: ep.spotify_link,
           youtube_link: ep.youtube_link,
           registration_link: ep.registration_link,
@@ -46,7 +46,7 @@ export default function EpisodesSection() {
 
   if (isLoading) {
     return (
-      <section className="py-20 px-4 sm:px-8 bg-[#E8E6E1]">
+      <section id="episodes" className="py-20 px-4 sm:px-8 bg-[#E8E6E1] scroll-mt-20">
         <div className="max-w-6xl mx-auto text-center text-[#666666]">
           Loading episodes...
         </div>
@@ -54,7 +54,7 @@ export default function EpisodesSection() {
     );
   }
   return (
-    <section className="py-20 px-4 sm:px-8 bg-[#E8E6E1]">
+    <section id="episodes" className="py-20 px-4 sm:px-8 bg-[#E8E6E1] scroll-mt-20">
       <div className="max-w-6xl mx-auto">
         {/* Section header */}
         <div className="mb-16">
@@ -71,6 +71,12 @@ export default function EpisodesSection() {
         </div>
 
         {/* Episodes grid */}
+        {episodes.length === 0 && (
+          <div className="text-[#333333] space-y-3">
+            <p>Explore conversations from our cybersecurity and AI community while the next series takes shape.</p>
+            <a href="/watch/ai-defense-stack-showcase-day-n4qd" className="inline-block font-bold underline underline-offset-4">Watch AI Defense Stack Day</a>
+          </div>
+        )}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {episodes.map((episode, index) => (
             <EpisodeCard key={index} episode={episode} />

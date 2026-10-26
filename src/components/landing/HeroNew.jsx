@@ -19,33 +19,28 @@ export default function HeroNew() {
 
   return (
     <section className="relative bg-[#1F1F1F] overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
         <div className="flex flex-col items-center lg:items-start">
           
           {/* Text */}
           <div className="text-center lg:text-left max-w-2xl">
             <div className="inline-block bg-[#F1C40F] px-3 py-1 mb-6">
-              <span className="text-xs font-black tracking-[0.2em] text-[#1F1F1F] uppercase">
-                Live Webinar Series
+              <span className="text-xs font-black text-[#1F1F1F] uppercase">
+                Live conversations & interviews
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] tracking-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] mb-6">
               RISK<br />TAKERS
             </h1>
 
             <p className="text-lg sm:text-xl text-[#AAAAAA] max-w-xl mb-8 leading-relaxed">
-              What really happens when AI moves from "pilot" to "production" across a company. Real stories, real tradeoffs, and practical playbooks.
+              The people building AI that understands, simulates and acts in the real world.
             </p>
 
-            <div className="space-y-2 mb-10">
-              <p className="text-white font-bold text-base">No hype.</p>
-              <p className="text-white font-bold text-base">No vendor pitches.</p>
-              <p className="text-[#F1C40F] font-black text-lg">Just real stories, real tradeoffs, and practical playbooks.</p>
-            </div>
-
-            <p className="text-sm text-[#AAAAAA] font-medium mb-6">
-              🎉 Thank you <span className="text-white font-bold">2,000 attendees</span> in our events since January!
+            <p className="text-base text-white leading-relaxed mb-6 max-w-xl">
+              World models. Digital twins. Robotics. Autonomous systems. Cybersecurity.
+              Candid conversations with builders, researchers, operators and investors about what works beyond the demo.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
@@ -68,6 +63,9 @@ export default function HeroNew() {
                 }}
               >
                 Browse Episodes
+              </Button>
+              <Button asChild className="bg-[#F1C40F] hover:bg-[#D4AC0D] text-[#1F1F1F] px-6 py-6 text-base font-bold">
+                <Link to="/apply">Join as a Guest</Link>
               </Button>
             </div>
           </div>

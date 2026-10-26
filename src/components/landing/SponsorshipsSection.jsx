@@ -14,7 +14,7 @@ export default function SponsorshipsSection() {
   const [showForm, setShowForm] = useState(false);
 
   return (
-    <section className="py-20 px-4 sm:px-8 bg-[#1F1F1F]">
+    <section id="sponsorships" className="py-20 px-4 sm:px-8 bg-[#1F1F1F] scroll-mt-20">
       <div className="max-w-4xl mx-auto">
         {/* Section header */}
         <div className="mb-12">
@@ -35,11 +35,11 @@ export default function SponsorshipsSection() {
           <TornPaper variant="both" bgColor="#FFFFFF" rotate={0.3}>
             <div className="px-6 py-6 sm:px-10 sm:py-8">
               <p className="text-xl sm:text-2xl font-bold text-[#111111] mb-6">
-                Risk Takers is currently unsponsored.
+                Support independent conversations.
               </p>
               
               <p className="text-[#333333] leading-relaxed mb-8">
-                We selectively partner with organizations that contribute real insight to conversations around AI, cybersecurity, and risk — not sales pitches.
+                We selectively partner with organizations contributing to world models, digital twins, robotics, autonomous systems and cybersecurity. Sponsorship supports the conversation, not control over it.
               </p>
 
               <p className="text-[#666666] mb-4">All sponsorships are:</p>

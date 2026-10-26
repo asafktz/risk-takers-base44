@@ -45,7 +45,7 @@ export default function FooterCTA() {
 
         {/* Copy */}
         <p className="text-lg sm:text-xl text-[#333333] max-w-2xl mx-auto mb-12 leading-relaxed">
-          If you're navigating AI adoption, security decisions, or risk frameworks in the real world, Risk Takers is where those conversations happen — honestly.
+          Building world models, working with digital twins, deploying autonomous systems, or investing in what comes next? Bring your questions and your perspective. Our cybersecurity community remains part of the conversation.
         </p>
 
         {/* CTAs */}
@@ -60,11 +60,10 @@ export default function FooterCTA() {
               </Link>
             </Button>
           ) : (
-            <Button 
-              disabled
+            <Button asChild
               className="bg-[#1F1F1F] hover:bg-[#111111] text-white px-8 py-6 text-base font-bold tracking-wide transition-all hover:translate-y-[-2px]"
             >
-              Register for the Next Episode
+              <Link to="/apply">Join as a Guest</Link>
             </Button>
           )}
           <Button 

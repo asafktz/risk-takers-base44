@@ -1,16 +1,18 @@
 import React from 'react';
 import TornPaper from '../TornPaper';
+import { ArrowRight } from 'lucide-react';
 
 const questions = [
-  { category: "Security", text: "New attack paths, agent actions, tool access, MCPs, and real-world failure modes" },
-  { category: "Privacy & Governance", text: "Data use, consent, retention, audits, and what is acceptable" },
-  { category: "Cost", text: "Runaway usage, vendor sprawl, and how teams get control back" },
-  { category: "Humans", text: "Pressure, burnout, trust, and what breaks inside teams when the pace is too high" }
+  { category: "World Models", text: "Learning how the world behaves, predicting what happens next, and separating compelling demos from useful capabilities." },
+  { category: "Digital Twins & Simulation", text: "Representing real places and processes, testing what-if scenarios, and understanding where simulated results stop transferring." },
+  { category: "Robotics & Autonomous Systems", text: "Turning perception and prediction into action, from robot learning to deployment, reliability and human oversight." },
+  { category: "Building & Investing", text: "The choices behind models, data, infrastructure and applications. Who needs them, what holds them back, and where businesses can grow." },
+  { category: "Cybersecurity & Trust", text: "Securing AI agents and systems, protecting data, and keeping meaningful control as software gains autonomy." }
 ];
 
 export default function CoreQuestions() {
   return (
-    <section className="py-20 px-4 sm:px-8 relative">
+    <section id="topics" className="py-20 px-4 sm:px-8 relative scroll-mt-20">
       {/* Yellow tape divider */}
       <div className="absolute top-0 left-0 right-0 overflow-hidden">
         <TornPaper variant="both" bgColor="#F1C40F" className="h-3 w-[105%] -ml-[2.5%]" rotate={0.3} />
@@ -35,7 +37,7 @@ export default function CoreQuestions() {
         <ul className="space-y-8 mb-12">
           {questions.map((question, index) => (
             <li key={index} className="flex items-start gap-4">
-              <span className="text-[#C0392B] text-2xl font-black mt-1">→</span>
+              <ArrowRight aria-hidden="true" className="text-[#C0392B] w-6 h-6 shrink-0 mt-1" />
               <div>
                 <span className="text-base font-black text-[#C0392B] tracking-wide uppercase block mb-2">
                   {question.category}
@@ -51,7 +53,7 @@ export default function CoreQuestions() {
         {/* Kicker */}
         <TornPaper variant="both" bgColor="#FFFFFF" className="inline-block" rotate={0.4}>
           <p className="px-6 py-4 text-[#666666] text-base sm:text-lg italic">
-            We cover the full set of risks that show up with massive AI adoption.
+            What can these systems do today, what still breaks, and what is worth building next?
           </p>
         </TornPaper>
       </div>

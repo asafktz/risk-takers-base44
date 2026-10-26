@@ -1,7 +1,7 @@
 {
   "name": "Risk Takers",
   "short_name": "Risk Takers",
-  "description": "Live webinars and interviews about AI adoption, cybersecurity, governance, and real-world risk.",
+  "description": "Interviews about world models, digital twins, robotics, autonomous systems and cybersecurity.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4F2ED",
