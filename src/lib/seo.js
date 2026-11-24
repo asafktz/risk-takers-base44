@@ -94,6 +94,16 @@ export const setSEO = ({
   property('og:description', description);
   property('og:url', canonical);
   property('og:image', shareImage);
+  property('og:image:alt', shareImage === SITE.image ? `${SITE.name} — AI · Cyber · Physical AI` : pageTitle);
+  if (shareImage === SITE.image) {
+    property('og:image:type', 'image/png');
+    property('og:image:width', '1200');
+    property('og:image:height', '630');
+  } else {
+    ['og:image:type', 'og:image:width', 'og:image:height'].forEach((name) => {
+      document.head.querySelector(`meta[property="${name}"]`)?.remove();
+    });
+  }
 
   const link = ensureTag('link[rel="canonical"]', () => {
     const el = document.createElement('link');
