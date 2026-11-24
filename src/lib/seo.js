@@ -3,7 +3,7 @@ export const SITE = {
   url: 'https://risktakers.show',
   description:
     'AI, Cyber and Physical AI. Candid conversations with the people building, securing and deploying AI, from AI agents to world models, digital twins and robotics.',
-  image: 'https://risktakers.show/og-risk-takers.svg',
+  image: 'https://risktakers.show/og-risk-takers-physical-ai-20261124.png',
   email: 'hello@risktakers.live',
   sameAs: []
 };
