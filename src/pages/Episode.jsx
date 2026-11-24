@@ -52,7 +52,7 @@ export default function Episode() {
     if (!episode) return;
     setSEO({
       title: episode.title,
-      description: episode.description || episode.long_description || 'Watch or register for this Risk Takers episode about AI, cybersecurity, governance, and technology risk.',
+      description: episode.description || episode.long_description || 'Watch or register for this Risk Takers episode. Explore conversations across AI, Cyber and Physical AI.',
       path: episodePath(episode),
       image: episode.hero_image,
       type: 'article',

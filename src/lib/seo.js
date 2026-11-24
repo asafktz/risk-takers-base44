@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Risk Takers',
   url: 'https://risktakers.show',
   description:
-    'Interviews and live conversations about world models, digital twins, robotics, autonomous systems and cybersecurity, with the people building, deploying and investing in AI.',
+    'AI, Cyber and Physical AI. Candid conversations with the people building, securing and deploying AI, from AI agents to world models, digital twins and robotics.',
   image: 'https://risktakers.show/og-risk-takers.svg',
   email: 'hello@risktakers.live',
   sameAs: []
@@ -56,7 +56,7 @@ export const setSEO = ({
 }) => {
   if (typeof document === 'undefined') return;
 
-  const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | World Models, Robotics & AI`;
+  const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | AI · Cyber · Physical AI`;
   const canonical = absoluteUrl(path);
   const shareImage = image || SITE.image;
 

@@ -7,7 +7,7 @@ export default function About() {
   React.useEffect(() => {
     setSEO({
       title: 'About',
-      description: 'Meet Risk Takers: conversations with builders, researchers, operators and investors about world models, digital twins, robotics, autonomous systems and cybersecurity.',
+      description: 'Meet Risk Takers: AI, Cyber and Physical AI conversations with builders, researchers, operators, investors and security leaders.',
       path: '/about',
       jsonLd: [organizationJsonLd]
     });
@@ -28,10 +28,10 @@ export default function About() {
           <div className="border-y border-[#B7B7B7] py-8">
             <h2 className="text-2xl font-black text-[#111111] mb-4">What Is Risk Takers?</h2>
             <p className="text-[#333333] leading-relaxed mb-4">
-              Risk Takers is an interview and live conversation series about the people building AI for the real world.
-              We explore world models, digital twins, robotics and autonomous systems alongside the cybersecurity,
-              trust and governance questions that come with them. We ask what works beyond the demo, what still
-              breaks, and which technical and commercial choices matter.
+              Risk Takers is an interview and live conversation series covering AI, Cyber and Physical AI.
+              We explore AI agents and adoption, cybersecurity and trust, and the world models, digital twins,
+              robotics and autonomous systems that bring AI into the physical world. We ask what works beyond
+              the demo, what still breaks, and which technical and commercial choices matter.
             </p>
             <p className="text-[#333333] leading-relaxed mb-4">
               The conversation is for founders, researchers, engineers, operators, investors and security leaders.
@@ -40,7 +40,7 @@ export default function About() {
             </p>
             <p className="text-[#333333] leading-relaxed">
               Hosted by Asaf Katz, Risk Takers started with candid conversations about AI and cybersecurity.
-              That community and its recordings remain part of the show as we broaden our focus to physical AI.
+              That community and its recordings remain part of the show as we expand our coverage of Physical AI.
               Our world-models series is in development; speakers and dates will be announced when confirmed.
             </p>
             <Link to="/apply" className="inline-block mt-6 font-bold text-[#174C3C] underline underline-offset-4">Join the conversation as a guest</Link>

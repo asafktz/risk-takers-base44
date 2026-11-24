@@ -22,11 +22,11 @@ export default function AboutSection() {
         {/* Main copy */}
         <div className="space-y-6 text-lg sm:text-xl text-[#333333] leading-relaxed">
           <p>
-            Risk Takers brings together the people building, deploying and investing in the next generation of AI, from digital systems to the physical world.
+            Risk Takers covers three connected areas: AI, Cyber and Physical AI. We bring together the people building, securing, deploying and investing in these technologies.
           </p>
 
           <p>
-            We explore world models, digital twins, robotics and autonomous systems: how they learn, how we test them, and what it takes to make them work in the real world. Cybersecurity, trust and governance remain part of that conversation.
+            From AI agents and enterprise adoption to cybersecurity, world models, digital twins and robotics, we ask what works, what breaks, and what it takes to deploy responsibly. Physical AI brings those questions into factories, robots and autonomous systems.
           </p>
 
           <p>

@@ -61,7 +61,7 @@ export default function HostSection() {
                 Asaf has spent over a decade at the intersection of security, technology, and risk. As an investor, he's backed companies tackling identity, authorization, and AI safety before they became buzzwords.
               </p>
               <p>
-                On Risk Takers, he brings that curiosity to world models, digital twins, robotics and autonomous systems, connecting the people building the technology with those using and investing in it.
+                On Risk Takers, he brings that curiosity to AI, Cyber and Physical AI, connecting the people building and securing AI systems with those deploying and investing in them.
               </p>
             </div>
           </div>

@@ -39,7 +39,7 @@ export default function SponsorshipsSection() {
               </p>
               
               <p className="text-[#333333] leading-relaxed mb-8">
-                We selectively partner with organizations contributing to world models, digital twins, robotics, autonomous systems and cybersecurity. Sponsorship supports the conversation, not control over it.
+                We selectively partner with organizations working across AI, Cyber and Physical AI, from AI infrastructure and cybersecurity to world models, simulation and robotics. Sponsorship supports independent conversations.
               </p>
 
               <p className="text-[#666666] mb-4">All sponsorships are:</p>

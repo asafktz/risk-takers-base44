@@ -1,13 +1,10 @@
 import React from 'react';
 import TornPaper from '../TornPaper';
-import { ArrowRight } from 'lucide-react';
 
 const questions = [
-  { category: "World Models", text: "Learning how the world behaves, predicting what happens next, and separating compelling demos from useful capabilities." },
-  { category: "Digital Twins & Simulation", text: "Representing real places and processes, testing what-if scenarios, and understanding where simulated results stop transferring." },
-  { category: "Robotics & Autonomous Systems", text: "Turning perception and prediction into action, from robot learning to deployment, reliability and human oversight." },
-  { category: "Building & Investing", text: "The choices behind models, data, infrastructure and applications. Who needs them, what holds them back, and where businesses can grow." },
-  { category: "Cybersecurity & Trust", text: "Securing AI agents and systems, protecting data, and keeping meaningful control as software gains autonomy." }
+  { category: "AI", text: "AI agents, enterprise adoption, models, data and infrastructure. What creates useful capabilities, and what does it take to put them into production?" },
+  { category: "Cyber", text: "Cybersecurity, privacy, trust and governance. How do we secure AI systems, protect data, and keep meaningful control as software gains autonomy?" },
+  { category: "Physical AI", text: "World models, digital twins, simulation, robotics and autonomous systems. How do machines learn, predict and act reliably in the physical world?" }
 ];
 
 export default function CoreQuestions() {
@@ -18,7 +15,7 @@ export default function CoreQuestions() {
         <TornPaper variant="both" bgColor="#F1C40F" className="h-3 w-[105%] -ml-[2.5%]" rotate={0.3} />
       </div>
 
-      <div className="max-w-4xl mx-auto pt-8">
+      <div className="max-w-6xl mx-auto pt-8">
         {/* Section header */}
         <div className="mb-16">
           <TornPaper 
@@ -28,23 +25,22 @@ export default function CoreQuestions() {
             rotate={-0.8}
           >
             <h2 className="px-8 py-5 text-2xl sm:text-3xl font-black text-[#111111] tracking-tight">
-              What We Cover
+              Three Areas. One Conversation.
             </h2>
           </TornPaper>
         </div>
 
         {/* Questions list */}
-        <ul className="space-y-8 mb-12">
+        <ul className="grid md:grid-cols-3 gap-6 mb-12">
           {questions.map((question, index) => (
-            <li key={index} className="flex items-start gap-4">
-              <ArrowRight aria-hidden="true" className="text-[#C0392B] w-6 h-6 shrink-0 mt-1" />
+            <li key={index} className="bg-white border-t-4 border-[#F1C40F] p-6 sm:p-8">
               <div>
-                <span className="text-base font-black text-[#C0392B] tracking-wide uppercase block mb-2">
+                <h3 className="text-2xl font-black text-[#111111] mb-4">
                   {question.category}
-                </span>
-                <span className="text-lg sm:text-xl text-[#111111] leading-relaxed">
+                </h3>
+                <p className="text-base text-[#333333] leading-relaxed">
                   {question.text}
-                </span>
+                </p>
               </div>
             </li>
           ))}

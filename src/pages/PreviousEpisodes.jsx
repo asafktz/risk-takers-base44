@@ -12,7 +12,7 @@ export default function PreviousEpisodes() {
   React.useEffect(() => {
     setSEO({
       title: 'Previous Episodes',
-      description: 'Watch past Risk Takers episodes about AI security, governance, cybersecurity risk, and real-world AI adoption.',
+      description: 'Watch past Risk Takers conversations and explore our coverage of AI, Cyber and Physical AI.',
       path: '/episodes',
       jsonLd: [organizationJsonLd, websiteJsonLd]
     });

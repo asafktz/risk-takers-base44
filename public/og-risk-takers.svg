@@ -3,8 +3,8 @@
   <rect x="80" y="80" width="220" height="34" fill="#F1C40F"/>
   <text x="80" y="260" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="118" font-weight="900">RISK</text>
   <text x="80" y="390" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="118" font-weight="900">TAKERS</text>
-  <text x="84" y="470" fill="#F1C40F" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="800">WORLD MODELS. ROBOTICS. AI.</text>
-  <text x="84" y="525" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="600">Digital twins. Autonomous systems. Cybersecurity.</text>
+  <text x="84" y="470" fill="#F1C40F" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="800">AI · CYBER · PHYSICAL AI</text>
+  <text x="84" y="525" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="600">Real stories. Real tradeoffs. Practical lessons.</text>
   <path d="M830 140h250v70H830zM830 270h190v70H830zM830 400h130v70H830z" fill="#F1C40F"/>
   <path d="M1020 280l80 65-80 65v-45H890v-40h130z" fill="#FFFFFF"/>
 </svg>

@@ -19,7 +19,7 @@ export default function Home() {
 
   useEffect(() => {
     setSEO({
-      description: 'Conversations with the builders, researchers, operators and investors shaping world models, digital twins, robotics, autonomous systems and cybersecurity.',
+      description: 'AI, Cyber and Physical AI. Candid conversations with the people building, securing and deploying AI, from AI agents to world models, digital twins and robotics.',
       path: '/',
       jsonLd: [organizationJsonLd, websiteJsonLd]
     });

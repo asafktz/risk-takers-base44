@@ -12,7 +12,7 @@ export default function Contact() {
   React.useEffect(() => {
     setSEO({
       title: 'Contact',
-      description: 'Contact the Risk Takers team about episodes, guests, partnerships, sponsorships, and AI or cybersecurity conversations.',
+      description: 'Contact Risk Takers about AI, Cyber and Physical AI conversations, guest appearances, partnerships and sponsorships.',
       path: '/contact',
       jsonLd: [organizationJsonLd]
     });
@@ -54,6 +54,7 @@ export default function Contact() {
               Contact Us
             </h1>
           </TornPaper>
+          <p className="mt-6 text-lg text-[#333333]">For conversations, guests and partnerships across AI, Cyber and Physical AI.</p>
         </div>
 
         <div className="max-w-2xl mx-auto space-y-8">

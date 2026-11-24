@@ -45,7 +45,7 @@ export default function FooterCTA() {
 
         {/* Copy */}
         <p className="text-lg sm:text-xl text-[#333333] max-w-2xl mx-auto mb-12 leading-relaxed">
-          Building world models, working with digital twins, deploying autonomous systems, or investing in what comes next? Bring your questions and your perspective. Our cybersecurity community remains part of the conversation.
+          Building in AI, Cyber or Physical AI? Working on AI agents, cybersecurity, world models, digital twins or robotics? Bring your questions, experience and perspective.
         </p>
 
         {/* CTAs */}
@@ -80,8 +80,9 @@ export default function FooterCTA() {
       {/* Footer */}
       <div className="mt-24 pt-8 border-t border-[#E5E3DE]">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-[#111111] font-black text-xl tracking-tight uppercase">
-            Risk Takers
+          <div className="text-center md:text-left">
+            <div className="text-[#111111] font-black text-xl tracking-tight uppercase">Risk Takers</div>
+            <p className="text-[#666666] text-sm font-semibold mt-1">AI · Cyber · Physical AI</p>
           </div>
           <div className="flex items-center gap-6 flex-wrap">
             <Link to="/about" className="text-[#666666] hover:text-[#111111] text-sm transition-colors">

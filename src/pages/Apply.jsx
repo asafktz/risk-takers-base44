@@ -13,7 +13,7 @@ export default function Apply() {
   React.useEffect(() => {
     setSEO({
       title: 'Apply to Be a Guest',
-      description: 'Join Risk Takers as a guest to discuss world models, digital twins, robotics, autonomous systems, physical AI or cybersecurity.',
+      description: 'Join Risk Takers as a guest for conversations on AI, Cyber and Physical AI, including AI agents, cybersecurity, world models, digital twins and robotics.',
       path: '/apply'
     });
   }, []);
@@ -71,7 +71,7 @@ export default function Apply() {
             </h1>
           </TornPaper>
           <p className="text-lg text-[#333333] max-w-xl mx-auto">
-            Building world models, creating digital twins, deploying robotics or autonomous systems, investing in physical AI, or tackling cybersecurity? We'd love to hear what you are learning.
+            Working in AI, Cyber or Physical AI? Whether you build AI agents, secure systems, develop world models or deploy robotics, we'd love to hear what you are learning.
           </p>
         </div>
 

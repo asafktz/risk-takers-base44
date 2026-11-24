@@ -38,13 +38,14 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 bg-[#1F1F1F] border-b border-[#333]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 flex items-center justify-between h-14">
-        <Link to="/" className="text-white font-black text-lg tracking-tight hover:text-[#F1C40F] transition-colors">
-          RISK TAKERS
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between h-16">
+        <Link to="/" className="flex flex-col shrink-0 text-white font-black text-lg tracking-tight hover:text-[#F1C40F] transition-colors">
+          <span>RISK TAKERS</span>
+          <span className="text-[10px] font-bold tracking-normal text-[#F1C40F]">AI · Cyber · Physical AI</span>
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden xl:flex items-center gap-4">
+        <div className="hidden 2xl:flex items-center gap-4">
           {scrollLinks.map(l => (
             <button
               key={l.label}
@@ -66,14 +67,14 @@ export default function Navbar() {
         </div>
 
         {/* Mobile hamburger */}
-        <button aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} className="xl:hidden text-white p-2" onClick={() => setOpen(!open)}>
+        <button aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} className="2xl:hidden text-white p-2" onClick={() => setOpen(!open)}>
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {/* Mobile menu */}
       {open && (
-        <div className="xl:hidden bg-[#1F1F1F] border-t border-[#333] px-4 pb-4 max-h-[80vh] overflow-y-auto">
+        <div className="2xl:hidden bg-[#1F1F1F] border-t border-[#333] px-4 pb-4 max-h-[80vh] overflow-y-auto">
           {scrollLinks.map(l => (
             <button
               key={l.label}

@@ -55,7 +55,7 @@ export default function SubscribeDialog({ open, onOpenChange }) {
               </DialogTitle>
             </DialogHeader>
             <div className="text-center mb-4">
-              <p className="text-[#666666]">Get notified about upcoming episodes and never miss a conversation.</p>
+              <p className="text-[#666666]">Get upcoming conversations on AI, Cyber and Physical AI in your inbox.</p>
             </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               <Input

@@ -34,13 +34,17 @@ export default function HeroNew() {
               RISK<br />TAKERS
             </h1>
 
-            <p className="text-lg sm:text-xl text-[#AAAAAA] max-w-xl mb-8 leading-relaxed">
-              The people building AI that understands, simulates and acts in the real world.
+            <p className="text-xl sm:text-3xl text-[#F1C40F] font-black mb-6">
+              AI · Cyber · Physical AI
+            </p>
+
+            <p className="text-lg sm:text-xl text-[#CCCCCC] max-w-xl mb-6 leading-relaxed">
+              Candid conversations with the people building, securing and deploying AI, from digital systems to the physical world.
             </p>
 
             <p className="text-base text-white leading-relaxed mb-6 max-w-xl">
-              World models. Digital twins. Robotics. Autonomous systems. Cybersecurity.
-              Candid conversations with builders, researchers, operators and investors about what works beyond the demo.
+              AI agents and adoption. Cybersecurity and trust. World models, digital twins, robotics and autonomous systems.
+              Real stories, real tradeoffs, and practical lessons from builders, researchers, operators and investors.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">

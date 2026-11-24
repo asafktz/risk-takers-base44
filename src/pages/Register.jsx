@@ -52,7 +52,7 @@ export default function Register() {
     if (!episode) return;
     setSEO({
       title: `Register: ${episode.title}`,
-      description: episode.description || 'Register for this Risk Takers live episode about AI, cybersecurity, governance, and technology risk.',
+      description: episode.description || 'Register for this Risk Takers live episode. Explore conversations across AI, Cyber and Physical AI.',
       path: `/register/${episodePath(episode).split('/').pop()}`,
       image: episode.hero_image,
       noindex: true
