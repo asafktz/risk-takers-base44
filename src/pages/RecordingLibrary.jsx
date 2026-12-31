@@ -15,15 +15,17 @@ function Player({ recording, onExpired }) {
     const video = ref.current;
     const url = `/api/replay?action=stream&id=${recording.id}`;
     let player;
+    // Chromium can claim native HLS support but fail on this fMP4 catalog.
+    // Keep the verified Media Source pipeline first; native HLS is the fallback.
     if (Hls.isSupported()) {
       player = new Hls();
-      player.loadSource(url);
-      player.attachMedia(video);
       player.on(Hls.Events.ERROR, (_, data) => {
         if (!data.fatal) return;
         if (data.response?.code === 401) onExpired();
         else setError('This recording could not load. Please try again.');
       });
+      player.attachMedia(video);
+      player.loadSource(url);
     } else if (video.canPlayType('application/vnd.apple.mpegurl')) video.src = url;
     else setError('Your browser cannot play this recording. Please use a current version of Safari, Chrome, Edge, or Firefox.');
     return () => { player?.destroy(); video.removeAttribute('src'); video.load(); };
